@@ -1,0 +1,53 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Valores transcritos dos rótulos do PDF (arredondados). Substituir pela base oficial. Em Apresentações artísticas e celebrações, a ordem foi inferida do texto (mulheres recebem 5,7% a mais).",
+ "props": {
+  "data": [
+   {
+    "label": "Equipamentos e materiais de apoio",
+    "before": 5.1,
+    "after": 6.9
+   },
+   {
+    "label": "Mídias audiovisuais e interativas",
+    "before": 5.1,
+    "after": 5.4
+   },
+   {
+    "label": "Livro e imprensa",
+    "before": 3.4,
+    "after": 4.1
+   },
+   {
+    "label": "Patrimônio natural e cultural",
+    "before": 3.5,
+    "after": 3.8
+   },
+   {
+    "label": "Apresentações artísticas e celebrações",
+    "before": 3.8,
+    "after": 3.6
+   },
+   {
+    "label": "Design e serviços criativos",
+    "before": 2.9,
+    "after": 3.4
+   },
+   {
+    "label": "Artes visuais e artesanato",
+    "before": 2.8,
+    "after": 3.0
+   },
+   {
+    "label": "Esportes e recreação",
+    "before": 2.3,
+    "after": 2.7
+   },
+   {
+    "label": "Educação e capacitação",
+    "before": 2.3,
+    "after": 2.6
+   }
+  ]
+ }
+}
