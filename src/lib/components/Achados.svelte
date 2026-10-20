@@ -218,14 +218,14 @@
 		.grupo h3,
 		.grupo li {
 			opacity: 0;
-			transform: translateY(0.75rem);
+			transform: translateY(1.5rem);
 			transition:
-				opacity 0.6s ease,
-				transform 0.6s ease;
+				opacity 1.2s ease-out,
+				transform 1.2s ease-out;
 		}
 
 		.grupo li {
-			transition-delay: calc(var(--ordem) * 0.15s);
+			transition-delay: calc(var(--ordem) * 0.45s);
 		}
 
 		.grupo:global(.revelado) h3,
