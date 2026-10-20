@@ -4,14 +4,51 @@ Publicação digital do **Cultura em Números** com data storytelling, construí
 SvelteKit + TypeScript + Vite sobre o
 [`sniic-design-system`](https://www.npmjs.com/package/sniic-design-system).
 
-## Rodando
+## Do que se trata
+
+O **Cultura em Números 2026** é a publicação do SNIIC (Sistema Nacional de
+Informações e Indicadores Culturais) que reúne indicadores sobre a cultura
+brasileira, organizados nos **8 eixos do Plano Nacional de Cultura**. A versão
+impressa sai em PDF; este repositório é a versão **digital**: cada eixo vira uma
+narrativa curta em scroll (*scrollytelling*), em que o texto avança e o gráfico
+ao lado revela as suas etapas.
+
+- **Página inicial (`/`):** índice com os 8 eixos. Os que ainda não têm
+  narrativa aparecem como "Em preparação".
+- **Página do eixo (`/eixo/<n>`):** abertura, principais achados, capítulos com
+  texto e gráficos, e fechamento.
+
+Por ora só o **Eixo 6** (Economia Criativa, Economia Solidária, Trabalho,
+Emprego, Renda e Proteção Social) está pronto, com seis gráficos sobre o peso da
+economia criativa, a informalidade, a renda e o porte das empresas (fontes: PNAD
+Contínua, SIIC/IBGE e RAIS). Os números foram transcritos do PDF impresso e são
+provisórios até a chegada dos dados oficiais (veja [Dados](#dados)).
+
+Os dados são tratados nos repositórios de cada eixo (ex.:
+`cultura-em-numeros-eixo-6`); aqui entram só os JSON finais que alimentam os
+gráficos.
+
+## Rodando localmente
+
+### Pré-requisitos
+
+- **Node.js 22.17 ou mais recente** (exigência do SvelteKit 3). O `.npmrc` tem
+  `engine-strict=true`, então o `npm install` falha com versões mais antigas.
+  Confira com `node -v`.
+- npm (vem com o Node).
+
+### Comandos
 
 ```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run check    # svelte-check / TypeScript
-npm run build    # build de produção
+npm install        # instala as dependências
+npm run dev        # servidor de desenvolvimento em http://localhost:5173
+npm run check      # svelte-check / TypeScript
+npm run build      # build de produção
+npm run preview    # serve o build localmente para conferir
 ```
+
+Depois do `npm run dev`, abra <http://localhost:5173> e entre no Eixo 6
+(<http://localhost:5173/eixo/6>).
 
 ## Estrutura
 
