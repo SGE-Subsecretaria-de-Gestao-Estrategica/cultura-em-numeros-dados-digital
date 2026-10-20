@@ -1,0 +1,64 @@
+/* Estilos do design system: o `exports` do pacote só expõe a raiz,
+   então o CSS é importado pelo caminho em node_modules. */
+@import '../../../node_modules/sniic-design-system/dist/sniic.css';
+
+/* General Sans: tipografia dos gráficos Eixo 1 e `figuras`, distribuída no pacote. */
+@font-face {
+	font-family: 'General Sans Variable';
+	src: url('../../../node_modules/sniic-design-system/dist/typefaces/GeneralSans-Variable.ttf')
+		format('truetype-variations');
+	font-weight: 200 700;
+	font-display: swap;
+}
+
+:root {
+	/* As fontes da publicação impressa (conferidas no PDF do Eixo 6):
+	   - Rawline: texto corrido e títulos dos achados (CDN do gov.br, família completa);
+	   - General Sans: títulos e gráficos (distribuída no sniic-design-system);
+	   - Luckiest Guy: os números grandes da capa e dos capítulos (Google Fonts);
+	   - Author: os valores em destaque, como "3,1%" e "R$ 5.093" (Fontshare). */
+	--font-body: 'Rawline', system-ui, sans-serif;
+	--font-display: 'General Sans Variable', var(--font-body);
+	--font-numero: 'Luckiest Guy', var(--font-display);
+	--font-valor: 'Author', var(--font-display);
+	/* Tokens semânticos sobre as paletas base e neutral do sniic-design-system,
+	   que o layout publica no :root como --base-* e --neutral-* (src/lib/tema.ts). */
+	--ink: var(--neutral-300);
+	--ink-strong: var(--neutral-400);
+	--ink-muted: var(--neutral-200);
+	--ink-faint: var(--neutral-100);
+	--paper: var(--base-100);
+	--paper-muted: var(--base-200);
+	--rule: var(--base-300);
+	--rule-strong: var(--neutral-100);
+	--measure: 40rem;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-body);
+	color: var(--ink);
+	background: var(--paper);
+	line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
