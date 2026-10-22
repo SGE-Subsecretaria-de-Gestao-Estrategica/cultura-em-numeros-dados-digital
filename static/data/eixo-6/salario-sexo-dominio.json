@@ -1,52 +1,52 @@
 {
- "status": "transcrito-pdf",
- "nota": "Valores transcritos dos rótulos do PDF (arredondados). Substituir pela base oficial. Em Apresentações artísticas e celebrações, a ordem foi inferida do texto (mulheres recebem 5,7% a mais).",
+ "status": "oficial",
+ "nota": "Tabela 6.20 do Eixo 6 (RAIS 2025). Valores deflacionados a preços de 2024.",
  "props": {
   "data": [
    {
-    "label": "Equipamentos e materiais de apoio",
-    "before": 5.1,
-    "after": 6.9
-   },
-   {
-    "label": "Mídias audiovisuais e interativas",
-    "before": 5.1,
-    "after": 5.4
-   },
-   {
-    "label": "Livro e imprensa",
-    "before": 3.4,
-    "after": 4.1
-   },
-   {
-    "label": "Patrimônio natural e cultural",
-    "before": 3.5,
-    "after": 3.8
-   },
-   {
     "label": "Apresentações artísticas e celebrações",
-    "before": 3.8,
-    "after": 3.6
-   },
-   {
-    "label": "Design e serviços criativos",
-    "before": 2.9,
-    "after": 3.4
+    "before": 3.754,
+    "after": 3.553
    },
    {
     "label": "Artes visuais e artesanato",
-    "before": 2.8,
-    "after": 3.0
+    "before": 2.817,
+    "after": 2.994
    },
    {
-    "label": "Esportes e recreação",
-    "before": 2.3,
-    "after": 2.7
+    "label": "Design e serviços criativos",
+    "before": 2.918,
+    "after": 3.393
    },
    {
     "label": "Educação e capacitação",
-    "before": 2.3,
-    "after": 2.6
+    "before": 2.263,
+    "after": 2.611
+   },
+   {
+    "label": "Equipamentos e materiais de apoio",
+    "before": 5.06,
+    "after": 6.936
+   },
+   {
+    "label": "Esportes e recreação",
+    "before": 2.314,
+    "after": 2.73
+   },
+   {
+    "label": "Livro e imprensa",
+    "before": 3.38,
+    "after": 4.145
+   },
+   {
+    "label": "Mídias audiovisuais e interativas",
+    "before": 5.105,
+    "after": 5.429
+   },
+   {
+    "label": "Patrimônio natural e cultural",
+    "before": 3.541,
+    "after": 3.756
    }
   ]
  }

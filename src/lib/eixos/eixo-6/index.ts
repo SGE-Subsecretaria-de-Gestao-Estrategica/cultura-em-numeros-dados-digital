@@ -8,9 +8,9 @@ const FONTE_RAIS = 'Fonte: RAIS.';
 /**
  * O mapa usa o mesmo formatador para as UFs e para a referência: as UFs saem
  * arredondadas, como no PDF, e a média nacional com uma casa. Mantenha igual
- * ao `reference` de `informalidade-uf.json`.
+ * ao `reference` de `informalidade-uf.json` (gerado por `npm run dados:eixo-6`).
  */
-const INFORMALIDADE_MEDIA_BR = 40.6;
+const INFORMALIDADE_MEDIA_BR = 40.606;
 const pctUf = (v: number) => pctPontos(v === INFORMALIDADE_MEDIA_BR ? 1 : 0)(v);
 
 const colunasPorte: TabelaBarrasColuna[] = [
@@ -254,7 +254,7 @@ export const eixo6: EixoConfig = {
 						{
 							etapa: 2,
 							texto:
-								'Em **18 estados**, a taxa superou a média da economia brasileira, de **40,6%**. A parte em vermelho mostra o tamanho dessa diferença.'
+								'Em **20 estados**, a taxa superou a média da economia brasileira, de **40,6%**. A parte em vermelho mostra o tamanho dessa diferença.'
 						},
 						{
 							etapa: 3,

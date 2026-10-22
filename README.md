@@ -21,8 +21,7 @@ ao lado revela as suas etapas.
 Por ora só o **Eixo 6** (Economia Criativa, Economia Solidária, Trabalho,
 Emprego, Renda e Proteção Social) está pronto, com seis gráficos sobre o peso da
 economia criativa, a informalidade, a renda e o porte das empresas (fontes: PNAD
-Contínua, SIIC/IBGE e RAIS). Os números foram transcritos do PDF impresso e são
-provisórios até a chegada dos dados oficiais (veja [Dados](#dados)).
+Contínua, SIIC/IBGE e RAIS), alimentados pelos dados oficiais do eixo (veja [Dados](#dados)).
 
 Os dados são tratados nos repositórios de cada eixo (ex.:
 `cultura-em-numeros-eixo-6`); aqui entram só os JSON finais que alimentam os
@@ -97,16 +96,28 @@ existe, a seção aparece como **Dados pendentes**, com o formato esperado e a
 etapa de cada passo, para revisar a narrativa antes dos números chegarem.
 `status: "transcrito-pdf"` mostra um aviso de dados provisórios sob o gráfico.
 
-### Eixo 6: situação dos dados
+### Eixo 6: de onde vêm os dados
 
-| Gráfico | Arquivo | Situação |
+Os JSON do Eixo 6 são gerados das tabelas finais do repositório
+[`cultura-em-numeros-eixo-6`](https://github.com/SGE-Subsecretaria-de-Gestao-Estrategica/cultura-em-numeros-eixo-6)
+(`analytics/outputs/tables/`). Com os dois repositórios lado a lado:
+
+```bash
+npm run dados:eixo-6                          # lê ../cultura-em-numeros-eixo-6
+npm run dados:eixo-6 -- /caminho/para/tables  # ou outra pasta
+```
+
+| Gráfico | Arquivo | Tabelas |
 |---|---|---|
-| Trabalhadores e participação (`LinhaParticipacao`) | `trabalhadores.json` | transcrito do PDF |
-| Informalidade EC × Brasil (`LinhasDiferenca`) | `informalidade.json` | transcrito do PDF |
-| Informalidade por UF e capital (`MapaHexagonal`) | `informalidade-uf.json` | transcrito do PDF |
-| Salário por setor (`LinhasComparadas`) | `salario-setores.json` | **pendente** (o PDF só rotula alguns anos) |
-| Salário de mulheres e homens por domínio (`LinhasAntesDepois`) | `salario-sexo-dominio.json` | transcrito do PDF |
-| Porte das empresas (`TabelaBarras`) | `porte-empresas.json` | transcrito do PDF |
+| Trabalhadores e participação (`LinhaParticipacao`) | `trabalhadores.json` | 6.5 e 6.6 |
+| Informalidade EC × Brasil (`LinhasDiferenca`) | `informalidade.json` | 6.8 |
+| Informalidade por UF e capital (`MapaHexagonal`) | `informalidade-uf.json` | 6.9.1, 6.9.2 e 6.8 (média) |
+| Salário por setor (`LinhasComparadas`) | `salario-setores.json` | 6.17 |
+| Salário de mulheres e homens por domínio (`LinhasAntesDepois`) | `salario-sexo-dominio.json` | 6.20 |
+| Porte das empresas (`TabelaBarras`) | `porte-empresas.json` | 6.27 e 6.28_6.29 |
+
+Ao atualizar os dados, confira os números citados nos textos de
+`src/lib/eixos/eixo-6/index.ts`: eles não são recalculados.
 
 ## Novo eixo
 

@@ -1,57 +1,57 @@
 {
- "status": "transcrito-pdf",
- "nota": "Valores transcritos dos rótulos do PDF (arredondados). Substituir pela base oficial. Os trabalhadores estão em milhões com uma casa decimal.",
+ "status": "oficial",
+ "nota": "Tabelas 6.5 e 6.6 do Eixo 6 (PNAD Contínua e SIIC/IBGE).",
  "props": {
   "data": [
    {
     "year": 2015,
-    "value": 5200000,
-    "share": 0.0562
+    "value": 5155081,
+    "share": 0.05624
    },
    {
     "year": 2016,
-    "value": 5000000,
-    "share": 0.0561
+    "value": 5043010,
+    "share": 0.05609
    },
    {
     "year": 2017,
-    "value": 5100000,
-    "share": 0.0567
+    "value": 5110816,
+    "share": 0.05667
    },
    {
     "year": 2018,
-    "value": 5200000,
-    "share": 0.0563
+    "value": 5157519,
+    "share": 0.05635
    },
    {
     "year": 2019,
-    "value": 5400000,
+    "value": 5359583,
     "share": 0.0573
    },
    {
     "year": 2020,
-    "value": 4800000,
+    "value": 4751103,
     "share": 0.0557
    },
    {
     "year": 2021,
-    "value": 4800000,
-    "share": 0.055
+    "value": 4837353,
+    "share": 0.05501
    },
    {
     "year": 2022,
-    "value": 5300000,
-    "share": 0.0558
+    "value": 5312553,
+    "share": 0.05582
    },
    {
     "year": 2023,
-    "value": 5700000,
-    "share": 0.0576
+    "value": 5688917,
+    "share": 0.05761
    },
    {
     "year": 2024,
-    "value": 5900000,
-    "share": 0.0579
+    "value": 5862311,
+    "share": 0.05786
    }
   ]
  }

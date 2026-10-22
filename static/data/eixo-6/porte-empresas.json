@@ -1,42 +1,42 @@
 {
- "status": "transcrito-pdf",
- "nota": "Valores transcritos dos rótulos do PDF (arredondados). Substituir pela base oficial.",
+ "status": "oficial",
+ "nota": "Tabelas 6.27 (estabelecimentos) e 6.28_6.29 (trabalhadores e renda) do Eixo 6 (RAIS 2025). Renda deflacionada a preços de 2024.",
  "props": {
   "rows": [
    {
     "label": "Microempresa",
     "note": "até 9 funcionários",
     "values": [
-     85.3,
-     22.9,
-     2.5
+     85.26,
+     22.89,
+     2.486
     ]
    },
    {
     "label": "Pequena empresa",
     "note": "10 a 49 funcionários",
     "values": [
-     12.5,
-     27.0,
-     3.4
+     12.45,
+     27.01,
+     3.444
     ]
    },
    {
     "label": "Média empresa",
     "note": "50 a 99 funcionários",
     "values": [
-     1.3,
-     10.0,
-     4.8
+     1.28,
+     9.95,
+     4.795
     ]
    },
    {
     "label": "Grande empresa",
     "note": "100 ou mais funcionários",
     "values": [
-     1.0,
-     40.2,
-     7.7
+     1,
+     40.15,
+     7.684
     ]
    }
   ]

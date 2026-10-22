@@ -1,0 +1,258 @@
+{
+ "status": "oficial",
+ "nota": "Tabela 6.17 do Eixo 6 (RAIS e SIIC/IBGE). Valores deflacionados a preços de 2024.",
+ "props": {
+  "data": [
+   {
+    "group": "Economia criativa",
+    "year": 2016,
+    "value": 4873.72
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2017,
+    "value": 5015.28
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2018,
+    "value": 4944.21
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2019,
+    "value": 4997.59
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2020,
+    "value": 4844.71
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2021,
+    "value": 4644.37
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2022,
+    "value": 5463.17
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2023,
+    "value": 4921.29
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2024,
+    "value": 5008.55
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2025,
+    "value": 5093.45
+   },
+   {
+    "group": "Média do Brasil",
+    "year": 2016,
+    "value": 4334.87
+   },
+   {
+    "group": "Média do Brasil",
+    "year": 2017,
+    "value": 4402.73
+   },
+   {
+    "group": "Média do Brasil",
+    "year": 2018,
+    "value": 4330.28
+   },
+   {
+    "group": "Média do Brasil",
+    "year": 2019,
+    "value": 4311.29
+   },
+   {
+    "group": "Média do Brasil",
+    "year": 2020,
+    "value": 4091.68
+   },
+   {
+    "group": "Média do Brasil",
+    "year": 2021,
+    "value": 3775.46
+   },
+   {
+    "group": "Média do Brasil",
+    "year": 2022,
+    "value": 4491.91
+   },
+   {
+    "group": "Média do Brasil",
+    "year": 2023,
+    "value": 3936.75
+   },
+   {
+    "group": "Média do Brasil",
+    "year": 2024,
+    "value": 4022.43
+   },
+   {
+    "group": "Média do Brasil",
+    "year": 2025,
+    "value": 4075.48
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2016,
+    "value": 9645.35
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2017,
+    "value": 9455.59
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2018,
+    "value": 9224.7
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2019,
+    "value": 9261.35
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2020,
+    "value": 8458.38
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2021,
+    "value": 7680.4
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2022,
+    "value": 10025.51
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2023,
+    "value": 8094.75
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2024,
+    "value": 8270.73
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2025,
+    "value": 8431.02
+   },
+   {
+    "group": "Construção civil",
+    "year": 2016,
+    "value": 3559.03
+   },
+   {
+    "group": "Construção civil",
+    "year": 2017,
+    "value": 3534.28
+   },
+   {
+    "group": "Construção civil",
+    "year": 2018,
+    "value": 3400.94
+   },
+   {
+    "group": "Construção civil",
+    "year": 2019,
+    "value": 3343.65
+   },
+   {
+    "group": "Construção civil",
+    "year": 2020,
+    "value": 3081.85
+   },
+   {
+    "group": "Construção civil",
+    "year": 2021,
+    "value": 2891.48
+   },
+   {
+    "group": "Construção civil",
+    "year": 2022,
+    "value": 4028.02
+   },
+   {
+    "group": "Construção civil",
+    "year": 2023,
+    "value": 3000.9
+   },
+   {
+    "group": "Construção civil",
+    "year": 2024,
+    "value": 3084.22
+   },
+   {
+    "group": "Construção civil",
+    "year": 2025,
+    "value": 3134.9
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2016,
+    "value": 2720.55
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2017,
+    "value": 2791.41
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2018,
+    "value": 2739.19
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2019,
+    "value": 2707.22
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2020,
+    "value": 2639.72
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2021,
+    "value": 2448.74
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2022,
+    "value": 2790.08
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2023,
+    "value": 2640.62
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2024,
+    "value": 2751.84
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2025,
+    "value": 2843.81
+   }
+  ]
+ }
+}
