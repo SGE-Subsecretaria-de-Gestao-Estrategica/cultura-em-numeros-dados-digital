@@ -216,12 +216,9 @@ export const eixo6: EixoConfig = {
 					id: 'informalidade-uf',
 					grafico: 'MapaHexagonal',
 					formatoDados: '{ values: { uf, a, b }[], reference }, em %: a = estado, b = capital',
-					// No desktop, a legenda vai para o canto vazio do mapa (como no PDF)
-					// e o mapa encolhe até caber na tela; no celular, fica abaixo.
-					propsDesktop: { legend: 'inline' },
+					// No desktop, o mapa encolhe até caber na tela; a legenda vai para o
+					// pé da coluna de texto (veja `legenda` em GRAFICOS).
 					caberNaTela: true,
-					// O padrão de pontos do impresso, que ali acompanha o tema territorial.
-					fundo: 'pontos',
 					props: {
 						title: 'Norte e Nordeste concentram a informalidade',
 						subtitle: 'Taxa de informalidade da economia criativa no estado e na capital, comparada à média da economia brasileira, 2024',
@@ -231,7 +228,7 @@ export const eixo6: EixoConfig = {
 						referenceLabel: 'Média da economia brasileira',
 						formatValue: pctUf,
 						emphasizedRegions: ['Norte', 'Nordeste'],
-						legendText: {
+						textoLegenda: {
 							totalText: 'Taxa de informalidade da economia criativa (%)',
 							excessLabel: 'Em vermelho:',
 							excessText: 'Quanto a informalidade da economia criativa supera a média brasileira',

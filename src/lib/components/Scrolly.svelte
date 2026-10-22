@@ -15,17 +15,22 @@
 		graphic: Snippet<[step: number]>;
 		/** Fundo decorativo atrás da coluna de texto, como o padrão de pontos. */
 		fundo?: Snippet;
+		/**
+		 * Bloco preso ao pé da coluna de texto (só no desktop), como a legenda de
+		 * um gráfico: fica visível enquanto o bloco de scroll passa pela tela.
+		 */
+		lateral?: Snippet;
 		/** Fração da altura da tela em que uma etapa é ativada (lida só na criação). */
 		offset?: number;
 	};
 
-	let { steps, graphic, fundo, offset = 0.6 }: Props = $props();
+	let { steps, graphic, fundo, lateral, offset = 0.6 }: Props = $props();
 
 	const scrolly = new ScrollySteps({ offset: untrack(() => offset), initialStep: 0 });
 	onDestroy(() => scrolly.destroy());
 </script>
 
-<section class="scrolly">
+<section class="scrolly" class:com-lateral={lateral}>
 	<div class="graphic">
 		{@render graphic(scrolly.step)}
 	</div>
@@ -40,6 +45,10 @@
 			</div>
 		{/each}
 	</div>
+
+	{#if lateral}
+		<div class="lateral">{@render lateral()}</div>
+	{/if}
 </section>
 
 <style>
@@ -89,6 +98,11 @@
 	/* O fundo decorativo só no desktop: no celular, a coluna de texto passa por
 	   cima do gráfico e o padrão cobriria os dados. */
 	.steps > :global(.padrao) {
+		display: none;
+	}
+
+	/* No celular não há coluna livre para ele. */
+	.lateral {
 		display: none;
 	}
 
@@ -149,6 +163,28 @@
 			grid-column: 1;
 			grid-row: 1;
 			margin-top: 0;
+		}
+
+		/* No pé da coluna de texto, preso ao fundo da tela enquanto a seção
+		   passa. O fundo da página cobre o texto que rola por baixo. */
+		.lateral {
+			display: block;
+			grid-column: 1;
+			grid-row: 1;
+			align-self: end;
+			position: sticky;
+			bottom: 0;
+			z-index: 2;
+			padding: 1.5rem 0 2rem;
+			background: var(--paper);
+		}
+
+		/* O bloco lateral ocupa o pé da coluna: o texto sobe para o topo do
+		   passo e os passos ficam mais próximos, para sempre haver um à vista
+		   acima dele. Use junto com um `offset` menor. */
+		.com-lateral .step {
+			align-items: flex-start;
+			min-height: 60vh;
 		}
 
 		/* No desktop o texto tem coluna própria: alinha com a margem, sem recuo,

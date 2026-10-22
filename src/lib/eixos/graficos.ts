@@ -21,17 +21,23 @@ import {
 	type ChartStep,
 	type TabelaBarrasColuna
 } from 'sniic-design-system';
+import LegendaMapaHexagonal from '#lib/components/LegendaMapaHexagonal.svelte';
 
 /**
  * Os gráficos interativos do design system que a narrativa usa. Para usar
  * outro, acrescente-o aqui com suas etapas.
  */
-type Definicao = {
+export type Definicao = {
 	// As declarações do pacote tipam os componentes como `SvelteComponent`
 	// genérico, sem props; o contrato de cada um está em `data.d.ts`.
 	componente: Component<Record<string, unknown>>;
 	/** Etapas do gráfico, a partir das props já mescladas. */
 	etapas: (props: Record<string, unknown>) => ChartStep[];
+	/**
+	 * Legenda que o gráfico não desenha, como componente à parte; recebe as
+	 * mesmas props dele. A seção a põe ao lado do gráfico ou abaixo dele.
+	 */
+	legenda?: Component<Record<string, unknown>>;
 };
 
 const fixas = (steps: ChartStep[]) => () => steps;
@@ -46,7 +52,11 @@ export const GRAFICOS = {
 	BarrasRanking: { componente: as(BarrasRankingChart), etapas: fixas(BARRAS_RANKING_STEPS) },
 	BolhasComparadas: { componente: as(BolhasComparadasChart), etapas: fixas(BOLHAS_COMPARADAS_STEPS) },
 	MapaUf: { componente: as(MapaUfChart), etapas: fixas(MAPA_CLASSES_STEPS) },
-	MapaHexagonal: { componente: as(MapaHexagonalChart), etapas: fixas(MAPA_HEXAGONAL_STEPS) },
+	MapaHexagonal: {
+		componente: as(MapaHexagonalChart),
+		etapas: fixas(MAPA_HEXAGONAL_STEPS),
+		legenda: as(LegendaMapaHexagonal)
+	},
 	TabelaBarras: {
 		componente: as(TabelaBarrasChart),
 		etapas: (props) =>

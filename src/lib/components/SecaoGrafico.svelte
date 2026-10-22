@@ -7,7 +7,7 @@
 <script lang="ts">
 	import { MediaQuery } from 'svelte/reactivity';
 	import { caberNaAltura } from '#lib/attachments/caberNaAltura.ts';
-	import { GRAFICOS } from '#lib/eixos/graficos.ts';
+	import { GRAFICOS, type Definicao } from '#lib/eixos/graficos.ts';
 	import type { ArquivoDados, SecaoGrafico } from '#lib/eixos/types.ts';
 	import PadraoPontos from './PadraoPontos.svelte';
 	import Scrolly from './Scrolly.svelte';
@@ -20,7 +20,7 @@
 
 	let { secao, dados, pillarId }: Props = $props();
 
-	let definicao = $derived(GRAFICOS[secao.grafico]);
+	let definicao: Definicao = $derived(GRAFICOS[secao.grafico]);
 	// Mesmo ponto de quebra do Scrolly, onde texto e gráfico ficam lado a lado.
 	const desktop = new MediaQuery('min-width: 900px');
 
@@ -47,7 +47,21 @@
 	const etapaAtiva = (indice: number) => etapaDoPasso[indice] ?? -1;
 </script>
 
-<Scrolly steps={secao.passos.map((p) => p.texto)}>
+<!-- A legenda, quando o gráfico tem uma à parte: no desktop, no pé da coluna
+	de texto, e o gráfico fica com a coluna inteira; no celular, abaixo dele.
+	Com ela, a etapa ativa mais acima, onde o texto não passa por trás dela. -->
+{#snippet legenda()}
+	{#if definicao.legenda}
+		{@const Legenda = definicao.legenda}
+		<Legenda {...propsGrafico} />
+	{/if}
+{/snippet}
+
+<Scrolly
+	steps={secao.passos.map((p) => p.texto)}
+	lateral={dados && definicao.legenda && desktop.current ? legenda : undefined}
+	offset={definicao.legenda ? 0.4 : undefined}
+>
 	{#snippet fundo()}
 		{#if secao.fundo === 'pontos'}<PadraoPontos semente={secao.id.length} />{/if}
 	{/snippet}
@@ -56,6 +70,9 @@
 			{@const Grafico = definicao.componente}
 			<div class="grafico" {@attach caberNaAltura(() => !!secao.caberNaTela && desktop.current)}>
 				<Grafico {...propsGrafico} step={etapaAtiva(indice)} />
+				{#if definicao.legenda && !desktop.current}
+					<div class="legenda">{@render legenda()}</div>
+				{/if}
 				{#if dados.status === 'transcrito-pdf'}
 					<p class="provisorio" title={dados.nota}>Dados provisórios, transcritos do PDF.</p>
 				{/if}
@@ -83,6 +100,10 @@
 	.grafico {
 		width: 100%;
 		margin-inline: auto;
+	}
+
+	.legenda {
+		margin-top: 1rem;
 	}
 
 	.provisorio {
