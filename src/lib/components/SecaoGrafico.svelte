@@ -45,6 +45,7 @@
 	});
 
 	const etapaAtiva = (indice: number) => etapaDoPasso[indice] ?? -1;
+	const destaqueAtivo = (indice: number) => secao.passos[indice]?.destaque ?? null;
 </script>
 
 <!-- A legenda, quando o gráfico tem uma à parte: no desktop, no pé da coluna
@@ -61,6 +62,7 @@
 	steps={secao.passos.map((p) => p.texto)}
 	lateral={dados && definicao.legenda && desktop.current ? legenda : undefined}
 	offset={definicao.legenda ? 0.4 : undefined}
+	largo={secao.largo}
 >
 	{#snippet fundo()}
 		{#if secao.fundo === 'pontos'}<PadraoPontos semente={secao.id.length} />{/if}
@@ -69,7 +71,7 @@
 		{#if dados}
 			{@const Grafico = definicao.componente}
 			<div class="grafico" {@attach caberNaAltura(() => !!secao.caberNaTela && desktop.current)}>
-				<Grafico {...propsGrafico} step={etapaAtiva(indice)} />
+				<Grafico {...propsGrafico} step={etapaAtiva(indice)} highlight={destaqueAtivo(indice)} />
 				{#if definicao.legenda && !desktop.current}
 					<div class="legenda">{@render legenda()}</div>
 				{/if}

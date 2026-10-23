@@ -255,7 +255,7 @@
 	   "Eixo" por cima; o título e a apresentação à direita. */
 	.capa {
 		background: var(--eixo-primary);
-		color: var(--ink);
+		color: var(--eixo-ink);
 		overflow: hidden;
 	}
 
@@ -291,7 +291,7 @@
 		line-height: 1;
 		/* Descarta o espaço do descendente, que o algarismo não usa. */
 		margin-bottom: -0.3em;
-		color: var(--eixo-secondary-variant);
+		color: var(--eixo-numero);
 		user-select: none;
 	}
 
@@ -320,7 +320,7 @@
 		font-weight: 700;
 		line-height: 1.1;
 		letter-spacing: -0.01em;
-		color: var(--ink);
+		color: var(--eixo-ink);
 	}
 
 	.capa-texto p {
@@ -350,7 +350,7 @@
 	.abertura {
 		margin-top: 4rem;
 		background: var(--eixo-primary);
-		color: var(--ink);
+		color: var(--eixo-ink);
 		overflow: hidden;
 	}
 
@@ -381,7 +381,7 @@
 		font-size: clamp(1.25rem, 2.5vw, 2rem);
 		font-weight: 700;
 		line-height: 1;
-		color: var(--ink);
+		color: var(--eixo-ink);
 	}
 
 	.marca-eixo span {
@@ -415,7 +415,7 @@
 		font-size: var(--numero);
 		font-weight: 400;
 		line-height: 1;
-		color: var(--eixo-secondary-variant);
+		color: var(--eixo-numero);
 		user-select: none;
 	}
 
@@ -431,7 +431,7 @@
 		font-weight: 700;
 		line-height: 1.12;
 		letter-spacing: -0.01em;
-		color: var(--ink);
+		color: var(--eixo-ink);
 		/* Contorno na cor do fundo, por trás do preenchimento, para o título se
 		   destacar onde passa sobre o número. */
 		-webkit-text-stroke: 0.14em var(--eixo-primary);

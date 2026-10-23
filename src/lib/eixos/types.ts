@@ -13,6 +13,11 @@ export type Passo = {
 	/** Os trechos entre `**` saem em destaque: `'chegou a **44,6%** em 2024'`. */
 	texto: string;
 	etapa?: number;
+	/**
+	 * Série, categoria ou região que o gráfico realça neste parágrafo (a prop
+	 * `highlight` do design system); as demais esmaecem.
+	 */
+	destaque?: string;
 };
 
 /** Um gráfico com scrollytelling. */
@@ -37,6 +42,11 @@ export type SecaoGrafico = {
 	 * gráficos cuja altura cresce com a largura, como os mapas.
 	 */
 	caberNaTela?: boolean;
+	/**
+	 * No desktop, dá mais largura ao gráfico e estreita a coluna de texto. Para
+	 * gráficos com muitas colunas, como uma série longa de anos.
+	 */
+	largo?: boolean;
 	/** Fundo decorativo atrás do texto do scroll: o padrão de pontos do impresso. */
 	fundo?: 'pontos';
 	passos: Passo[];

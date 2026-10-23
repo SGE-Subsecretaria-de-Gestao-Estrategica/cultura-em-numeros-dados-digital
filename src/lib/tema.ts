@@ -1,4 +1,4 @@
-import { basePalette, eixoPalettes, neutralPalette } from 'sniic-design-system';
+import { basePalette, eixoPalettes, neutralPalette, pickContrastInk } from 'sniic-design-system';
 
 /** Eixo cuja paleta vale quando o eixo não tem uma própria no design system. */
 export const EIXO_PADRAO = 6;
@@ -22,9 +22,32 @@ export const VARIAVEIS_BASE = {
 	...variaveis('eixo', paletaDoEixo(EIXO_PADRAO))
 };
 
-/** A paleta de um eixo como `style` inline: --eixo-primary, --eixo-secondary… */
+/**
+ * Tinta do texto sobre a cor principal do eixo (capa e aberturas de
+ * capítulo): escura sobre o amarelo do Eixo 6, clara sobre o vermelho do Eixo 1.
+ */
+const tintaSobre = (fundo: string) => pickContrastInk(fundo, { dark: neutralPalette[300] });
+
+type Paleta = ReturnType<typeof paletaDoEixo>;
+
+/**
+ * Cor dos números grandes da capa e das aberturas de capítulo, como no
+ * impresso: o rosa sobre o vermelho do Eixo 1; nos demais, a secundária.
+ */
+const COR_NUMERO: Partial<Record<number, keyof Paleta>> = { 1: 'primaryVariant' };
+
+/**
+ * A paleta de um eixo como `style` inline: --eixo-primary, --eixo-secondary…,
+ * mais --eixo-ink, a tinta do texto sobre --eixo-primary, e --eixo-numero, a
+ * cor dos números grandes.
+ */
 export function estiloDoEixo(pillarId: number): string {
-	return Object.entries(variaveis('eixo', paletaDoEixo(pillarId)))
+	const paleta = paletaDoEixo(pillarId);
+	return Object.entries({
+		...variaveis('eixo', paleta),
+		'--eixo-ink': tintaSobre(paleta.primary),
+		'--eixo-numero': paleta[COR_NUMERO[pillarId] ?? 'secondaryVariant']
+	})
 		.map(([nome, cor]) => `${nome}: ${cor}`)
 		.join('; ');
 }

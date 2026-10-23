@@ -22,15 +22,17 @@
 		lateral?: Snippet;
 		/** Fração da altura da tela em que uma etapa é ativada (lida só na criação). */
 		offset?: number;
+		/** No desktop, um bloco mais largo e uma coluna de texto mais estreita. */
+		largo?: boolean;
 	};
 
-	let { steps, graphic, fundo, lateral, offset = 0.6 }: Props = $props();
+	let { steps, graphic, fundo, lateral, offset = 0.6, largo = false }: Props = $props();
 
 	const scrolly = new ScrollySteps({ offset: untrack(() => offset), initialStep: 0 });
 	onDestroy(() => scrolly.destroy());
 </script>
 
-<section class="scrolly" class:com-lateral={lateral}>
+<section class="scrolly" class:com-lateral={lateral} class:largo>
 	<div class="graphic">
 		{@render graphic(scrolly.step)}
 	</div>
@@ -148,6 +150,13 @@
 		.scrolly {
 			grid-template-columns: 22rem minmax(0, 1fr);
 			gap: 3rem;
+		}
+
+		/* Para gráficos com muitas colunas, como uma série longa de anos. */
+		.scrolly.largo {
+			grid-template-columns: 17rem minmax(0, 1fr);
+			gap: 2.5rem;
+			max-width: 90rem;
 		}
 
 		.graphic {
