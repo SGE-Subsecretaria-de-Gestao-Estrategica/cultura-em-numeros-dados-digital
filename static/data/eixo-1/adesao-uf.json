@@ -1,0 +1,116 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do PDF do Eixo 1 (Adesão dos Estados e Distrito Federal ao SNC; Plataforma do SNC, até agosto de 2026).",
+ "props": {
+  "values": [
+   {
+    "uf": "AC",
+    "category": "Adesão sem CPF implementado"
+   },
+   {
+    "uf": "AL",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "AM",
+    "category": "Adesão sem CPF implementado"
+   },
+   {
+    "uf": "AP",
+    "category": "Adesão sem CPF implementado"
+   },
+   {
+    "uf": "BA",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "CE",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "DF",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "ES",
+    "category": "Adesão com CPF implementado"
+   },
+   {
+    "uf": "GO",
+    "category": "Adesão com CPF implementado"
+   },
+   {
+    "uf": "MA",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "MG",
+    "category": "Adesão sem CPF implementado"
+   },
+   {
+    "uf": "MS",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "MT",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "PA",
+    "category": "Adesão sem CPF implementado"
+   },
+   {
+    "uf": "PB",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "PE",
+    "category": "Adesão sem CPF implementado"
+   },
+   {
+    "uf": "PI",
+    "category": "Adesão com CPF implementado"
+   },
+   {
+    "uf": "PR",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "RJ",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "RN",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "RO",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "RR",
+    "category": "Adesão sem CPF implementado"
+   },
+   {
+    "uf": "RS",
+    "category": "Adesão sem CPF implementado"
+   },
+   {
+    "uf": "SC",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "SE",
+    "category": "Adesão com CPF implementado e lei do sistema de cultura"
+   },
+   {
+    "uf": "SP",
+    "category": "Adesão sem CPF implementado"
+   },
+   {
+    "uf": "TO",
+    "category": "Adesão sem CPF implementado"
+   }
+  ]
+ }
+}

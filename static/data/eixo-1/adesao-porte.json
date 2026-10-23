@@ -1,0 +1,24 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do PDF do Eixo 1 (Adesões municipais ao SNC por porte populacional; Plataforma do SNC, até agosto de 2026). O PDF só dá os extremos com uma casa (64,1% e 96,9%).",
+ "props": {
+  "data": [
+   {
+    "label": "Grande porte",
+    "value": 96.9
+   },
+   {
+    "label": "Médio porte",
+    "value": 90
+   },
+   {
+    "label": "Pequeno porte II",
+    "value": 82
+   },
+   {
+    "label": "Pequeno porte I",
+    "value": 64.1
+   }
+  ]
+ }
+}

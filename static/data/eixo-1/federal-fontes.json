@@ -1,0 +1,284 @@
+{
+ "status": "oficial",
+ "nota": "federal-por-fonte.json (nominal) do repositório do Eixo 1: SIOP, SALIC e Ancine. Em bilhões de reais correntes.",
+ "props": {
+  "data": [
+   {
+    "label": "2003",
+    "values": {
+     "execucao": 0.275,
+     "rouanet": 0,
+     "audiovisual": 0,
+     "fsa": 0,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2004",
+    "values": {
+     "execucao": 0.399,
+     "rouanet": 0,
+     "audiovisual": 0,
+     "fsa": 0,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2005",
+    "values": {
+     "execucao": 0.543,
+     "rouanet": 0,
+     "audiovisual": 0,
+     "fsa": 0,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2006",
+    "values": {
+     "execucao": 0.661,
+     "rouanet": 0.363,
+     "audiovisual": 0.17,
+     "fsa": 0,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2007",
+    "values": {
+     "execucao": 0.824,
+     "rouanet": 0.661,
+     "audiovisual": 0.158,
+     "fsa": 0.01,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2008",
+    "values": {
+     "execucao": 0.983,
+     "rouanet": 0.857,
+     "audiovisual": 0.168,
+     "fsa": 0.007,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2009",
+    "values": {
+     "execucao": 1.222,
+     "rouanet": 1.038,
+     "audiovisual": 0.141,
+     "fsa": 0.003,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2010",
+    "values": {
+     "execucao": 1.497,
+     "rouanet": 1.319,
+     "audiovisual": 0.182,
+     "fsa": 0.004,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2011",
+    "values": {
+     "execucao": 1.645,
+     "rouanet": 1.329,
+     "audiovisual": 0.179,
+     "fsa": 0.055,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2012",
+    "values": {
+     "execucao": 1.965,
+     "rouanet": 1.643,
+     "audiovisual": 0.158,
+     "fsa": 0.081,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2013",
+    "values": {
+     "execucao": 2.279,
+     "rouanet": 1.241,
+     "audiovisual": 0.193,
+     "fsa": 0.264,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2014",
+    "values": {
+     "execucao": 1.979,
+     "rouanet": 1.419,
+     "audiovisual": 0.274,
+     "fsa": 0,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2015",
+    "values": {
+     "execucao": 1.922,
+     "rouanet": 1.323,
+     "audiovisual": 0.28,
+     "fsa": 0.101,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2016",
+    "values": {
+     "execucao": 1.991,
+     "rouanet": 1.305,
+     "audiovisual": 0.34,
+     "fsa": 0.11,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2017",
+    "values": {
+     "execucao": 1.979,
+     "rouanet": 1.358,
+     "audiovisual": 0.417,
+     "fsa": 0.104,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2018",
+    "values": {
+     "execucao": 2.088,
+     "rouanet": 1.428,
+     "audiovisual": 0.411,
+     "fsa": 0.104,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2019",
+    "values": {
+     "execucao": 1.761,
+     "rouanet": 1.549,
+     "audiovisual": 0.325,
+     "fsa": 0.051,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2020",
+    "values": {
+     "execucao": 1.167,
+     "rouanet": 1.28,
+     "audiovisual": 0.197,
+     "fsa": 0.1,
+     "lab": 3,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2021",
+    "values": {
+     "execucao": 1.186,
+     "rouanet": 1.472,
+     "audiovisual": 0.2,
+     "fsa": 0.075,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2022",
+    "values": {
+     "execucao": 1.138,
+     "rouanet": 1.83,
+     "audiovisual": 0.543,
+     "fsa": 0.105,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0
+    }
+   },
+   {
+    "label": "2023",
+    "values": {
+     "execucao": 3.076,
+     "rouanet": 2.08,
+     "audiovisual": 0.376,
+     "fsa": 0.159,
+     "lab": 0,
+     "lpg": 3.862,
+     "pnab": 3
+    }
+   },
+   {
+    "label": "2024",
+    "values": {
+     "execucao": 2.553,
+     "rouanet": 2.998,
+     "audiovisual": 0.268,
+     "fsa": 0.41,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 0.011
+    }
+   },
+   {
+    "label": "2025",
+    "values": {
+     "execucao": 2.89,
+     "rouanet": 2.749,
+     "audiovisual": 0.438,
+     "fsa": 0.276,
+     "lab": 0,
+     "lpg": 0,
+     "pnab": 2.282
+    }
+   }
+  ]
+ }
+}

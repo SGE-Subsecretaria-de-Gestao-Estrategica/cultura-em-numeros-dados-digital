@@ -2,23 +2,30 @@ import type { Component } from 'svelte';
 import {
 	BarrasRankingChart,
 	BolhasComparadasChart,
+	FaixasParticipacaoChart,
+	FitasRanqueadasChart,
 	LinhaParticipacaoChart,
 	LinhasAntesDepoisChart,
 	LinhasComparadasChart,
 	LinhasDiferencaChart,
+	MapaHexagonalCategoricoChart,
 	MapaHexagonalChart,
 	MapaUfChart,
 	TabelaBarrasChart,
 	BARRAS_RANKING_STEPS,
 	BOLHAS_COMPARADAS_STEPS,
+	FAIXAS_PARTICIPACAO_STEPS,
+	FITAS_RANQUEADAS_STEPS,
 	LINHA_PARTICIPACAO_STEPS,
 	LINHAS_ANTES_DEPOIS_STEPS,
 	LINHAS_COMPARADAS_STEPS,
 	LINHAS_DIFERENCA_STEPS,
 	MAPA_CLASSES_STEPS,
 	MAPA_HEXAGONAL_STEPS,
+	mapaHexagonalCategoricoSteps,
 	tabelaBarrasSteps,
 	type ChartStep,
+	type MapaHexagonalCategoria,
 	type TabelaBarrasColuna
 } from 'sniic-design-system';
 import LegendaMapaHexagonal from '#lib/components/LegendaMapaHexagonal.svelte';
@@ -51,11 +58,17 @@ export const GRAFICOS = {
 	LinhasAntesDepois: { componente: as(LinhasAntesDepoisChart), etapas: fixas(LINHAS_ANTES_DEPOIS_STEPS) },
 	BarrasRanking: { componente: as(BarrasRankingChart), etapas: fixas(BARRAS_RANKING_STEPS) },
 	BolhasComparadas: { componente: as(BolhasComparadasChart), etapas: fixas(BOLHAS_COMPARADAS_STEPS) },
+	FaixasParticipacao: { componente: as(FaixasParticipacaoChart), etapas: fixas(FAIXAS_PARTICIPACAO_STEPS) },
+	FitasRanqueadas: { componente: as(FitasRanqueadasChart), etapas: fixas(FITAS_RANQUEADAS_STEPS) },
 	MapaUf: { componente: as(MapaUfChart), etapas: fixas(MAPA_CLASSES_STEPS) },
 	MapaHexagonal: {
 		componente: as(MapaHexagonalChart),
 		etapas: fixas(MAPA_HEXAGONAL_STEPS),
 		legenda: as(LegendaMapaHexagonal)
+	},
+	MapaHexagonalCategorico: {
+		componente: as(MapaHexagonalCategoricoChart),
+		etapas: (props) => mapaHexagonalCategoricoSteps((props.categories as MapaHexagonalCategoria[] | undefined) ?? [])
 	},
 	TabelaBarras: {
 		componente: as(TabelaBarrasChart),

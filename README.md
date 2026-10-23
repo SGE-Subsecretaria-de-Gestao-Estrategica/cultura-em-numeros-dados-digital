@@ -18,10 +18,15 @@ ao lado revela as suas etapas.
 - **Página do eixo (`/eixo/<n>`):** abertura, principais achados, capítulos com
   texto e gráficos, e fechamento.
 
-Por ora só o **Eixo 6** (Economia Criativa, Economia Solidária, Trabalho,
-Emprego, Renda e Proteção Social) está pronto, com seis gráficos sobre o peso da
-economia criativa, a informalidade, a renda e o porte das empresas (fontes: PNAD
-Contínua, SIIC/IBGE e RAIS), alimentados pelos dados oficiais do eixo (veja [Dados](#dados)).
+Dois eixos estão prontos, cada um com seis gráficos (veja [Dados](#dados)):
+
+- **Eixo 1** (Gestão e Participação Social): o financiamento federal e
+  municipal da cultura, a adesão ao Sistema Nacional de Cultura, a implementação
+  dos componentes e os conselhos de cultura (fontes: SIOP, SALIC, Ancine,
+  MSC/SICONFI e Plataforma do SNC).
+- **Eixo 6** (Economia Criativa, Economia Solidária, Trabalho, Emprego, Renda e
+  Proteção Social): o peso da economia criativa, a informalidade, a renda e o
+  porte das empresas (fontes: PNAD Contínua, SIIC/IBGE e RAIS).
 
 Os dados são tratados nos repositórios de cada eixo (ex.:
 `cultura-em-numeros-eixo-6`); aqui entram só os JSON finais que alimentam os
@@ -58,6 +63,7 @@ src/
       types.ts              formato de um eixo: capítulos, seções, passos
       graficos.ts           gráficos do design system disponíveis e suas etapas
       index.ts              lista dos 8 eixos e carregamento dos dados
+      eixo-1/index.ts       narrativa do Eixo 1
       eixo-6/index.ts       narrativa do Eixo 6
     components/
       Scrolly.svelte        gráfico fixo + passos de texto
@@ -66,7 +72,7 @@ src/
   routes/
     +page.svelte            índice dos eixos
     eixo/[numero]/          página de cada eixo
-static/data/eixo-6/*.json   dados de cada gráfico
+static/data/eixo-<n>/*.json dados de cada gráfico
 ```
 
 ## Como funciona uma narrativa
@@ -80,7 +86,9 @@ abertura, principais achados, capítulos e fechamento. Um capítulo tem seções
 - `passos` são os parágrafos do scroll. Cada um mostra uma `etapa` do gráfico
   (as `*_STEPS` do design system). Sem `etapa`, vale a posição; dá para pular
   etapas ou usar `-1` para o gráfico completo. Em modo dev, o console avisa
-  se uma etapa não existir.
+  se uma etapa não existir. `largo` dá mais largura ao gráfico no desktop.
+  `destaque` realça uma série, categoria ou região
+  naquele parágrafo (a prop `highlight` do gráfico).
 
 ## Dados
 
@@ -95,6 +103,32 @@ Cada gráfico lê `static/data/eixo-<n>/<id>.json`:
 existe, a seção aparece como **Dados pendentes**, com o formato esperado e a
 etapa de cada passo, para revisar a narrativa antes dos números chegarem.
 `status: "transcrito-pdf"` mostra um aviso de dados provisórios sob o gráfico.
+
+### Eixo 1: de onde vêm os dados
+
+Os dois gráficos de orçamento são gerados do repositório
+`cultura-em-numeros-eixo-1`. Com os dois repositórios lado a lado:
+
+```bash
+npm run dados:eixo-1                                  # lê ../cultura-em-numeros-eixo-1
+npm run dados:eixo-1 -- /caminho/para/o/repositorio   # ou outro lugar
+```
+
+| Gráfico | Arquivo | Origem | Status |
+|---|---|---|---|
+| Investimento federal por fonte (`FitasRanqueadas`) | `federal-fontes.json` | `data-vis/src/data/federal-por-fonte.json` (nominal) | oficial |
+| Municípios por faixa de RCL (`FaixasParticipacao`, horizontal) | `municipios-rcl.json` | `eixo1/orcamento/data/processed/municipal/Indicador_3_…csv` | oficial |
+| Adesões municipais ao SNC (`LinhasComparadas`) | `adesoes-municipios.json` | PDF | transcrito |
+| Adesão por porte (`BarrasRanking`) | `adesao-porte.json` | PDF | transcrito |
+| Adesão dos estados (`MapaHexagonalCategorico`) | `adesao-uf.json` | PDF | transcrito |
+| Paridade dos conselhos (`FaixasParticipacao`, horizontal) | `conselhos-paridade.json` | PDF | transcrito |
+
+Os gráficos usam só formas que o PDF diagramado usa; as tabelas do PDF
+(componentes por região, perfil dos conselhos) entram como texto. Os quatro
+gráficos do SNC e dos conselhos não têm tabela no repositório de dados e foram
+transcritos do PDF; aparecem com o aviso de dados provisórios. Na tabela de
+componentes por região do PDF, as colunas de % de Plano e de Fundo estão
+trocadas em relação às contagens: o texto usa os percentuais das contagens.
 
 ### Eixo 6: de onde vêm os dados
 
@@ -142,6 +176,19 @@ usam a do 6 até ganharem a sua.
   publicação (ex.: `@sveltejs/adapter-static` com `fallback: 'index.html'`).
 
 ## Pendências
+
+- [ ] **Design system 4.1.0.** Os dois gráficos de faixas do Eixo 1 usam
+  `orientation: 'horizontal'`, que chega no `sniic-design-system` 4.1.0. Até
+  ela ser publicada (e a dependência ir para `^4.1.0`), a 4.0.0 ignora a prop e
+  desenha as faixas na vertical.
+- [ ] **Dados oficiais do SNC no Eixo 1.** Trocar os quatro JSON transcritos do
+  PDF por tabelas da Plataforma do SNC e da MUNIC, geradas pelo `dados:eixo-1`.
+- [ ] **Investimento federal no celular.** Com 23 anos (2003–2025), os totais
+  e os anos tendem a se sobrepor em telas estreitas; no desktop a seção usa
+  `largo`. O `FitasRanqueadasChart` não tem como espaçar os rótulos.
+- [ ] **Ordem das fitas.** O `FitasRanqueadasChart` sempre ranqueia as fitas
+  (a maior em cima); o gráfico do PDF mantém uma ordem fixa. O layout do core
+  já aceita `ranked: false`: falta expor a prop no componente do design system.
 
 - [ ] **Fontes servidas por terceiros.** Rawline (CDN do gov.br), Luckiest Guy
   (Google Fonts) e Author (Fontshare) são carregadas de serviços externos em
