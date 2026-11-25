@@ -1,0 +1,208 @@
+{
+ "status": "oficial",
+ "nota": "Tabela 6.7 do Eixo 6 (RAIS e SIIC/IBGE): vínculos formais.",
+ "props": {
+  "data": [
+   {
+    "group": "Economia criativa",
+    "year": 2016,
+    "value": 1497318
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2017,
+    "value": 1467890
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2018,
+    "value": 1482343
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2019,
+    "value": 1522030
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2020,
+    "value": 1499201
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2021,
+    "value": 1618484
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2022,
+    "value": 1812157
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2023,
+    "value": 1843681
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2024,
+    "value": 1899271
+   },
+   {
+    "group": "Economia criativa",
+    "year": 2025,
+    "value": 1942497
+   },
+   {
+    "group": "Construção civil",
+    "year": 2016,
+    "value": 2122335
+   },
+   {
+    "group": "Construção civil",
+    "year": 2017,
+    "value": 1961791
+   },
+   {
+    "group": "Construção civil",
+    "year": 2018,
+    "value": 1977182
+   },
+   {
+    "group": "Construção civil",
+    "year": 2019,
+    "value": 1987390
+   },
+   {
+    "group": "Construção civil",
+    "year": 2020,
+    "value": 2111806
+   },
+   {
+    "group": "Construção civil",
+    "year": 2021,
+    "value": 2313533
+   },
+   {
+    "group": "Construção civil",
+    "year": 2022,
+    "value": 2667369
+   },
+   {
+    "group": "Construção civil",
+    "year": 2023,
+    "value": 2849030
+   },
+   {
+    "group": "Construção civil",
+    "year": 2024,
+    "value": 2945800
+   },
+   {
+    "group": "Construção civil",
+    "year": 2025,
+    "value": 3021524
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2016,
+    "value": 1483211
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2017,
+    "value": 1506245
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2018,
+    "value": 1497914
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2019,
+    "value": 1473795
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2020,
+    "value": 1466390
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2021,
+    "value": 1531816
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2022,
+    "value": 1751420
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2023,
+    "value": 1783523
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2024,
+    "value": 1801461
+   },
+   {
+    "group": "Agropecuária",
+    "year": 2025,
+    "value": 1834199
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2016,
+    "value": 221331
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2017,
+    "value": 212337
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2018,
+    "value": 212629
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2019,
+    "value": 222260
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2020,
+    "value": 227666
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2021,
+    "value": 243993
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2022,
+    "value": 256129
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2023,
+    "value": 269786
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2024,
+    "value": 280951
+   },
+   {
+    "group": "Indústria extrativa",
+    "year": 2025,
+    "value": 291006
+   }
+  ]
+ }
+}

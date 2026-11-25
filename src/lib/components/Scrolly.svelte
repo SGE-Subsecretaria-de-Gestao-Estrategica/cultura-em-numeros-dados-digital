@@ -24,9 +24,14 @@
 		offset?: number;
 		/** No desktop, um bloco mais largo e uma coluna de texto mais estreita. */
 		largo?: boolean;
+		/**
+		 * Um passo a mais depois do último texto, em que o leitor explora o
+		 * gráfico livremente; `graphic` o recebe com o índice `steps.length`.
+		 */
+		explorar?: Snippet;
 	};
 
-	let { steps, graphic, fundo, lateral, offset = 0.6, largo = false }: Props = $props();
+	let { steps, graphic, fundo, lateral, offset = 0.6, largo = false, explorar }: Props = $props();
 
 	const scrolly = new ScrollySteps({ offset: untrack(() => offset), initialStep: 0 });
 	onDestroy(() => scrolly.destroy());
@@ -46,6 +51,15 @@
 				</p>
 			</div>
 		{/each}
+		{#if explorar}
+			<div
+				class="step explorar"
+				class:active={scrolly.step === steps.length}
+				use:scrollStep={{ scrolly, index: steps.length }}
+			>
+				<div class="cartao">{@render explorar()}</div>
+			</div>
+		{/if}
 	</div>
 
 	{#if lateral}
@@ -146,6 +160,33 @@
 		opacity: 1;
 	}
 
+	/* O passo de exploração. No celular, os controles ficam presos no topo da
+	   tela, sobre o título (já lido), e deixam o gráfico e o eixo livres para
+	   o toque; o passo é mais alto, para dar tempo de explorar antes de a
+	   seção acabar. */
+	.explorar {
+		align-items: flex-start;
+		min-height: 110vh;
+	}
+
+	.cartao {
+		position: sticky;
+		top: var(--sticky-top, 0px);
+		pointer-events: auto;
+		width: 100%;
+		max-width: 26rem;
+		margin: 0 auto;
+		padding: 0.75rem 1.25rem;
+		background: var(--paper);
+		box-shadow: 0 1px 0 var(--rule);
+		opacity: 0.35;
+		transition: opacity 0.3s ease;
+	}
+
+	.explorar.active .cartao {
+		opacity: 1;
+	}
+
 	@media (min-width: 900px) {
 		.scrolly {
 			grid-template-columns: 22rem minmax(0, 1fr);
@@ -203,9 +244,31 @@
 			padding-inline: 0;
 			background: none;
 		}
+
+		.explorar {
+			align-items: center;
+			min-height: 90vh;
+			padding-bottom: 0;
+		}
+
+		/* Com o bloco lateral no pé da coluna, os controles ficam no topo de um
+		   passo da altura da tela: no fim da seção, sobem acima do bloco. */
+		.com-lateral .explorar {
+			align-items: flex-start;
+			min-height: calc(100vh - var(--sticky-top, 0px) - 1.5rem);
+		}
+
+		.cartao {
+			position: static;
+			margin: 0;
+			padding-inline: 0;
+			background: none;
+			box-shadow: none;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		.cartao,
 		.step p {
 			transition: none;
 		}

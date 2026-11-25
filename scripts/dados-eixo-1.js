@@ -124,3 +124,19 @@ function gravar(id, nota, props) {
 		{ data }
 	);
 }
+
+// Agentes territoriais de cultura por UF (painel), dos registros do PNCC.
+{
+	const agentes = JSON.parse(lerTexto(resolve(repositorio, 'data-vis/src/data/agentes-territoriais.json')));
+	const data = agentes.ufs
+		.map((u) => ({ label: u.uf, value: num(u.valor, `agentes ${u.uf}`) }))
+		.sort((a, b) => b.value - a.value || a.label.localeCompare(b.label));
+	const soma = data.reduce((s, d) => s + d.value, 0);
+	if (data.length !== 27 || soma !== agentes.total)
+		throw new Error(`agentes-territoriais: ${data.length} UFs somando ${soma}, esperado 27 e ${agentes.total}`);
+	gravar(
+		'agentes-territoriais',
+		'agentes-territoriais.json do repositório do Eixo 1 (registros do PNCC/MinC, até julho de 2026).',
+		{ data }
+	);
+}

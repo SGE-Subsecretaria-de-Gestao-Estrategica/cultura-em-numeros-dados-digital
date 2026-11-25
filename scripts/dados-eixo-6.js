@@ -194,3 +194,42 @@ const grupo = (g) => {
 		{ rows }
 	);
 }
+
+// 6.7 — trabalhadores formais por setor (painel). 2015 vem vazio na economia
+// criativa e os demais setores começam em 2016: a série começa em 2016.
+{
+	const ORDEM = ['Economia criativa', 'Construção civil', 'Agropecuária', 'Indústria extrativa'];
+	const data = ler('6.7.csv')
+		.filter((r) => r.total_vinculos_rais !== '')
+		.map((r) => ({
+			group: grupo(r.grupo),
+			year: num(r.ano, '6.7 ano'),
+			value: num(r.total_vinculos_rais, `6.7 ${r.grupo} ${r.ano}`)
+		}))
+		.sort((x, y) => ORDEM.indexOf(x.group) - ORDEM.indexOf(y.group) || x.year - y.year);
+	gravar('trabalhadores-setores', 'Tabela 6.7 do Eixo 6 (RAIS e SIIC/IBGE): vínculos formais.', { data });
+}
+
+// 6.25_6.26 — trabalhadores (mil), participação (%) e renda (R$ mil) por domínio (painel).
+{
+	const linhas = ler('6.25_6.26.csv');
+	const total = linhas.reduce((s, r) => s + num(r.num_vinculos, `6.25 ${r.dominio_cultural}`), 0);
+	const rows = linhas
+		.map((r) => {
+			const vinculos = num(r.num_vinculos, `6.25 ${r.dominio_cultural}`);
+			return {
+				label: r.dominio_cultural.charAt(0) + r.dominio_cultural.slice(1).toLowerCase(),
+				values: [
+					arred(vinculos / 1000, 1),
+					arred((vinculos / total) * 100, 2),
+					arred(num(r.media_salarial_deflacionada_2024, `6.26 ${r.dominio_cultural}`) / 1000, 3)
+				]
+			};
+		})
+		.sort((a, b) => b.values[0] - a.values[0]);
+	gravar(
+		'dominios',
+		'Tabela 6.25_6.26 do Eixo 6 (RAIS 2025): vínculos formais e renda média por domínio cultural. Renda deflacionada a preços de 2024.',
+		{ rows }
+	);
+}

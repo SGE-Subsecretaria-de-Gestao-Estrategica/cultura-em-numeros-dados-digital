@@ -13,8 +13,10 @@ impressa sai em PDF; este repositório é a versão **digital**: cada eixo vira 
 narrativa curta em scroll (*scrollytelling*), em que o texto avança e o gráfico
 ao lado revela as suas etapas.
 
-- **Página inicial (`/`):** índice com os 8 eixos. Os que ainda não têm
-  narrativa aparecem como "Em preparação".
+- **Página inicial (`/`):** apresentação da publicação e do Plano Nacional de
+  Cultura, como ler cada eixo, um gráfico de destaque de cada eixo pronto e o
+  índice dos 8 eixos (os que ainda não têm narrativa aparecem como "Em
+  preparação").
 - **Página do eixo (`/eixo/<n>`):** abertura, principais achados, capítulos com
   texto e gráficos, e fechamento.
 
@@ -62,23 +64,31 @@ src/
     eixos/
       types.ts              formato de um eixo: capítulos, seções, passos
       graficos.ts           gráficos do design system disponíveis e suas etapas
+      tabelas.ts            cada forma de dados como tabela, para o painel
+      agrupar.ts            soma de colunas no celular
       index.ts              lista dos 8 eixos e carregamento dos dados
       eixo-1/index.ts       narrativa do Eixo 1
       eixo-6/index.ts       narrativa do Eixo 6
     components/
       Scrolly.svelte        gráfico fixo + passos de texto
+      Explorar.svelte       controles do passo final de exploração livre
+      NavEixo.svelte        barra do topo: eixo, narrativa/painel e os oito eixos
+      PainelGrafico.svelte  filtros, gráfico e tabela de um conjunto no painel
       SecaoGrafico.svelte   liga configuração, dados e etapas; mostra "dados pendentes"
     format.ts               formatadores pt-BR
   routes/
     +page.svelte            índice dos eixos
-    eixo/[numero]/          página de cada eixo
+    eixo/[numero]/          página de cada eixo (narrativa)
+    eixo/[numero]/painel/   painel de dados do eixo
 static/data/eixo-<n>/*.json dados de cada gráfico
 ```
 
 ## Como funciona uma narrativa
 
 Cada eixo é um objeto `EixoConfig` (veja `src/lib/eixos/eixo-6/index.ts`):
-abertura, principais achados, capítulos e fechamento. Um capítulo tem seções de
+abertura, principais achados, capítulos, fechamento e o `destaque`, o gráfico
+(pelo `id`) que representa o eixo na página inicial, com um parágrafo que resume
+o que ele mostra. Um capítulo tem seções de
 **texto** ou de **gráfico**. Numa seção de gráfico:
 
 - `grafico` escolhe o componente (`LinhasDiferenca`, `MapaHexagonal`…, ver `graficos.ts`);
@@ -89,6 +99,53 @@ abertura, principais achados, capítulos e fechamento. Um capítulo tem seções
   se uma etapa não existir. `largo` dá mais largura ao gráfico no desktop.
   `destaque` realça uma série, categoria ou região
   naquele parágrafo (a prop `highlight` do gráfico).
+- `agruparNoCelular` soma as colunas de N em N no celular, para séries longas
+  demais para a tela (os `valores` dos passos passam a apontar para o grupo);
+  `propsCelular` ajusta o texto, como o subtítulo que avisa da soma.
+
+### Regra: todo gráfico termina em exploração livre
+
+Depois do último parágrafo, toda seção de gráfico ganha um passo **Explore o
+gráfico**: o gráfico volta completo (`step = -1`), com tooltip ao passar o
+mouse ou tocar, e o leitor escolhe o que realçar (a prop `highlight`). No
+celular, os controles ficam presos no topo da tela, sobre o título, e deixam o
+gráfico e o eixo livres. Isso vale para todos os eixos e vem de graça: o
+`SecaoGrafico` acrescenta o passo sozinho, sem nada na configuração.
+
+Ao registrar um gráfico novo em `graficos.ts`, ligue-o também a um adaptador
+de tabela (`tabela`), para ele entrar no painel de dados, e diga em `destaques` o que ele
+deixa realçar (as séries de `keys`, os grupos de `data`, as regiões de um
+mapa…), na forma que a prop `highlight` dele espera. Sem `destaques`, a
+exploração fica só no tooltip. Confira no navegador se cada opção realça o que
+promete.
+
+## Painel de dados
+
+Cada eixo tem, além da narrativa, um painel em `/eixo/<n>/painel` (link na
+barra do topo, depois dos achados e no fechamento). Ele reúne:
+
+- **Indicadores gerais**: os principais achados do eixo, em cartões;
+- **Explore os dados**: um conjunto de cada vez (a lista por capítulo; no
+  celular, um seletor), com o conjunto escolhido na URL (`?dados=<id>`).
+
+Para cada conjunto, o painel mostra filtros, o gráfico completo e a tabela:
+
+- **filtros**: período (séries no tempo), séries (fitas e faixas), escolhas
+  por categoria (região, grupo, situação…; clique duplo deixa só uma), busca
+  por nome (quando há mais de 8 linhas) e realce no gráfico;
+- **ordenação**: clique no cabeçalho de qualquer coluna (maior primeiro, depois
+  o inverso, depois a ordem original). Nos gráficos de categorias, o gráfico
+  segue a ordem da tabela;
+- **Baixar CSV**: a tabela filtrada e ordenada, com `;` e vírgula decimal.
+
+O gráfico acompanha os filtros: valores, totais, participações e as contagens
+da legenda se recalculam com os dados que sobram. Nos mapas, as UFs filtradas
+ficam vazias, e o contorno de destaque vai para as regiões escolhidas.
+
+Nada disso se configura por eixo: o painel lê os mesmos JSON e a mesma
+configuração da narrativa. O que cada forma de dados vira na tabela está nos
+adaptadores de `src/lib/eixos/tabelas.ts`, e todo gráfico em `graficos.ts`
+precisa do seu (`tabela`, obrigatório no tipo).
 
 ## Dados
 
@@ -155,9 +212,13 @@ Ao atualizar os dados, confira os números citados nos textos de
 
 ## Novo eixo
 
-1. Crie `src/lib/eixos/eixo-<n>/index.ts` exportando um `EixoConfig`.
+1. Crie `src/lib/eixos/eixo-<n>/index.ts` exportando um `EixoConfig`, com o
+   gráfico de `destaque` para a página inicial.
 2. Registre-o em `EIXOS`, em `src/lib/eixos/index.ts`.
 3. Coloque os JSON em `static/data/eixo-<n>/`.
+
+O painel de dados (`/eixo/<n>/painel`) e a exploração livre no fim de cada
+gráfico vêm junto, sem configuração.
 
 O design system só tem paletas para os eixos 1 e 6 (`pillarId`); os demais
 usam a do 6 até ganharem a sua.
@@ -183,9 +244,6 @@ usam a do 6 até ganharem a sua.
   desenha as faixas na vertical.
 - [ ] **Dados oficiais do SNC no Eixo 1.** Trocar os quatro JSON transcritos do
   PDF por tabelas da Plataforma do SNC e da MUNIC, geradas pelo `dados:eixo-1`.
-- [ ] **Investimento federal no celular.** Com 23 anos (2003–2025), os totais
-  e os anos tendem a se sobrepor em telas estreitas; no desktop a seção usa
-  `largo`. O `FitasRanqueadasChart` não tem como espaçar os rótulos.
 - [ ] **Ordem das fitas.** O `FitasRanqueadasChart` sempre ranqueia as fitas
   (a maior em cima); o gráfico do PDF mantém uma ordem fixa. O layout do core
   já aceita `ranked: false`: falta expor a prop no componente do design system.

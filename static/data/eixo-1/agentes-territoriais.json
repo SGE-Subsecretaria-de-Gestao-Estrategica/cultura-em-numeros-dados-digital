@@ -1,0 +1,116 @@
+{
+ "status": "oficial",
+ "nota": "agentes-territoriais.json do repositório do Eixo 1 (registros do PNCC/MinC, até julho de 2026).",
+ "props": {
+  "data": [
+   {
+    "label": "SP",
+    "value": 93
+   },
+   {
+    "label": "MG",
+    "value": 73
+   },
+   {
+    "label": "BA",
+    "value": 43
+   },
+   {
+    "label": "RS",
+    "value": 43
+   },
+   {
+    "label": "PR",
+    "value": 34
+   },
+   {
+    "label": "RJ",
+    "value": 27
+   },
+   {
+    "label": "SC",
+    "value": 26
+   },
+   {
+    "label": "PE",
+    "value": 24
+   },
+   {
+    "label": "MA",
+    "value": 23
+   },
+   {
+    "label": "CE",
+    "value": 22
+   },
+   {
+    "label": "PA",
+    "value": 21
+   },
+   {
+    "label": "GO",
+    "value": 20
+   },
+   {
+    "label": "MT",
+    "value": 18
+   },
+   {
+    "label": "PI",
+    "value": 18
+   },
+   {
+    "label": "PB",
+    "value": 15
+   },
+   {
+    "label": "MS",
+    "value": 12
+   },
+   {
+    "label": "AL",
+    "value": 11
+   },
+   {
+    "label": "AM",
+    "value": 11
+   },
+   {
+    "label": "RN",
+    "value": 11
+   },
+   {
+    "label": "TO",
+    "value": 11
+   },
+   {
+    "label": "ES",
+    "value": 9
+   },
+   {
+    "label": "RO",
+    "value": 6
+   },
+   {
+    "label": "SE",
+    "value": 6
+   },
+   {
+    "label": "AC",
+    "value": 5
+   },
+   {
+    "label": "AP",
+    "value": 5
+   },
+   {
+    "label": "RR",
+    "value": 5
+   },
+   {
+    "label": "DF",
+    "value": 4
+   }
+  ]
+ }
+}

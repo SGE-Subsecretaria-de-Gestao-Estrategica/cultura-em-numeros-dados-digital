@@ -12,6 +12,7 @@ import {
 	MapaHexagonalChart,
 	MapaUfChart,
 	TabelaBarrasChart,
+	getCategoricalColor,
 	BARRAS_RANKING_STEPS,
 	BOLHAS_COMPARADAS_STEPS,
 	FAIXAS_PARTICIPACAO_STEPS,
@@ -29,6 +30,20 @@ import {
 	type TabelaBarrasColuna
 } from 'sniic-design-system';
 import LegendaMapaHexagonal from '#lib/components/LegendaMapaHexagonal.svelte';
+import { EIXO_PADRAO, paletaDoEixo, temaDoEixo } from '#lib/tema.ts';
+import {
+	antesDepois,
+	barrasPorCategoria,
+	colunasPorSerie,
+	linhasPorGrupo,
+	participacoesComparadas,
+	tabelaDeBarras,
+	ufComDoisValores,
+	ufComValor,
+	ufPorCategoria,
+	valorEParticipacao,
+	type Adaptador
+} from './tabelas.ts';
 
 /**
  * Os gráficos interativos do design system que a narrativa usa. Para usar
@@ -45,37 +60,144 @@ export type Definicao = {
 	 * mesmas props dele. A seção a põe ao lado do gráfico ou abaixo dele.
 	 */
 	legenda?: Component<Record<string, unknown>>;
+	/**
+	 * O que o leitor pode realçar ao explorar o gráfico livremente, depois do
+	 * último passo: cada `id` é um valor da prop `highlight`. Sem a função, ou
+	 * com uma lista vazia, a exploração fica só no tooltip.
+	 */
+	destaques?: (props: Record<string, unknown>) => Opcao[];
+	/**
+	 * Os dados como tabela, para o painel de dados, com filtros e ordenação
+	 * (veja `tabelas.ts`). Todo gráfico precisa de um.
+	 */
+	tabela: Adaptador;
+	/**
+	 * A cor de cada série ou grupo no gráfico, pelo id da série ou pelo valor
+	 * do grupo: os chips do painel usam a mesma cor.
+	 */
+	cores?: (props: Record<string, unknown>) => Record<string, string>;
 };
+
+/** Uma série, categoria ou linha que a exploração livre deixa realçar. */
+export type Opcao = { id: string; label: string };
 
 const fixas = (steps: ChartStep[]) => () => steps;
 
 const as = (c: unknown) => c as Component<Record<string, unknown>>;
 
+const lista = (props: Record<string, unknown>, nome: string) => (props[nome] as Record<string, unknown>[] | undefined) ?? [];
+const unicos = (ids: unknown[]): Opcao[] => [...new Set(ids.map(String))].map((id) => ({ id, label: id }));
+
+/** As séries de `keys`, com o nome de `labels`. */
+const porChaves = (props: Record<string, unknown>): Opcao[] => {
+	const labels = (props.labels as Record<string, string> | undefined) ?? {};
+	return ((props.keys as string[] | undefined) ?? []).map((id) => ({ id, label: labels[id] ?? id }));
+};
+/** Os mapas realçam por região. */
+const regioes = (): Opcao[] => unicos(['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul']);
+/** Um valor de cada linha de `nome` (`data`, `rows`…), sem repetir. */
+const porCampo = (nome: string, campo: string) => (props: Record<string, unknown>) =>
+	unicos(lista(props, nome).map((d) => d[campo]));
+
+/**
+ * Séries de `keys`: a cor de `colors` ou, sem ela, a da paleta categórica do
+ * tema pela posição, a mesma regra dos gráficos (`seriesColors` no pacote).
+ */
+const coresPorChave = (props: Record<string, unknown>) => {
+	const keys = (props.keys as string[] | undefined) ?? [];
+	const colors = props.colors as string[] | undefined;
+	const tema = temaDoEixo(Number(props.pillarId ?? EIXO_PADRAO));
+	return Object.fromEntries(
+		keys.map((k, i) => [k, colors?.length ? colors[i % colors.length] : getCategoricalColor(i, tema)])
+	);
+};
+/** Linhas comparadas: o grupo em destaque na secundária do eixo, os demais na principal. */
+const coresPorDestaque = (props: Record<string, unknown>) => {
+	const paleta = paletaDoEixo(Number(props.pillarId ?? EIXO_PADRAO));
+	const grupos = lista(props, 'data').map((d) => String(d.group));
+	const destaque = (props.featured as string | undefined) ?? grupos[0];
+	return Object.fromEntries(grupos.map((g) => [g, g === destaque ? paleta.secondary : paleta.primary]));
+};
+
+/** Mapa por categoria: a cor que cada categoria traz em `categories`, quando traz. */
+const coresPorCategoria = (props: Record<string, unknown>) =>
+	Object.fromEntries(
+		((props.categories as MapaHexagonalCategoria[] | undefined) ?? []).flatMap((c) => (c.color ? [[c.label, c.color]] : []))
+	);
+
 export const GRAFICOS = {
-	LinhaParticipacao: { componente: as(LinhaParticipacaoChart), etapas: fixas(LINHA_PARTICIPACAO_STEPS) },
-	LinhasComparadas: { componente: as(LinhasComparadasChart), etapas: fixas(LINHAS_COMPARADAS_STEPS) },
-	LinhasDiferenca: { componente: as(LinhasDiferencaChart), etapas: fixas(LINHAS_DIFERENCA_STEPS) },
-	LinhasAntesDepois: { componente: as(LinhasAntesDepoisChart), etapas: fixas(LINHAS_ANTES_DEPOIS_STEPS) },
-	BarrasRanking: { componente: as(BarrasRankingChart), etapas: fixas(BARRAS_RANKING_STEPS) },
-	BolhasComparadas: { componente: as(BolhasComparadasChart), etapas: fixas(BOLHAS_COMPARADAS_STEPS) },
-	FaixasParticipacao: { componente: as(FaixasParticipacaoChart), etapas: fixas(FAIXAS_PARTICIPACAO_STEPS) },
-	FitasRanqueadas: { componente: as(FitasRanqueadasChart), etapas: fixas(FITAS_RANQUEADAS_STEPS) },
-	MapaUf: { componente: as(MapaUfChart), etapas: fixas(MAPA_CLASSES_STEPS) },
+	LinhaParticipacao: {
+		componente: as(LinhaParticipacaoChart),
+		etapas: fixas(LINHA_PARTICIPACAO_STEPS),
+		tabela: valorEParticipacao
+	},
+	LinhasComparadas: {
+		componente: as(LinhasComparadasChart),
+		etapas: fixas(LINHAS_COMPARADAS_STEPS),
+		destaques: porCampo('data', 'group'),
+		tabela: linhasPorGrupo,
+		cores: coresPorDestaque
+	},
+	LinhasDiferenca: {
+		componente: as(LinhasDiferencaChart),
+		etapas: fixas(LINHAS_DIFERENCA_STEPS),
+		destaques: porCampo('data', 'group'),
+		tabela: linhasPorGrupo
+	},
+	LinhasAntesDepois: {
+		componente: as(LinhasAntesDepoisChart),
+		etapas: fixas(LINHAS_ANTES_DEPOIS_STEPS),
+		destaques: porCampo('data', 'label'),
+		tabela: antesDepois
+	},
+	BarrasRanking: {
+		componente: as(BarrasRankingChart),
+		etapas: fixas(BARRAS_RANKING_STEPS),
+		destaques: porCampo('data', 'label'),
+		tabela: barrasPorCategoria
+	},
+	BolhasComparadas: {
+		componente: as(BolhasComparadasChart),
+		etapas: fixas(BOLHAS_COMPARADAS_STEPS),
+		tabela: participacoesComparadas
+	},
+	FaixasParticipacao: {
+		componente: as(FaixasParticipacaoChart),
+		etapas: fixas(FAIXAS_PARTICIPACAO_STEPS),
+		destaques: porChaves,
+		tabela: colunasPorSerie,
+		cores: coresPorChave
+	},
+	FitasRanqueadas: {
+		componente: as(FitasRanqueadasChart),
+		etapas: fixas(FITAS_RANQUEADAS_STEPS),
+		destaques: porChaves,
+		tabela: colunasPorSerie,
+		cores: coresPorChave
+	},
+	MapaUf: { componente: as(MapaUfChart), etapas: fixas(MAPA_CLASSES_STEPS), tabela: ufComValor },
 	MapaHexagonal: {
 		componente: as(MapaHexagonalChart),
 		etapas: fixas(MAPA_HEXAGONAL_STEPS),
-		legenda: as(LegendaMapaHexagonal)
+		legenda: as(LegendaMapaHexagonal),
+		destaques: regioes,
+		tabela: ufComDoisValores
 	},
 	MapaHexagonalCategorico: {
 		componente: as(MapaHexagonalCategoricoChart),
-		etapas: (props) => mapaHexagonalCategoricoSteps((props.categories as MapaHexagonalCategoria[] | undefined) ?? [])
+		etapas: (props) => mapaHexagonalCategoricoSteps((props.categories as MapaHexagonalCategoria[] | undefined) ?? []),
+		destaques: regioes,
+		tabela: ufPorCategoria,
+		cores: coresPorCategoria
 	},
 	TabelaBarras: {
 		componente: as(TabelaBarrasChart),
 		etapas: (props) =>
 			tabelaBarrasSteps((props.columns as TabelaBarrasColuna[] | undefined) ?? [], {
 				total: props.total !== undefined
-			})
+			}),
+		destaques: porCampo('rows', 'label'),
+		tabela: tabelaDeBarras
 	}
 } satisfies Record<string, Definicao>;
 

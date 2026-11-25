@@ -7,8 +7,11 @@
 <script lang="ts">
 	import { MediaQuery } from 'svelte/reactivity';
 	import { caberNaAltura } from '#lib/attachments/caberNaAltura.ts';
+	import { totaisVisiveis } from '#lib/attachments/totaisVisiveis.ts';
+	import { agruparProps } from '#lib/eixos/agrupar.ts';
 	import { GRAFICOS, type Definicao } from '#lib/eixos/graficos.ts';
 	import type { ArquivoDados, SecaoGrafico } from '#lib/eixos/types.ts';
+	import Explorar from './Explorar.svelte';
 	import PadraoPontos from './PadraoPontos.svelte';
 	import Scrolly from './Scrolly.svelte';
 
@@ -24,12 +27,19 @@
 	// Mesmo ponto de quebra do Scrolly, onde texto e gráfico ficam lado a lado.
 	const desktop = new MediaQuery('min-width: 900px');
 
-	let propsGrafico = $derived({
-		pillarId,
-		...secao.props,
-		...(desktop.current ? secao.propsDesktop : undefined),
-		...dados?.props
-	});
+	// No celular, uma série longa pode ter as colunas somadas em grupos.
+	let agrupado = $derived(
+		agruparProps(
+			{
+				pillarId,
+				...secao.props,
+				...(desktop.current ? secao.propsDesktop : secao.propsCelular),
+				...dados?.props
+			},
+			desktop.current ? null : secao.agruparNoCelular
+		)
+	);
+	let propsGrafico = $derived(agrupado.props);
 	let etapas = $derived(definicao.etapas(propsGrafico));
 
 	/** Etapa do gráfico para cada parágrafo; sem `etapa`, vale a posição. */
@@ -44,8 +54,29 @@
 			);
 	});
 
+	/**
+	 * Depois do último parágrafo, o passo de exploração livre: o gráfico
+	 * completo, com o realce que o leitor escolher.
+	 */
+	let indiceExplorar = $derived(secao.passos.length);
+	let opcoes = $derived(definicao.destaques?.(propsGrafico) ?? []);
+	let destaqueLivre: string | null = $state(null);
+
 	const etapaAtiva = (indice: number) => etapaDoPasso[indice] ?? -1;
-	const destaqueAtivo = (indice: number) => secao.passos[indice]?.destaque ?? null;
+	const destaqueAtivo = (indice: number) =>
+		indice === indiceExplorar ? destaqueLivre : (secao.passos[indice]?.destaque ?? null);
+
+	/**
+	 * No celular, os índices em `data` das colunas cujo total o parágrafo
+	 * mostra; ao explorar, os de todos os parágrafos.
+	 */
+	const totaisDoPasso = (indice: number) => {
+		if (!secao.valoresSoNoDestaque || desktop.current) return null;
+		const data = (propsGrafico as { data?: { label: string }[] }).data ?? [];
+		const passos = indice === indiceExplorar ? secao.passos : [secao.passos[indice]];
+		const valores = passos.flatMap((p) => p?.valores ?? []).map(agrupado.grupoDe);
+		return data.flatMap((d, i) => (valores.includes(d.label) ? [i] : []));
+	};
 </script>
 
 <!-- A legenda, quando o gráfico tem uma à parte: no desktop, no pé da coluna
@@ -58,11 +89,16 @@
 	{/if}
 {/snippet}
 
+{#snippet controlesExplorar()}
+	<Explorar {opcoes} bind:destaque={destaqueLivre} toque={!desktop.current} />
+{/snippet}
+
 <Scrolly
 	steps={secao.passos.map((p) => p.texto)}
 	lateral={dados && definicao.legenda && desktop.current ? legenda : undefined}
 	offset={definicao.legenda ? 0.4 : undefined}
 	largo={secao.largo}
+	explorar={dados ? controlesExplorar : undefined}
 >
 	{#snippet fundo()}
 		{#if secao.fundo === 'pontos'}<PadraoPontos semente={secao.id.length} />{/if}
@@ -70,7 +106,11 @@
 	{#snippet graphic(indice)}
 		{#if dados}
 			{@const Grafico = definicao.componente}
-			<div class="grafico" {@attach caberNaAltura(() => !!secao.caberNaTela && desktop.current)}>
+			<div
+				class="grafico"
+				{@attach totaisVisiveis(() => totaisDoPasso(indice))}
+				{@attach caberNaAltura(() => !!secao.caberNaTela && desktop.current)}
+			>
 				<Grafico {...propsGrafico} step={etapaAtiva(indice)} highlight={destaqueAtivo(indice)} />
 				{#if definicao.legenda && !desktop.current}
 					<div class="legenda">{@render legenda()}</div>

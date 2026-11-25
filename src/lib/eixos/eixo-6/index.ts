@@ -1,6 +1,7 @@
 import type { TabelaBarrasColuna } from 'sniic-design-system';
-import { pctPontos, reaisMil, reaisMilVariacao } from '../../format.ts';
+import { milhoes, pctPontos, reaisMil, reaisMilVariacao } from '../../format.ts';
 import type { EixoConfig } from '../types.ts';
+import { glossarioEixo6 } from './glossario.ts';
 
 const FONTE_PNAD = 'Fonte: PNAD Contínua e SIIC/IBGE.';
 const FONTE_RAIS = 'Fonte: RAIS.';
@@ -157,6 +158,25 @@ export const eixo6: EixoConfig = {
 						'Entre 2022 e 2025, o setor registrou crescimento contínuo no número de postos formais.'
 					],
 					destaque: { valor: '1,94 milhão', legenda: 'de postos formais de trabalho na economia criativa em 2025' }
+				}
+			],
+			painel: [
+				{
+					id: 'trabalhadores-setores',
+					grafico: 'LinhasComparadas',
+					formatoDados:
+						'{ data: { group, year, value }[] }, com value em vínculos formais; grupos: Economia criativa, Construção civil, Agropecuária, Indústria extrativa',
+					props: {
+						title: 'A economia criativa emprega mais que a agropecuária',
+						subtitle: 'Trabalhadores formais na economia criativa e em outros setores, 2016–2025',
+						source: 'Fonte: RAIS e SIIC/IBGE. A partir de 2022, a RAIS passa a vir do eSocial (quebra de série).',
+						featured: 'Economia criativa',
+						breakYear: 2022,
+						valueLabel: 'Trabalhadores formais',
+						othersLabel: 'Outros setores (nomeados no gráfico)',
+						formatValue: milhoes(2),
+						height: 340
+					}
 				}
 			]
 		},
@@ -397,9 +417,32 @@ export const eixo6: EixoConfig = {
 						}
 					]
 				}
+			],
+			painel: [
+				{
+					id: 'dominios',
+					grafico: 'TabelaBarras',
+					formatoDados: '{ rows: { label, values: [trabalhadores em mil, % dos trabalhadores, renda em R$ mil] }[] }',
+					props: {
+						title: 'Equipamentos e materiais de apoio emprega mais da metade',
+						subtitle: 'Trabalhadores formais e renda média da economia criativa por domínio cultural, 2025',
+						source: `${FONTE_RAIS} Renda deflacionada a preços de 2024.`,
+						rowLabel: 'Domínio cultural',
+						columns: [
+							{ label: 'Trabalhadores', format: (v: number) => `${v.toLocaleString('pt-BR', { maximumFractionDigits: 0 })} mil` },
+							{ label: 'Participação', format: pctPontos(1) },
+							{ label: 'Renda média', format: reaisMil(1) }
+						]
+					}
+				}
 			]
 		}
 	],
+	destaque: {
+		grafico: 'informalidade',
+		texto:
+			'Em todos os anos de 2015 a 2024, a informalidade na economia criativa ficou acima da média nacional. Em 2024, chegou a **44,6%**: cerca de **2,61 milhões** de postos de trabalho.'
+	},
 	fechamento: {
 		titulo: 'Agenda para o Plano Nacional de Cultura',
 		paragrafos: [
@@ -408,6 +451,7 @@ export const eixo6: EixoConfig = {
 			'Para acompanhar esses avanços, é preciso consolidar a medição da economia criativa, com uma conta-satélite da cultura, o monitoramento periódico do trabalho e da renda e a produção de dados sobre as ocupações informais.'
 		]
 	},
+	glossario: glossarioEixo6,
 	fontes:
 		'RAIS e Caged (MTE); PNAD Contínua, SIIC, REGIC e CEMPRE (IBGE); Firjan (2025); Observatório Itaú Cultural (2023); Athias e Hallak Neto (2026).'
 };

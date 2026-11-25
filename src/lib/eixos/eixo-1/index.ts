@@ -1,6 +1,7 @@
 import { eixo1Cores } from 'sniic-design-system';
 import { bilhoes, pctPontos } from '../../format.ts';
 import type { EixoConfig } from '../types.ts';
+import { glossarioEixo1 } from './glossario.ts';
 
 const FONTE_SNC = 'Fonte: Plataforma do SNC (MinC).';
 
@@ -104,6 +105,15 @@ export const eixo1: EixoConfig = {
 					grafico: 'FitasRanqueadas',
 					// 23 anos: no desktop, o gráfico precisa da largura extra.
 					largo: true,
+					// No celular, 23 colunas não comportam um total em cada uma.
+					valoresSoNoDestaque: true,
+					// E os anos se embaralham no eixo: lá, somados de três em três
+					// (2003–04, 05–07… 23–25), o que deixa 2023–2025 numa coluna só.
+					agruparNoCelular: 3,
+					propsCelular: {
+						subtitle:
+							'Investimento federal em cultura por fonte de recurso, em reais correntes, somado a cada três anos, 2003–2025'
+					},
 					formatoDados:
 						'{ data: { label, values: { execucao, rouanet, audiovisual, fsa, lab, lpg, pnab } }[] }, em bilhões de reais correntes',
 					props: {
@@ -137,30 +147,35 @@ export const eixo1: EixoConfig = {
 					passos: [
 						{
 							etapa: 0,
+							valores: ['2003'],
 							texto:
 								'Em duas décadas, o investimento federal em cultura passou de **R$ 275 milhões**, em 2003, para algo entre **R$ 3 e 4 bilhões** por ano na década de 2010, em valores nominais.'
 						},
 						{
 							etapa: 0,
 							destaque: 'rouanet',
+							valores: ['2019'],
 							texto:
 								'Nesse período, o financiamento se apoiou na execução direta da União e nos incentivos fiscais. Em 2019, a Lei Rouanet sozinha somou **R$ 1,5 bilhão**, **42%** do total.'
 						},
 						{
 							etapa: 0,
 							destaque: 'lab',
+							valores: ['2020'],
 							texto:
 								'Em 2020, a Lei Aldir Blanc repassou **R$ 3 bilhões** a estados e municípios para socorrer o setor na pandemia.'
 						},
 						{
 							etapa: 1,
 							destaque: 'lpg',
+							valores: ['2023'],
 							texto:
 								'Em 2023, a Lei Paulo Gustavo (**R$ 3,9 bilhões**) e a PNAB (**R$ 3 bilhões**) levaram o investimento federal ao maior valor da série: **R$ 12,6 bilhões**. Entre 2023 e 2025, foram **R$ 27,4 bilhões**.'
 						},
 						{
 							etapa: 1,
 							destaque: 'pnab',
+							valores: ['2025'],
 							texto:
 								'A PNAB garante repasses anuais: em 2025, foram **R$ 2,3 bilhões**, **26%** do total. Os recursos passaram a se distribuir entre mais fontes, e o financiamento federal ficou mais diversificado.'
 						}
@@ -374,6 +389,25 @@ export const eixo1: EixoConfig = {
 						legenda: 'dos municípios do Sul têm o CPF da Cultura completo, mais de duas vezes e meia a média nacional (16,5%)'
 					}
 				}
+			],
+			painel: [
+				{
+					id: 'componentes-regiao',
+					grafico: 'TabelaBarras',
+					formatoDados: '{ rows: { label, note, values: [conselho %, fundo %, plano %, CPF completo %] }[] }, em % dos municípios da região',
+					props: {
+						title: 'O Sul lidera em todos os componentes do SNC',
+						subtitle: 'Municípios com cada componente do Sistema Nacional de Cultura, em % do total de municípios da região, 2026',
+						source: `${FONTE_SNC} Dados extraídos em setembro de 2026.`,
+						rowLabel: 'Região',
+						columns: [
+							{ label: 'Conselho', format: pctPontos(1) },
+							{ label: 'Fundo', format: pctPontos(1) },
+							{ label: 'Plano', format: pctPontos(1) },
+							{ label: 'CPF completo', format: pctPontos(1) }
+						]
+					}
+				}
 			]
 		},
 		{
@@ -427,9 +461,30 @@ export const eixo1: EixoConfig = {
 					],
 					destaque: { valor: '104 mil', legenda: 'pessoas nas conferências municipais e estaduais de cultura de 2023 e 2024' }
 				}
+			],
+			painel: [
+				{
+					id: 'agentes-territoriais',
+					grafico: 'BarrasRanking',
+					formatoDados: '{ data: { label, value }[] }, com label em sigla de UF e value em número de agentes',
+					props: {
+						title: '596 agentes territoriais de cultura em todos os estados',
+						subtitle: 'Agentes territoriais de cultura do Programa Nacional dos Comitês de Cultura, por UF, julho de 2026',
+						source: 'Fonte: Registros do PNCC (MinC), dados até julho de 2026.',
+						sort: 'none',
+						formatValue: (v: number) => v.toLocaleString('pt-BR'),
+						valueLabel: 'Agentes territoriais',
+						categoryLabel: 'UF'
+					}
+				}
 			]
 		}
 	],
+	destaque: {
+		grafico: 'federal-fontes',
+		texto:
+			'Com a Lei Paulo Gustavo e a Política Nacional Aldir Blanc, o investimento federal em cultura chegou a **R$ 12,6 bilhões** em 2023, o maior valor da série, e passou a chegar a estados e municípios por repasses anuais.'
+	},
 	fechamento: {
 		titulo: 'Agenda para o Plano Nacional de Cultura',
 		paragrafos: [
@@ -438,6 +493,7 @@ export const eixo1: EixoConfig = {
 			'Para acompanhar esses avanços, é preciso superar a defasagem dos registros da Plataforma do SNC, cruzar a existência dos conselhos com dados de funcionamento, qualificar a leitura do gasto para saber quanto chega de fato ao fomento e produzir informações regulares sobre o perfil e a formação de gestores e conselheiros.'
 		]
 	},
+	glossario: glossarioEixo1,
 	fontes:
 		'SIOP, SALIC e Ancine; MSC/SICONFI (Tesouro Nacional); Plataforma do SNC (MinC); MUNIC (IBGE); Relatórios das Conferências de Cultura; Registros do PNCC (MinC).'
 };

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import Achados from '#lib/components/Achados.svelte';
-	import Flor from '#lib/components/Flor.svelte';
-	import FormaDecorativa, { FORMAS } from '#lib/components/FormaDecorativa.svelte';
+	import FormaDecorativa from '#lib/components/FormaDecorativa.svelte';
+	import Glossario from '#lib/components/Glossario.svelte';
+	import NavEixo from '#lib/components/NavEixo.svelte';
 	import SecaoGrafico from '#lib/components/SecaoGrafico.svelte';
-	import { LISTA_EIXOS } from '#lib/eixos/index.ts';
 	import { estiloDoEixo } from '#lib/tema.ts';
 	import type { PageProps } from './$types';
 
@@ -32,29 +32,7 @@
 </svelte:head>
 
 <div class="eixo" style={estiloEixo}>
-	<nav class="topo" aria-label="Eixos">
-		<div class="identidade">
-			<a href="/" class="marca">Cultura em Números</a>
-			<span class="eixo-atual" title="Eixo {eixo.numero}: {eixo.titulo}">
-				<span class="flor"><Flor tamanho={18} /></span>
-				<strong>Eixo {eixo.numero}</strong>
-				{eixo.titulo}
-			</span>
-		</div>
-		<ol>
-			{#each LISTA_EIXOS as e (e.numero)}
-				<li>
-					{#if e.disponivel}
-						<a href="/eixo/{e.numero}" aria-current={e.numero === eixo.numero ? 'page' : undefined}
-							>{e.numero}</a
-						>
-					{:else}
-						<span title="Em preparação">{e.numero}</span>
-					{/if}
-				</li>
-			{/each}
-		</ol>
-	</nav>
+	<NavEixo {eixo} vista="narrativa" />
 
 	<header class="capa">
 		<div class="capa-conteudo">
@@ -72,6 +50,11 @@
 	</header>
 
 	<Achados grupos={eixo.achados} />
+
+	<p class="atalho-painel">
+		Prefere ir direto aos números?
+		<a href="/eixo/{eixo.numero}/painel">Abra o painel de dados</a>, com filtros, ordenação e download.
+	</p>
 
 	{#each eixo.capitulos as capitulo (capitulo.numero)}
 		<section class="capitulo" aria-labelledby="capitulo-{capitulo.numero}">
@@ -94,7 +77,7 @@
 					{@const ordem = ordemTextos.get(secao) ?? 0}
 					<div class="texto" class:com-destaque={secao.destaque}>
 						<FormaDecorativa
-							forma={FORMAS[ordem % FORMAS.length]}
+							espelhar={ordem % 2 === 0}
 							tamanho="clamp(14rem, 30vw, 24rem)"
 							class={ordem % 2 === 0 ? 'forma-direita' : 'forma-esquerda'}
 						/>
@@ -122,8 +105,11 @@
 			{#each eixo.fechamento.paragrafos as paragrafo, i (i)}
 				<p>{paragrafo}</p>
 			{/each}
+			<a class="ir-painel" href="/eixo/{eixo.numero}/painel">Explore todos os dados no painel →</a>
 		</div>
 	</section>
+
+	<Glossario termos={eixo.glossario} />
 
 	<footer class="rodape">
 		<p><strong>Fontes:</strong> {eixo.fontes}</p>
@@ -138,117 +124,6 @@
 		--gutter: 16px;
 		/* Altura da navegação fixa, descontada pelo gráfico do Scrolly. */
 		--sticky-top: 3.25rem;
-	}
-
-	/* Navegação */
-	.topo {
-		position: sticky;
-		top: 0;
-		z-index: 10;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		height: var(--sticky-top);
-		padding: 0 var(--gutter);
-		background: var(--paper);
-		border-bottom: 1px solid var(--rule);
-	}
-
-	.identidade {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		/* Deixa o título do eixo encolher, com reticências, antes dos números. */
-		min-width: 0;
-	}
-
-	.marca {
-		flex-shrink: 0;
-		font-weight: 700;
-		color: var(--ink);
-		text-decoration: none;
-		white-space: nowrap;
-	}
-
-	.eixo-atual {
-		min-width: 0;
-		padding-left: 0.75rem;
-		border-left: 1px solid var(--rule-strong);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		font-size: 0.9rem;
-		color: var(--ink-muted);
-	}
-
-	.flor {
-		display: inline-flex;
-		margin-right: 0.4rem;
-		/* Alinha o centro da flor com a altura das minúsculas. */
-		vertical-align: -0.2em;
-	}
-
-	.eixo-atual strong {
-		margin-right: 0.25rem;
-		color: var(--eixo-secondary);
-	}
-
-	.topo ol {
-		flex-shrink: 0;
-		display: flex;
-		gap: 0.25rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.topo li a,
-	.topo li span {
-		display: grid;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		border-radius: 50%;
-		font-size: 0.85rem;
-		font-weight: 700;
-		text-decoration: none;
-	}
-
-	.topo li a {
-		color: var(--ink);
-		background: var(--paper-muted);
-	}
-
-	.topo li a[aria-current='page'] {
-		background: var(--eixo-secondary);
-		color: var(--paper);
-	}
-
-	.topo li span {
-		color: var(--ink-faint);
-	}
-
-	@media (max-width: 480px) {
-		.marca {
-			font-size: 0.85rem;
-		}
-
-		/* Sem espaço para o título; o eixo atual segue marcado nos números. */
-		.eixo-atual {
-			display: none;
-		}
-
-		.topo ol {
-			gap: 0.125rem;
-		}
-
-		.topo li a,
-		.topo li span {
-			width: 1.5rem;
-			height: 1.5rem;
-			font-size: 0.75rem;
-		}
 	}
 
 	/* Capa: o número do eixo enorme à esquerda, levemente inclinado, com
@@ -580,6 +455,30 @@
 		margin-top: 0;
 		color: var(--eixo-primary);
 		font-size: 1.75rem;
+	}
+
+	.atalho-painel {
+		max-width: var(--measure);
+		margin: 2rem auto 0;
+		padding: 0 var(--gutter);
+		text-align: center;
+		font-weight: 600;
+	}
+
+	.atalho-painel a,
+	.ir-painel {
+		color: var(--eixo-accent);
+		font-weight: 700;
+	}
+
+	.ir-painel {
+		display: inline-block;
+		margin-top: 1rem;
+		padding: 0.6rem 1.25rem;
+		border-radius: 999px;
+		background: var(--eixo-primary);
+		color: var(--eixo-ink);
+		text-decoration: none;
 	}
 
 	.rodape {

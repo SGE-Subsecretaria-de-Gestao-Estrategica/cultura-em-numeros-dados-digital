@@ -1,6 +1,6 @@
 <!--
 	Os principais achados, no idioma da publicação impressa: cada grupo sob uma
-	afirmação, cada item com a estrela, os valores grandes na cor de destaque e
+	afirmação, cada item com o ícone do SNIIC, os valores grandes na cor de destaque e
 	o texto explicativo abaixo.
 
 	No desktop, cada grupo vira uma faixa: a afirmação à esquerda e os itens
@@ -10,15 +10,15 @@
 	import type { GrupoAchados } from '#lib/eixos/types.ts';
 	import { revelar } from '#lib/attachments/revelar.ts';
 	import { trechos } from '#lib/destaques.ts';
-	import Estrela from './Estrela.svelte';
+	import IconeSniic from './IconeSniic.svelte';
 	import FormaDecorativa from './FormaDecorativa.svelte';
 
 	let { grupos }: { grupos: GrupoAchados[] } = $props();
 </script>
 
 <section class="achados" aria-labelledby="achados-titulo">
-	<FormaDecorativa forma="estrela-10" tamanho="clamp(12rem, 24vw, 20rem)" class="forma-topo" />
-	<FormaDecorativa forma="circulo-brilho" tamanho="clamp(12rem, 22vw, 18rem)" class="forma-base" />
+	<FormaDecorativa espelhar tamanho="clamp(12rem, 24vw, 20rem)" class="forma-topo" />
+	<FormaDecorativa tamanho="clamp(12rem, 22vw, 18rem)" class="forma-base" />
 	<h2 id="achados-titulo">Principais achados</h2>
 
 	<div class="grupos">
@@ -28,7 +28,7 @@
 				<ul>
 					{#each grupo.itens as item, i (item.destaque)}
 						<li style:--ordem={i + 1}>
-							<span class="estrela"><Estrela tamanho={52} /></span>
+							<span class="icone"><IconeSniic tamanho={52} /></span>
 							<div>
 								<p class="destaque">
 									{#each trechos(item.destaque) as t, i (i)}{#if t.valor}<strong>{t.texto}</strong
@@ -65,8 +65,10 @@
 		right: -4rem;
 	}
 
+	/* O corte reto de baixo encosta na abertura do primeiro capítulo, que vem
+	   logo depois, 4rem abaixo (margin-top de .abertura na página do eixo). */
 	.achados :global(.forma-base) {
-		bottom: 2rem;
+		bottom: -4rem;
 		left: -8rem;
 	}
 
@@ -112,9 +114,9 @@
 		align-items: start;
 	}
 
-	.estrela {
+	.icone {
 		display: flex;
-		/* Centra a estrela na primeira linha, a dos valores grandes. */
+		/* Centra o ícone na primeira linha, a dos valores grandes. */
 		padding-top: 0.1rem;
 	}
 
@@ -155,7 +157,7 @@
 	}
 
 	/* Desktop: uma faixa por grupo, a afirmação à esquerda e os itens lado a
-	   lado à direita, com a estrela em cima de cada valor. */
+	   lado à direita, com o ícone em cima de cada valor. */
 	@media (min-width: 1000px) {
 		.grupos {
 			columns: auto;
@@ -189,11 +191,11 @@
 			align-content: start;
 		}
 
-		.estrela {
+		.icone {
 			padding-top: 0;
 		}
 
-		.estrela :global(svg) {
+		.icone :global(svg) {
 			width: 40px;
 			height: 40px;
 		}
