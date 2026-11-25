@@ -187,6 +187,12 @@
 		opacity: 1;
 	}
 
+	/* Sem controles no passo (no celular, eles vão para o cabeçalho do
+	   gráfico), o passo só marca o momento de explorar. */
+	.cartao:empty {
+		display: none;
+	}
+
 	@media (min-width: 900px) {
 		.scrolly {
 			grid-template-columns: 22rem minmax(0, 1fr);

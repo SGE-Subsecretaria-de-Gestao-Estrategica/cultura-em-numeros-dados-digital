@@ -60,6 +60,17 @@
 	 */
 	let indiceExplorar = $derived(secao.passos.length);
 	let opcoes = $derived(definicao.destaques?.(propsGrafico) ?? []);
+	/** A cor de cada opção no gráfico, para os botões levarem a mesma. */
+	let cores = $derived(definicao.cores?.(propsGrafico) ?? {});
+
+	/**
+	 * No celular, o título e o subtítulo saem do gráfico e a seção os desenha
+	 * ela mesma, para o "Explore o gráfico" entrar logo abaixo deles, na
+	 * largura toda e preso com o gráfico (sticky), em vez de num passo à parte.
+	 */
+	let cabecalhoProprio = $derived(!desktop.current);
+	let titulo = $derived((propsGrafico as { title?: string }).title);
+	let subtitulo = $derived((propsGrafico as { subtitle?: string }).subtitle);
 	let destaqueLivre: string | null = $state(null);
 
 	const etapaAtiva = (indice: number) => etapaDoPasso[indice] ?? -1;
@@ -90,7 +101,13 @@
 {/snippet}
 
 {#snippet controlesExplorar()}
-	<Explorar {opcoes} bind:destaque={destaqueLivre} toque={!desktop.current} />
+	<Explorar {opcoes} {cores} bind:destaque={destaqueLivre} toque={!desktop.current} />
+{/snippet}
+
+<!-- No celular, o passo de exploração fica vazio (só marca quando ele começa):
+	os controles vão para o cabeçalho do gráfico. -->
+{#snippet passoExplorar()}
+	{#if !cabecalhoProprio}{@render controlesExplorar()}{/if}
 {/snippet}
 
 <Scrolly
@@ -98,7 +115,7 @@
 	lateral={dados && definicao.legenda && desktop.current ? legenda : undefined}
 	offset={definicao.legenda ? 0.4 : undefined}
 	largo={secao.largo}
-	explorar={dados ? controlesExplorar : undefined}
+	explorar={dados ? passoExplorar : undefined}
 >
 	{#snippet fundo()}
 		{#if secao.fundo === 'pontos'}<PadraoPontos semente={secao.id.length} />{/if}
@@ -111,7 +128,21 @@
 				{@attach totaisVisiveis(() => totaisDoPasso(indice))}
 				{@attach caberNaAltura(() => !!secao.caberNaTela && desktop.current)}
 			>
-				<Grafico {...propsGrafico} step={etapaAtiva(indice)} highlight={destaqueAtivo(indice)} />
+				{#if cabecalhoProprio}
+					<header class="cabecalho">
+						{#if titulo}<h3>{titulo}</h3>{/if}
+						{#if subtitulo}<p>{subtitulo}</p>{/if}
+						{#if indice === indiceExplorar}
+							<div class="explorar">{@render controlesExplorar()}</div>
+						{/if}
+					</header>
+				{/if}
+				<Grafico
+					{...propsGrafico}
+					{...cabecalhoProprio ? { title: undefined, subtitle: undefined } : {}}
+					step={etapaAtiva(indice)}
+					highlight={destaqueAtivo(indice)}
+				/>
 				{#if definicao.legenda && !desktop.current}
 					<div class="legenda">{@render legenda()}</div>
 				{/if}
@@ -146,6 +177,36 @@
 
 	.legenda {
 		margin-top: 1rem;
+	}
+
+	/* O cabeçalho do gráfico no celular, com as medidas e cores do título dos
+	   gráficos do design system (ChartShell). */
+	.cabecalho {
+		margin-bottom: 0.75rem;
+		font-family: 'General Sans Variable', system-ui, sans-serif;
+	}
+
+	.cabecalho h3 {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.3;
+		color: #2d2e2b;
+	}
+
+	.cabecalho p {
+		margin: 0.25rem 0 0;
+		font-size: 0.8125rem;
+		line-height: 1.4;
+		color: #808679;
+	}
+
+	/* "Explore o gráfico" logo abaixo do subtítulo, na largura toda. */
+	.explorar {
+		margin-top: 0.75rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--rule);
+		font-family: var(--font-body);
 	}
 
 	.provisorio {

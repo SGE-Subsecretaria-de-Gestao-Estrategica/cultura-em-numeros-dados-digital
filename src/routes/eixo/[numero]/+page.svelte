@@ -49,7 +49,7 @@
 		</div>
 	</header>
 
-	<Achados grupos={eixo.achados} />
+	<Achados grupos={eixo.achados} semForma={eixo.achadosSemForma} />
 
 	<p class="atalho-painel">
 		Prefere ir direto aos números?
@@ -76,11 +76,13 @@
 				{:else}
 					{@const ordem = ordemTextos.get(secao) ?? 0}
 					<div class="texto" class:com-destaque={secao.destaque}>
-						<FormaDecorativa
-							espelhar={ordem % 2 === 0}
-							tamanho="clamp(14rem, 30vw, 24rem)"
-							class={ordem % 2 === 0 ? 'forma-direita' : 'forma-esquerda'}
-						/>
+						{#if !secao.semForma}
+							<FormaDecorativa
+								espelhar={ordem % 2 === 0}
+								tamanho="clamp(14rem, 30vw, 24rem)"
+								class={ordem % 2 === 0 ? 'forma-direita' : 'forma-esquerda'}
+							/>
+						{/if}
 						<div>
 							{#if secao.titulo}<h3>{secao.titulo}</h3>{/if}
 							{#each secao.paragrafos as paragrafo, j (j)}

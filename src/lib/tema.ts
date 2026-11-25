@@ -22,6 +22,13 @@ export const temaDoEixo = (pillarId: number) =>
 export const tintaSobreCor = (fundo: string) =>
 	pickContrastInk(color(fundo)?.formatHex() ?? fundo, { dark: neutralPalette[300] });
 
+/**
+ * Variáveis de um chip na cor de uma série ou categoria (--chip-cor e
+ * --chip-tinta, a tinta legível sobre ela), para o painel e a exploração livre.
+ */
+export const estiloChip = (cor: string | undefined) =>
+	cor ? `--chip-cor: ${cor}; --chip-tinta: ${tintaSobreCor(cor)}` : undefined;
+
 /** `primaryVariant` → `primary-variant`; `100` → `100`. */
 const kebab = (nome: string) => nome.replace(/[A-Z]/g, (l) => `-${l.toLowerCase()}`);
 

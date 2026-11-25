@@ -8,11 +8,23 @@ const EIXOS: Partial<Record<number, EixoConfig>> = {
 	6: eixo6
 };
 
+/** Os nomes curtos dos oito eixos, como na página inicial; valem também para os sem narrativa. */
+export const NOMES_EIXOS = [
+	'Gestão e Participação Social',
+	'Fomento à Cultura',
+	'Patrimônio e Memória',
+	'Formação e Capacitação',
+	'Infraestrutura e Espaços Culturais',
+	'Economia Criativa e Proteção Social',
+	'Cultura, Bem Viver e Ação Climática',
+	'Cultura Digital e Direitos Digitais'
+];
+
 /** Os oito eixos da publicação; os que ainda não têm narrativa ficam indisponíveis. */
-export const LISTA_EIXOS: EixoResumo[] = Array.from({ length: 8 }, (_, i) => {
+export const LISTA_EIXOS: EixoResumo[] = NOMES_EIXOS.map((nome, i) => {
 	const numero = i + 1;
 	const eixo = EIXOS[numero];
-	return { numero, titulo: eixo?.titulo ?? 'Em preparação', disponivel: eixo !== undefined };
+	return { numero, titulo: eixo?.titulo ?? nome, disponivel: eixo !== undefined };
 });
 
 export function obterEixo(numero: number): EixoConfig | undefined {

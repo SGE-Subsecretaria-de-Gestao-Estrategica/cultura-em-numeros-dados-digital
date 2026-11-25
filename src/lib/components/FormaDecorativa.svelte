@@ -7,8 +7,11 @@
 	import { CAMINHO_SNIIC, VIEWBOX_SNIIC } from './IconeSniic.svelte';
 
 	type Props = {
-		/** Tamanho em qualquer unidade CSS. */
-		tamanho?: string;
+		/**
+		 * Tamanho em qualquer unidade CSS. `null` deixa o tamanho para o CSS de
+		 * quem usa, como uma forma da altura do bloco em que está.
+		 */
+		tamanho?: string | null;
 		espelhar?: boolean;
 		class?: string;
 	};
@@ -19,8 +22,8 @@
 <svg
 	class="forma {classe}"
 	class:espelhada={espelhar}
-	style:width={tamanho}
-	style:height={tamanho}
+	style:width={tamanho ?? undefined}
+	style:height={tamanho ?? undefined}
 	viewBox={VIEWBOX_SNIIC}
 	aria-hidden="true"
 	focusable="false"

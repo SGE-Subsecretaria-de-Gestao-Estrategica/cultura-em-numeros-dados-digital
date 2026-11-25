@@ -1,7 +1,7 @@
 <!--
 	Os principais achados, no idioma da publicação impressa: cada grupo sob uma
-	afirmação, cada item com o ícone do SNIIC, os valores grandes na cor de destaque e
-	o texto explicativo abaixo.
+	afirmação, cada item com os valores grandes na cor de destaque e o texto
+	explicativo abaixo.
 
 	No desktop, cada grupo vira uma faixa: a afirmação à esquerda e os itens
 	lado a lado, que aparecem em sequência quando a faixa entra na tela.
@@ -10,15 +10,16 @@
 	import type { GrupoAchados } from '#lib/eixos/types.ts';
 	import { revelar } from '#lib/attachments/revelar.ts';
 	import { trechos } from '#lib/destaques.ts';
-	import IconeSniic from './IconeSniic.svelte';
 	import FormaDecorativa from './FormaDecorativa.svelte';
 
-	let { grupos }: { grupos: GrupoAchados[] } = $props();
+	let { grupos, semForma = false }: { grupos: GrupoAchados[]; semForma?: boolean } = $props();
 </script>
 
 <section class="achados" aria-labelledby="achados-titulo">
-	<FormaDecorativa espelhar tamanho="clamp(12rem, 24vw, 20rem)" class="forma-topo" />
-	<FormaDecorativa tamanho="clamp(12rem, 22vw, 18rem)" class="forma-base" />
+	{#if !semForma}
+		<FormaDecorativa espelhar tamanho="clamp(12rem, 24vw, 20rem)" class="forma-topo" />
+		<FormaDecorativa tamanho="clamp(12rem, 22vw, 18rem)" class="forma-base" />
+	{/if}
 	<h2 id="achados-titulo">Principais achados</h2>
 
 	<div class="grupos">
@@ -28,15 +29,12 @@
 				<ul>
 					{#each grupo.itens as item, i (item.destaque)}
 						<li style:--ordem={i + 1}>
-							<span class="icone"><IconeSniic tamanho={52} /></span>
-							<div>
-								<p class="destaque">
-									{#each trechos(item.destaque) as t, i (i)}{#if t.valor}<strong>{t.texto}</strong
-											>{:else}{t.texto}{/if}{/each}
-								</p>
-								{#if item.complemento}<p class="complemento">{item.complemento}</p>{/if}
-								{#if item.texto}<p class="texto">{item.texto}</p>{/if}
-							</div>
+							<p class="destaque">
+								{#each trechos(item.destaque) as t, i (i)}{#if t.valor}<strong>{t.texto}</strong
+										>{:else}{t.texto}{/if}{/each}
+							</p>
+							{#if item.complemento}<p class="complemento">{item.complemento}</p>{/if}
+							{#if item.texto}<p class="texto">{item.texto}</p>{/if}
 						</li>
 					{/each}
 				</ul>
@@ -107,19 +105,6 @@
 		list-style: none;
 	}
 
-	li {
-		display: grid;
-		grid-template-columns: 3.25rem minmax(0, 1fr);
-		column-gap: 1.25rem;
-		align-items: start;
-	}
-
-	.icone {
-		display: flex;
-		/* Centra o ícone na primeira linha, a dos valores grandes. */
-		padding-top: 0.1rem;
-	}
-
 	p {
 		margin: 0;
 	}
@@ -157,7 +142,7 @@
 	}
 
 	/* Desktop: uma faixa por grupo, a afirmação à esquerda e os itens lado a
-	   lado à direita, com o ícone em cima de cada valor. */
+	   lado à direita. */
 	@media (min-width: 1000px) {
 		.grupos {
 			columns: auto;
@@ -181,23 +166,6 @@
 		ul {
 			grid-template-columns: repeat(var(--itens), minmax(0, 1fr));
 			column-gap: 2rem;
-		}
-
-		li {
-			grid-template-columns: minmax(0, 1fr);
-			row-gap: 0.6rem;
-			/* Itens da mesma faixa têm alturas diferentes; sem isto, as linhas do
-			   item mais baixo esticam e empurram o texto para baixo. */
-			align-content: start;
-		}
-
-		.icone {
-			padding-top: 0;
-		}
-
-		.icone :global(svg) {
-			width: 40px;
-			height: 40px;
 		}
 
 		.destaque,
@@ -240,11 +208,6 @@
 	@media (max-width: 480px) {
 		h3 {
 			font-size: 1.35rem;
-		}
-
-		li {
-			grid-template-columns: 2.25rem minmax(0, 1fr);
-			column-gap: 0.75rem;
 		}
 
 		.destaque,

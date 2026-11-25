@@ -36,6 +36,7 @@ export const eixo6: EixoConfig = {
 		'Esse potencial econômico convive, entretanto, com desafios importantes. Parte expressiva do trabalho cultural e criativo ainda permanece pouco visível, e persistem desigualdades relacionadas à formalização, à remuneração, à proteção social e às oportunidades entre trabalhadores e territórios. Reconhecer a economia criativa como dimensão do desenvolvimento significa, portanto, observar ao mesmo tempo sua capacidade de gerar riqueza e as condições em que esse trabalho acontece.',
 		'Os dados reunidos nesta publicação ajudam a dimensionar esse cenário e oferecem um ponto de partida para acompanhar os objetivos do Plano Nacional de Cultura até 2036. Eles mostram um setor economicamente relevante e em expansão, mas também evidenciam informalidade elevada e desigualdades persistentes.'
 	],
+	achadosSemForma: true,
 	achados: [
 		{
 			titulo: 'A economia criativa movimenta até 3,6% do PIB brasileiro',
@@ -157,7 +158,8 @@ export const eixo6: EixoConfig = {
 						'Em 2025, a economia criativa tinha 1,94 milhão de postos formais de trabalho: 6,6 vezes os da indústria extrativa, cerca de 108 mil a mais que a agropecuária e o equivalente a 64% dos trabalhadores da construção civil.',
 						'Entre 2022 e 2025, o setor registrou crescimento contínuo no número de postos formais.'
 					],
-					destaque: { valor: '1,94 milhão', legenda: 'de postos formais de trabalho na economia criativa em 2025' }
+					destaque: { valor: '1,94 milhão', legenda: 'de postos formais de trabalho na economia criativa em 2025' },
+					semForma: true
 				}
 			],
 			painel: [
@@ -229,7 +231,8 @@ export const eixo6: EixoConfig = {
 					destaque: {
 						valor: 'R$ 1.256',
 						legenda: 'era a renda média dos intermitentes, menos de 1/4 do rendimento médio da economia criativa'
-					}
+					},
+					semForma: true
 				},
 				{
 					tipo: 'grafico',

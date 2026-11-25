@@ -80,6 +80,8 @@ export type SecaoTexto = {
 	paragrafos: string[];
 	/** Um número em destaque ao lado do texto. */
 	destaque?: { valor: string; legenda: string };
+	/** Sem a forma decorativa (o sol do SNIIC) atrás do texto. */
+	semForma?: boolean;
 };
 
 export type Secao = SecaoGrafico | SecaoTexto;
@@ -135,6 +137,8 @@ export type EixoConfig = {
 	pillarId: number;
 	abertura: string[];
 	achados: GrupoAchados[];
+	/** Sem as formas decorativas (o sol do SNIIC) atrás dos principais achados. */
+	achadosSemForma?: boolean;
 	capitulos: Capitulo[];
 	/**
 	 * O gráfico que representa o eixo na página inicial, completo, com um

@@ -5,15 +5,18 @@
 -->
 <script lang="ts">
 	import type { Opcao } from '#lib/eixos/graficos.ts';
+	import { estiloChip } from '#lib/tema.ts';
 
 	type Props = {
 		opcoes: Opcao[];
+		/** A cor de cada opção no gráfico, pelo `id`; as que não têm levam a do eixo. */
+		cores?: Record<string, string>;
 		/** O `id` realçado; `null` é o gráfico sem realce. */
 		destaque: string | null;
 		toque: boolean;
 	};
 
-	let { opcoes, destaque = $bindable(), toque }: Props = $props();
+	let { opcoes, cores = {}, destaque = $bindable(), toque }: Props = $props();
 
 	// Com muitas opções, um seletor ocupa menos tela que os botões.
 	const MAX_BOTOES = 6;
@@ -37,7 +40,14 @@
 	<div class="opcoes" role="group" aria-label="Realçar no gráfico">
 		<button type="button" aria-pressed={destaque === null} onclick={() => (destaque = null)}>Tudo</button>
 		{#each opcoes as o (o.id)}
-			<button type="button" aria-pressed={destaque === o.id} onclick={() => (destaque = destaque === o.id ? null : o.id)}>
+			<button
+				type="button"
+				class:colorido={!!cores[o.id]}
+				class:aceso={destaque === null || destaque === o.id}
+				style={estiloChip(cores[o.id])}
+				aria-pressed={destaque === o.id}
+				onclick={() => (destaque = destaque === o.id ? null : o.id)}
+			>
 				{o.label}
 			</button>
 		{/each}
@@ -93,10 +103,27 @@
 		text-align: left;
 	}
 
+	/* Como no painel: na cor que a opção tem no gráfico ou, sem ela (Tudo,
+	   regiões, categorias), na cor principal do eixo. */
 	button[aria-pressed='true'] {
-		border-color: var(--ink);
-		background: var(--ink);
-		color: var(--paper);
+		border-color: var(--eixo-primary);
+		background: var(--eixo-primary);
+		color: var(--eixo-ink);
+	}
+
+	button.colorido {
+		border: 2px solid var(--chip-cor);
+	}
+
+	/* As opções coloridas acompanham o gráfico: todas preenchidas sem realce;
+	   com uma realçada, só ela, e as demais clareiam como as séries esmaecidas. */
+	button.colorido.aceso {
+		background: var(--chip-cor);
+		color: var(--chip-tinta);
+	}
+
+	button.colorido:not(.aceso) {
+		color: var(--ink-muted);
 	}
 
 	button:focus-visible,

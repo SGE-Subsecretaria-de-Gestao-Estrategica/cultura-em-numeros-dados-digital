@@ -34,6 +34,7 @@ export const eixo1: EixoConfig = {
 		'O Sistema Nacional de Cultura (SNC) passou por mudanças profundas nos últimos anos. A Lei nº 14.835/2024 regulamentou seu funcionamento e a Política Nacional Aldir Blanc passou a garantir repasses anuais da União a estados e municípios. Com isso, o financiamento federal da cultura se tornou contínuo e descentralizado, e hoje todas as unidades da federação e cerca de 4 mil municípios integram o SNC.',
 		'Esse novo cenário exige olhar além da adesão formal ao Sistema. É preciso acompanhar a capacidade institucional dos entes, a efetividade dos conselhos e da participação social, a presença das políticas em todo o território e a qualidade dos investimentos. Este eixo reúne os dados disponíveis para acompanhar essas dimensões.'
 	],
+	achadosSemForma: true,
 	achados: [
 		{
 			titulo: 'O investimento federal em cultura alcançou um novo patamar',
@@ -188,7 +189,8 @@ export const eixo1: EixoConfig = {
 						'Mesmo no novo patamar, a cultura ocupa uma parcela pequena da Receita Corrente Líquida da União: em torno de 0,3% na maior parte da série, com picos de 0,6% em 2020 e 0,5% em 2023.',
 						'Os repasses também ampliaram o investimento dos estados, e seus recursos próprios cresceram junto: passaram de R$ 4,9 bilhões, em 2023, para R$ 7 bilhões, em 2025, em valores nominais.'
 					],
-					destaque: { valor: '0,36%', legenda: 'da Receita Corrente Líquida da União foi para a cultura em 2025' }
+					destaque: { valor: '0,36%', legenda: 'da Receita Corrente Líquida da União foi para a cultura em 2025' },
+					semForma: true
 				},
 				{
 					tipo: 'grafico',
@@ -387,7 +389,8 @@ export const eixo1: EixoConfig = {
 					destaque: {
 						valor: '42,7%',
 						legenda: 'dos municípios do Sul têm o CPF da Cultura completo, mais de duas vezes e meia a média nacional (16,5%)'
-					}
+					},
+					semForma: true
 				}
 			],
 			painel: [
@@ -459,7 +462,8 @@ export const eixo1: EixoConfig = {
 						'As conferências municipais e estaduais de 2023 e 2024 reuniram mais de 104 mil pessoas, e 44% dos municípios participaram, realizando conferências ou enviando delegados. Em quase todos os estados, a sociedade civil teve mais representantes que o poder público, numa razão média próxima de 2 para 1.',
 						'Na 4ª Conferência Nacional de Cultura, em 2024, 57,2% dos delegados se declararam pretos ou pardos. E, desde 2024, as ações dos Comitês de Cultura mobilizaram 71 mil pessoas em 374 municípios, com 596 agentes territoriais em todos os estados.'
 					],
-					destaque: { valor: '104 mil', legenda: 'pessoas nas conferências municipais e estaduais de cultura de 2023 e 2024' }
+					destaque: { valor: '104 mil', legenda: 'pessoas nas conferências municipais e estaduais de cultura de 2023 e 2024' },
+					semForma: true
 				}
 			],
 			painel: [

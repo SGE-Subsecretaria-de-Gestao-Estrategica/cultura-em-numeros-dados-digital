@@ -4,7 +4,7 @@
 	import GraficoDestaque from '#lib/components/GraficoDestaque.svelte';
 	import { revelar } from '#lib/attachments/revelar.ts';
 	import { trechos } from '#lib/destaques.ts';
-	import { LISTA_EIXOS } from '#lib/eixos/index.ts';
+	import { LISTA_EIXOS, NOMES_EIXOS } from '#lib/eixos/index.ts';
 	import { corSniic, estiloDoEixo, estiloSniic, SEQUENCIA_SNIIC } from '#lib/tema.ts';
 	import type { PageProps } from './$types';
 
@@ -33,49 +33,41 @@
 		}
 	];
 
-	/** Os nomes dos eixos valem também para os que ainda não têm narrativa digital. */
+	/** O que cada eixo pergunta; os nomes vêm de NOMES_EIXOS, que valem também para os sem narrativa. */
 	const EIXOS_EM_PERGUNTAS = [
 		{
-			titulo: 'Gestão e Participação Social',
 			texto:
 				'Pergunta quanto a União, os estados e os municípios investem em cultura, como avança a implementação do Sistema Nacional de Cultura e como a sociedade civil participa. Mostra, por exemplo, que 39,5% dos municípios destinaram mais de 2% da receita corrente líquida à cultura em 2025, contra 18,9% em 2019.'
 		},
 		{
-			titulo: 'Fomento à Cultura',
 			texto:
 				'Pergunta como os recursos da Lei Rouanet, da Política Nacional Aldir Blanc e da Lei Paulo Gustavo se distribuem pelo território e quem os recebe. Também pergunta se essas políticas trazem novos agentes culturais ou mantêm os que já tinham acesso, e como o fomento direto fortalece a Política Nacional Cultura Viva. Demonstra que a Aldir Blanc executou R$ 2,9 bilhões e contemplou 167,8 mil agentes culturais no primeiro ciclo, e mais da metade desses recursos (51,4%) foi destinado a municípios do interior.'
 		},
 		{
-			titulo: 'Patrimônio e Memória',
 			texto:
 				'Percorre os instrumentos de reconhecimento e proteção: prêmios a mestres e mestras, inventários, registros, tombamentos, línguas, legislação e Pontos de Memória. Revela que 94% dos 826 mestres e mestras premiados pelo Ministério receberam o prêmio uma única vez e que 9 das 22 línguas avaliadas estão desaparecendo ou severamente ameaçadas.'
 		},
 		{
-			titulo: 'Formação e Capacitação',
 			texto:
 				'Investiga a presença das artes na educação básica, quem as ensina e quem chega ao ensino superior na área. O componente de Artes está registrado em 72,4% das escolas, mas só 5,9% têm ateliê e 63,2% não têm biblioteca. As vagas no ensino superior em Arte e Cultura cresceram 171,5% entre 2015 e 2024, sobretudo a distância.'
 		},
 		{
-			titulo: 'Infraestrutura e Espaços Culturais',
 			texto:
 				'Mostra onde estão os equipamentos culturais, quem os frequenta e se são acessíveis. Cerca de 1.332 municípios não têm nenhum equipamento cultural público mapeado. A participação em atividades presenciais cresceu entre 2023 e 2026, mas nenhuma das atividades investigadas alcança mais da metade da população.'
 		},
 		{
-			titulo: 'Economia Criativa e Proteção Social',
 			texto:
 				'Mede o peso da economia criativa, quantas pessoas trabalham nela e se é possível viver desse trabalho. São 5,2 milhões de trabalhadores, 44,6% deles na informalidade. O salário médio formal supera a média nacional em 25%, mas as diferenças por gênero, raça e escolaridade são expressivas.'
 		},
 		{
-			titulo: 'Cultura, Bem Viver e Ação Climática',
 			texto:
 				'Trata da proteção dos territórios e das culturas dos povos indígenas, quilombolas e comunidades tradicionais, e dos impactos das mudanças climáticas sobre o setor cultural. Também evidencia uma lacuna: ainda não há dados sobre ações de adaptação e resiliência climática da cultura.'
 		},
 		{
-			titulo: 'Cultura Digital e Direitos Digitais',
 			texto:
 				'Analisa como os brasileiros consomem cultura no ambiente digital, quem enfrenta barreiras e quais infraestruturas públicas sustentam esse acesso. Em 2026, 65% das pessoas de 16 a 65 anos acessavam a Netflix; a Tela Brasil, plataforma pública de audiovisual, foi citada por 2,5%.'
 		}
-	].map((eixo, i) => ({ ...eixo, numero: i + 1, disponivel: LISTA_EIXOS[i].disponivel }));
+	].map((eixo, i) => ({ ...eixo, numero: i + 1, titulo: NOMES_EIXOS[i], disponivel: LISTA_EIXOS[i].disponivel }));
 </script>
 
 <svelte:head>
@@ -88,7 +80,7 @@
 
 <main style={estiloSniic()}>
 	<header class="capa">
-		<FormaDecorativa espelhar tamanho="clamp(14rem, 34vw, 28rem)" class="forma-capa" />
+		<FormaDecorativa espelhar tamanho={null} class="forma-capa" />
 		<div class="capa-conteudo">
 			<p class="kicker"><Flor tamanho={18} /> Cultura em Números 2026</p>
 			<h1>
@@ -153,14 +145,20 @@
 		<h2 id="eixos-titulo">Os oito eixos, em perguntas</h2>
 		<ol class="eixos">
 			{#each EIXOS_EM_PERGUNTAS as eixo, i (eixo.numero)}
+				<!-- O card inteiro leva ao eixo: o link do título se estende sobre ele. Os
+					 eixos sem narrativa levam à página "Em preparação" (+error.svelte). -->
 				<li style={corSniic(i)}>
+					<!-- Decorativa: um gráfico do anuário, recortado do banner (static/img/eixos). -->
+					<img class="thumb" src="/img/eixos/eixo-{eixo.numero}.webp" alt="" width="800" height="500" loading="lazy" />
 					<span class="numero" aria-hidden="true">{eixo.numero}</span>
 					<div>
-						<h3><span class="leitor-de-tela">Eixo {eixo.numero}: </span>{eixo.titulo}</h3>
+						<h3>
+							<a href="/eixo/{eixo.numero}"><span class="leitor-de-tela">Eixo {eixo.numero}: </span>{eixo.titulo}</a>
+						</h3>
 						<p>{eixo.texto}</p>
-						{#if eixo.disponivel}
-							<a href="/eixo/{eixo.numero}">Ler o Eixo {eixo.numero}</a>
-						{/if}
+						<span class="ir" aria-hidden="true">
+							{eixo.disponivel ? `Ler o Eixo ${eixo.numero}` : 'Em preparação'}
+						</span>
 					</div>
 				</li>
 			{/each}
@@ -247,10 +245,27 @@
 		overflow: hidden;
 	}
 
+	/* No celular, o sol menor e saindo pelo canto, para não ficar atrás do
+	   texto. */
 	.capa :global(.forma-capa) {
 		--decoracao: var(--eixo-numero);
 		top: -4rem;
 		right: -6rem;
+		width: clamp(14rem, 34vw, 28rem);
+		height: clamp(14rem, 34vw, 28rem);
+	}
+
+	/* No desktop, um pouco menor que a capa e apoiado no pé dela, com os
+	   cortes retos rentes à borda direita e ao pé do bloco azul. */
+	@media (min-width: 900px) {
+		.capa :global(.forma-capa) {
+			top: auto;
+			right: 0;
+			bottom: 0;
+			height: 75%;
+			width: auto;
+			aspect-ratio: 1;
+		}
 	}
 
 	/* As seis cores do SNIIC, lado a lado, fecham a capa. */
@@ -575,21 +590,32 @@
 
 	.eixos {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-		gap: 1rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+		gap: 2.5rem 2rem;
 		margin: 1.5rem 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	/* Sem caixa: a thumb do gráfico em cima e, embaixo, o número ao lado do
+	   texto. */
 	.eixos li {
-		display: flex;
-		gap: 1rem;
-		align-items: flex-start;
-		padding: 1.25rem;
-		border: 1px solid var(--rule);
-		border-top: 6px solid var(--cor);
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: 1rem;
+		align-content: start;
+	}
+
+	.thumb {
+		grid-column: 1 / -1;
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 8 / 5;
+		margin-bottom: 1rem;
 		border-radius: 8px;
+		border-bottom: 6px solid var(--cor);
+		background: #fff;
 	}
 
 	.eixos h3 {
@@ -603,15 +629,51 @@
 		color: var(--ink-muted);
 	}
 
-	.eixos a {
+	.eixos li {
+		position: relative;
+	}
+
+	.eixos h3 a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* O link do título cobre o card inteiro. */
+	.eixos h3 a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+
+	.eixos h3 a:focus-visible {
+		outline: none;
+	}
+
+	.eixos li:has(a:focus-visible) {
+		outline: 2px solid var(--cor);
+		outline-offset: 6px;
+		border-radius: 8px;
+	}
+
+	.ir {
 		display: inline-block;
 		margin-top: 0.75rem;
 		font-weight: 700;
 		color: var(--eixo-secondary);
 	}
 
-	.eixos a::after {
+	.ir::after {
 		content: ' →';
+	}
+
+	.eixos li:hover .ir,
+	.eixos li:hover h3 {
+		text-decoration: underline;
+	}
+
+	.eixos li:hover .thumb {
+		filter: brightness(0.97);
 	}
 
 	.numero {

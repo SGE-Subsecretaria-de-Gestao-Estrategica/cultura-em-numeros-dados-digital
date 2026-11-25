@@ -9,7 +9,7 @@
 	import { agruparProps } from '#lib/eixos/agrupar.ts';
 	import { GRAFICOS, type Definicao } from '#lib/eixos/graficos.ts';
 	import type { LinhaTabela } from '#lib/eixos/tabelas.ts';
-	import { tintaSobreCor } from '#lib/tema.ts';
+	import { estiloChip } from '#lib/tema.ts';
 	import type { ArquivoDados, GraficoPainel } from '#lib/eixos/types.ts';
 
 	type Props = {
@@ -33,11 +33,6 @@
 
 	/** A cor de cada série ou grupo no gráfico, para os chips; dos dados completos, para não mudar ao filtrar. */
 	let cores = $derived(definicao.cores?.(propsBase) ?? {});
-	/** Chip na cor da sua categoria: o fundo quando marcado, a borda quando não. */
-	const estiloChip = (valor: string) => {
-		const cor = cores[valor];
-		return cor ? `--chip-cor: ${cor}; --chip-tinta: ${tintaSobreCor(cor)}` : undefined;
-	};
 
 	// --- Filtros -----------------------------------------------------------
 
@@ -225,7 +220,7 @@
 							<button
 								type="button"
 								class:colorido={!!cores[v]}
-								style={estiloChip(v)}
+								style={estiloChip(cores[v])}
 								aria-pressed={marcado}
 								onclick={() => alternar(f, v)}
 								ondblclick={() => soEste(f, v)}
@@ -248,7 +243,7 @@
 						<button
 							type="button"
 							class:colorido={!!cores[k]}
-							style={estiloChip(k)}
+							style={estiloChip(cores[k])}
 							aria-pressed={!seriesFora.includes(k)}
 							onclick={() => alternarSerie(k)}
 							>{tabela.colunas.find((c) => c.id === k)?.label ?? k}</button
