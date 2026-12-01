@@ -245,7 +245,7 @@
 	}
 
 	/* Na mesma linha do número e alinhado pelo topo dele: com line-height 1, a
-	   caixa dos algarismos da Luckiest Guy começa onde a tinta começa. */
+	   caixa dos algarismos começa perto de onde a tinta começa. */
 	.marca-eixo {
 		grid-column: 4;
 		grid-row: 1;
@@ -262,8 +262,8 @@
 	}
 
 	.marca-eixo span {
-		font-family: var(--font-numero);
-		font-weight: 400;
+		font-family: var(--font-display);
+		font-weight: 700;
 		font-size: 2.2em;
 		line-height: 1;
 	}
@@ -288,9 +288,9 @@
 		/* A margem inferior negativa descarta o espaço do descendente, que os
 		   algarismos não usam. */
 		margin: 0 0 -0.3em calc(var(--numero) * -0.02);
-		font-family: var(--font-numero);
+		font-family: var(--font-display);
 		font-size: var(--numero);
-		font-weight: 400;
+		font-weight: 700;
 		line-height: 1;
 		color: var(--eixo-numero);
 		user-select: none;
@@ -427,7 +427,7 @@
 	}
 
 	.destaque strong {
-		font-family: var(--font-valor);
+		font-family: var(--font-display);
 		font-size: 2.75rem;
 		font-weight: 700;
 		line-height: 1;

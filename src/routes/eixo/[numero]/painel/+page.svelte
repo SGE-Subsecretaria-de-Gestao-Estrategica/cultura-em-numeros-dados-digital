@@ -46,6 +46,12 @@
 	<header class="cabecalho">
 		<div class="conteudo">
 			<p class="sobretitulo">Eixo {eixo.numero} · Painel de dados</p>
+			<!-- Só no desktop, à direita do título: o número do eixo como na capa da
+				 narrativa, com "Eixo" na frente dele. -->
+			<div class="marca-eixo" aria-hidden="true">
+				<span class="marca-numero">{eixo.numero}</span>
+				<span class="marca-rotulo">Eixo</span>
+			</div>
 			<h1>{eixo.titulo}</h1>
 			<p class="intro">
 				Os dados por trás de cada gráfico da narrativa, para filtrar, ordenar e baixar.
@@ -163,6 +169,62 @@
 		color: var(--eixo-ink);
 	}
 
+	.marca-eixo {
+		display: none;
+	}
+
+	/* No desktop, o título à esquerda e o número do eixo à direita, com as
+	   proporções da capa da narrativa (eixo/[numero]/+page.svelte): o número
+	   em Luckiest Guy e "Eixo" na frente dele, em frações do tamanho do número. */
+	@media (min-width: 900px) {
+		.cabecalho .conteudo {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(16rem, 30%);
+			column-gap: 2rem;
+		}
+
+		.cabecalho .conteudo > :global(*) {
+			grid-column: 1;
+		}
+
+		.cabecalho .marca-eixo {
+			--numero: clamp(11rem, 18vw, 16rem);
+			grid-column: 2;
+			grid-row: 1 / span 3;
+			/* No centro da coluna, nas duas direções. */
+			align-self: center;
+			justify-self: center;
+			position: relative;
+			display: block;
+			/* "Eixo" começa à esquerda do número: reserva esse espaço. */
+			margin-left: calc(var(--numero) * 0.1207);
+			font-family: var(--font-display);
+			font-weight: 700;
+			line-height: 1;
+		}
+
+		.marca-numero {
+			display: block;
+			font-family: var(--font-numero);
+			font-weight: 400;
+			font-size: var(--numero);
+			line-height: 1;
+			/* Descarta o espaço do descendente, que o algarismo não usa. */
+			margin-bottom: -0.3em;
+			color: var(--eixo-numero);
+			user-select: none;
+		}
+
+		.marca-rotulo {
+			position: absolute;
+			top: calc(var(--numero) * 0.043);
+			left: calc(var(--numero) * -0.1207);
+			font-size: calc(var(--numero) * 0.1167);
+			line-height: 1;
+			color: var(--eixo-secondary);
+		}
+	}
+
 	.sobretitulo {
 		margin: 0 0 0.5rem;
 		font-size: 0.85rem;
@@ -234,7 +296,7 @@
 	}
 
 	.valor strong {
-		font-family: var(--font-valor);
+		font-family: var(--font-display);
 		font-size: 1.75em;
 		line-height: 1;
 		color: var(--eixo-accent);

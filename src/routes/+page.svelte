@@ -446,8 +446,9 @@
 
 	.passo {
 		flex-shrink: 0;
-		font-family: var(--font-numero);
+		font-family: var(--font-display);
 		font-size: 3.25rem;
+		font-weight: 700;
 		line-height: 1;
 		color: var(--cor);
 	}
@@ -493,8 +494,9 @@
 	}
 
 	.faixa-numero {
-		font-family: var(--font-numero);
+		font-family: var(--font-display);
 		font-size: clamp(3.5rem, 8vw, 5rem);
+		font-weight: 700;
 		line-height: 1;
 		/* Descarta o espaço do descendente, que o algarismo não usa. */
 		margin-bottom: -0.2em;
@@ -530,7 +532,7 @@
 
 	/* Os valores marcados com `**`, como nos passos do scroll. */
 	.destaque-texto strong {
-		font-family: var(--font-valor);
+		font-family: var(--font-display);
 		font-size: 1.9em;
 		line-height: 1;
 		color: var(--eixo-accent);
@@ -679,8 +681,9 @@
 	.numero {
 		flex-shrink: 0;
 		min-width: 1.5ch;
-		font-family: var(--font-numero);
+		font-family: var(--font-display);
 		font-size: 2.5rem;
+		font-weight: 700;
 		line-height: 1;
 		color: var(--cor);
 	}

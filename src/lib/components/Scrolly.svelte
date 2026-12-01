@@ -148,7 +148,7 @@
 
 	/* Os valores marcados com `**`, como os destaques do texto corrido. */
 	.step strong {
-		font-family: var(--font-valor);
+		font-family: var(--font-display);
 		font-size: 1.9em;
 		font-weight: 700;
 		line-height: 1;

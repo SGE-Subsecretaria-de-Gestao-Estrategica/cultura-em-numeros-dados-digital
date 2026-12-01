@@ -228,11 +228,11 @@ usam a do 6 até ganharem a sua.
 - **SSR desligado.** O `sniic-design-system` é distribuído já compilado para o
   cliente, então os gráficos não renderizam no servidor; a aplicação roda como
   SPA (`export const ssr = false` em `src/routes/+layout.ts`).
-- **Fontes.** As mesmas do PDF impresso, carregadas em `src/routes/+layout.svelte`
-  e usadas pelos tokens `--font-*` de `src/lib/styles/global.css`: Rawline
-  (texto; CDN do gov.br), General Sans (títulos e gráficos; vem no pacote),
-  Luckiest Guy (números grandes; Google Fonts) e Author (valores em destaque;
-  Fontshare).
+- **Fontes.** Nos tokens `--font-*` de `src/lib/styles/global.css`: Rawline
+  (texto corrido; CDN do gov.br), General Sans (títulos, números grandes, valores
+  em destaque e gráficos; vem no `sniic-design-system`) e, só no número da capa
+  de cada eixo, Luckiest Guy (Google Fonts). As duas externas são carregadas em
+  `src/routes/+layout.svelte`.
 - **Adapter.** Ainda é o `adapter-auto`; troque pelo adapter do ambiente de
   publicação (ex.: `@sveltejs/adapter-static` com `fallback: 'index.html'`).
 
@@ -248,9 +248,9 @@ usam a do 6 até ganharem a sua.
   (a maior em cima); o gráfico do PDF mantém uma ordem fixa. O layout do core
   já aceita `ranked: false`: falta expor a prop no componente do design system.
 
-- [ ] **Fontes servidas por terceiros.** Rawline (CDN do gov.br), Luckiest Guy
-  (Google Fonts) e Author (Fontshare) são carregadas de serviços externos em
-  `src/routes/+layout.svelte`; se algum sair do ar, o texto cai na fonte reserva.
+- [ ] **Fontes servidas por terceiros.** A Rawline vem da CDN do gov.br e a
+  Luckiest Guy do Google Fonts, em `src/routes/+layout.svelte`; se algum sair do
+  ar, o texto cai na fonte reserva.
   Resolver de um destes jeitos:
   - **Preferível:** incluir as fontes no `sniic-design-system`, como já acontece
     com a General Sans (`dist/typefaces/`), e importá-las de lá — assim todas as
@@ -258,6 +258,5 @@ usam a do 6 até ganharem a sua.
   - ou baixar os arquivos para `static/fonts/` e declarar os `@font-face` em
     `src/lib/styles/global.css`.
 
-  Em ambos os casos, conferir a licença de cada fonte (a da Author, no
-  Fontshare, em especial) e os pesos usados: Rawline 400–800, Luckiest Guy 400,
-  Author 500–700.
+  Em ambos os casos, conferir a licença e os pesos usados: Rawline 400–800,
+  Luckiest Guy 400.
