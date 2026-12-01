@@ -12,15 +12,15 @@
 }
 
 :root {
-	/* As fontes da publicação impressa (conferidas no PDF do Eixo 6):
+	/* As fontes:
 	   - Rawline: texto corrido e títulos dos achados (CDN do gov.br, família completa);
-	   - General Sans: títulos e gráficos (distribuída no sniic-design-system);
-	   - Luckiest Guy: os números grandes da capa e dos capítulos (Google Fonts);
-	   - Author: os valores em destaque, como "3,1%" e "R$ 5.093" (Fontshare). */
+	   - General Sans: títulos, números grandes, valores em destaque e gráficos
+	     (distribuída no sniic-design-system);
+	   - Luckiest Guy: só o número da capa de cada eixo, como no impresso
+	     (Google Fonts). */
 	--font-body: 'Rawline', system-ui, sans-serif;
 	--font-display: 'General Sans Variable', var(--font-body);
 	--font-numero: 'Luckiest Guy', var(--font-display);
-	--font-valor: 'Author', var(--font-display);
 	/* Tokens semânticos sobre as paletas base e neutral do sniic-design-system,
 	   que o layout publica no :root como --base-* e --neutral-* (src/lib/tema.ts). */
 	--ink: var(--neutral-300);
@@ -28,7 +28,8 @@
 	--ink-muted: var(--neutral-200);
 	--ink-faint: var(--neutral-100);
 	--paper: var(--base-100);
-	--paper-muted: var(--base-200);
+	/* Fundo creme dos cards, abas e formas de fundo, no lugar do cinza base-200. */
+	--paper-muted: #f6f5e2;
 	--rule: var(--base-300);
 	--rule-strong: var(--neutral-100);
 	--measure: 40rem;

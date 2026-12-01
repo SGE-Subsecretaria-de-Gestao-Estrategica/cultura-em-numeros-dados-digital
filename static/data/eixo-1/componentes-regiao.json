@@ -1,0 +1,68 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do PDF do Eixo 1 (tabela Componentes nos municípios por região, 2026; Plataforma do SNC, dados extraídos em setembro de 2026). Percentuais sobre o total de municípios de cada região, e não só sobre os aderentes.",
+ "props": {
+  "rows": [
+   {
+    "label": "Sul",
+    "note": "1.191 municípios",
+    "values": [
+     62.0,
+     59.9,
+     51.4,
+     42.7
+    ]
+   },
+   {
+    "label": "Centro-Oeste",
+    "note": "468 municípios",
+    "values": [
+     34.6,
+     36.1,
+     16.0,
+     13.7
+    ]
+   },
+   {
+    "label": "Sudeste",
+    "note": "1.668 municípios",
+    "values": [
+     32.7,
+     30.6,
+     12.5,
+     10.2
+    ]
+   },
+   {
+    "label": "Nordeste",
+    "note": "1.793 municípios",
+    "values": [
+     37.9,
+     35.6,
+     10.7,
+     8.4
+    ]
+   },
+   {
+    "label": "Norte",
+    "note": "450 municípios",
+    "values": [
+     27.1,
+     27.3,
+     6.7,
+     5.8
+    ]
+   },
+   {
+    "label": "Brasil",
+    "note": "5.570 municípios",
+    "values": [
+     40.3,
+     38.7,
+     20.1,
+     16.5
+    ]
+   }
+  ]
+ }
+}

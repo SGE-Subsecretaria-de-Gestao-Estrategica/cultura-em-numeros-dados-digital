@@ -13,16 +13,22 @@ impressa sai em PDF; este repositório é a versão **digital**: cada eixo vira 
 narrativa curta em scroll (*scrollytelling*), em que o texto avança e o gráfico
 ao lado revela as suas etapas.
 
-- **Página inicial (`/`):** índice com os 8 eixos. Os que ainda não têm
-  narrativa aparecem como "Em preparação".
+- **Página inicial (`/`):** apresentação da publicação e do Plano Nacional de
+  Cultura, como ler cada eixo, um gráfico de destaque de cada eixo pronto e o
+  índice dos 8 eixos (os que ainda não têm narrativa aparecem como "Em
+  preparação").
 - **Página do eixo (`/eixo/<n>`):** abertura, principais achados, capítulos com
   texto e gráficos, e fechamento.
 
-Por ora só o **Eixo 6** (Economia Criativa, Economia Solidária, Trabalho,
-Emprego, Renda e Proteção Social) está pronto, com seis gráficos sobre o peso da
-economia criativa, a informalidade, a renda e o porte das empresas (fontes: PNAD
-Contínua, SIIC/IBGE e RAIS). Os números foram transcritos do PDF impresso e são
-provisórios até a chegada dos dados oficiais (veja [Dados](#dados)).
+Dois eixos estão prontos, cada um com seis gráficos (veja [Dados](#dados)):
+
+- **Eixo 1** (Gestão e Participação Social): o financiamento federal e
+  municipal da cultura, a adesão ao Sistema Nacional de Cultura, a implementação
+  dos componentes e os conselhos de cultura (fontes: SIOP, SALIC, Ancine,
+  MSC/SICONFI e Plataforma do SNC).
+- **Eixo 6** (Economia Criativa, Economia Solidária, Trabalho, Emprego, Renda e
+  Proteção Social): o peso da economia criativa, a informalidade, a renda e o
+  porte das empresas (fontes: PNAD Contínua, SIIC/IBGE e RAIS).
 
 Os dados são tratados nos repositórios de cada eixo (ex.:
 `cultura-em-numeros-eixo-6`); aqui entram só os JSON finais que alimentam os
@@ -58,22 +64,31 @@ src/
     eixos/
       types.ts              formato de um eixo: capítulos, seções, passos
       graficos.ts           gráficos do design system disponíveis e suas etapas
+      tabelas.ts            cada forma de dados como tabela, para o painel
+      agrupar.ts            soma de colunas no celular
       index.ts              lista dos 8 eixos e carregamento dos dados
+      eixo-1/index.ts       narrativa do Eixo 1
       eixo-6/index.ts       narrativa do Eixo 6
     components/
       Scrolly.svelte        gráfico fixo + passos de texto
+      Explorar.svelte       controles do passo final de exploração livre
+      NavEixo.svelte        barra do topo: eixo, narrativa/painel e os oito eixos
+      PainelGrafico.svelte  filtros, gráfico e tabela de um conjunto no painel
       SecaoGrafico.svelte   liga configuração, dados e etapas; mostra "dados pendentes"
     format.ts               formatadores pt-BR
   routes/
     +page.svelte            índice dos eixos
-    eixo/[numero]/          página de cada eixo
-static/data/eixo-6/*.json   dados de cada gráfico
+    eixo/[numero]/          página de cada eixo (narrativa)
+    eixo/[numero]/painel/   painel de dados do eixo
+static/data/eixo-<n>/*.json dados de cada gráfico
 ```
 
 ## Como funciona uma narrativa
 
 Cada eixo é um objeto `EixoConfig` (veja `src/lib/eixos/eixo-6/index.ts`):
-abertura, principais achados, capítulos e fechamento. Um capítulo tem seções de
+abertura, principais achados, capítulos, fechamento e o `destaque`, o gráfico
+(pelo `id`) que representa o eixo na página inicial, com um parágrafo que resume
+o que ele mostra. Um capítulo tem seções de
 **texto** ou de **gráfico**. Numa seção de gráfico:
 
 - `grafico` escolhe o componente (`LinhasDiferenca`, `MapaHexagonal`…, ver `graficos.ts`);
@@ -81,7 +96,56 @@ abertura, principais achados, capítulos e fechamento. Um capítulo tem seções
 - `passos` são os parágrafos do scroll. Cada um mostra uma `etapa` do gráfico
   (as `*_STEPS` do design system). Sem `etapa`, vale a posição; dá para pular
   etapas ou usar `-1` para o gráfico completo. Em modo dev, o console avisa
-  se uma etapa não existir.
+  se uma etapa não existir. `largo` dá mais largura ao gráfico no desktop.
+  `destaque` realça uma série, categoria ou região
+  naquele parágrafo (a prop `highlight` do gráfico).
+- `agruparNoCelular` soma as colunas de N em N no celular, para séries longas
+  demais para a tela (os `valores` dos passos passam a apontar para o grupo);
+  `propsCelular` ajusta o texto, como o subtítulo que avisa da soma.
+
+### Regra: todo gráfico termina em exploração livre
+
+Depois do último parágrafo, toda seção de gráfico ganha um passo **Explore o
+gráfico**: o gráfico volta completo (`step = -1`), com tooltip ao passar o
+mouse ou tocar, e o leitor escolhe o que realçar (a prop `highlight`). No
+celular, os controles ficam presos no topo da tela, sobre o título, e deixam o
+gráfico e o eixo livres. Isso vale para todos os eixos e vem de graça: o
+`SecaoGrafico` acrescenta o passo sozinho, sem nada na configuração.
+
+Ao registrar um gráfico novo em `graficos.ts`, ligue-o também a um adaptador
+de tabela (`tabela`), para ele entrar no painel de dados, e diga em `destaques` o que ele
+deixa realçar (as séries de `keys`, os grupos de `data`, as regiões de um
+mapa…), na forma que a prop `highlight` dele espera. Sem `destaques`, a
+exploração fica só no tooltip. Confira no navegador se cada opção realça o que
+promete.
+
+## Painel de dados
+
+Cada eixo tem, além da narrativa, um painel em `/eixo/<n>/painel` (link na
+barra do topo, depois dos achados e no fechamento). Ele reúne:
+
+- **Indicadores gerais**: os principais achados do eixo, em cartões;
+- **Explore os dados**: um conjunto de cada vez (a lista por capítulo; no
+  celular, um seletor), com o conjunto escolhido na URL (`?dados=<id>`).
+
+Para cada conjunto, o painel mostra filtros, o gráfico completo e a tabela:
+
+- **filtros**: período (séries no tempo), séries (fitas e faixas), escolhas
+  por categoria (região, grupo, situação…; clique duplo deixa só uma), busca
+  por nome (quando há mais de 8 linhas) e realce no gráfico;
+- **ordenação**: clique no cabeçalho de qualquer coluna (maior primeiro, depois
+  o inverso, depois a ordem original). Nos gráficos de categorias, o gráfico
+  segue a ordem da tabela;
+- **Baixar CSV**: a tabela filtrada e ordenada, com `;` e vírgula decimal.
+
+O gráfico acompanha os filtros: valores, totais, participações e as contagens
+da legenda se recalculam com os dados que sobram. Nos mapas, as UFs filtradas
+ficam vazias, e o contorno de destaque vai para as regiões escolhidas.
+
+Nada disso se configura por eixo: o painel lê os mesmos JSON e a mesma
+configuração da narrativa. O que cada forma de dados vira na tabela está nos
+adaptadores de `src/lib/eixos/tabelas.ts`, e todo gráfico em `graficos.ts`
+precisa do seu (`tabela`, obrigatório no tipo).
 
 ## Dados
 
@@ -97,22 +161,64 @@ existe, a seção aparece como **Dados pendentes**, com o formato esperado e a
 etapa de cada passo, para revisar a narrativa antes dos números chegarem.
 `status: "transcrito-pdf"` mostra um aviso de dados provisórios sob o gráfico.
 
-### Eixo 6: situação dos dados
+### Eixo 1: de onde vêm os dados
 
-| Gráfico | Arquivo | Situação |
+Os dois gráficos de orçamento são gerados do repositório
+`cultura-em-numeros-eixo-1`. Com os dois repositórios lado a lado:
+
+```bash
+npm run dados:eixo-1                                  # lê ../cultura-em-numeros-eixo-1
+npm run dados:eixo-1 -- /caminho/para/o/repositorio   # ou outro lugar
+```
+
+| Gráfico | Arquivo | Origem | Status |
+|---|---|---|---|
+| Investimento federal por fonte (`FitasRanqueadas`) | `federal-fontes.json` | `data-vis/src/data/federal-por-fonte.json` (nominal) | oficial |
+| Municípios por faixa de RCL (`FaixasParticipacao`, horizontal) | `municipios-rcl.json` | `eixo1/orcamento/data/processed/municipal/Indicador_3_…csv` | oficial |
+| Adesões municipais ao SNC (`LinhasComparadas`) | `adesoes-municipios.json` | PDF | transcrito |
+| Adesão por porte (`BarrasRanking`) | `adesao-porte.json` | PDF | transcrito |
+| Adesão dos estados (`MapaHexagonalCategorico`) | `adesao-uf.json` | PDF | transcrito |
+| Paridade dos conselhos (`FaixasParticipacao`, horizontal) | `conselhos-paridade.json` | PDF | transcrito |
+
+Os gráficos usam só formas que o PDF diagramado usa; as tabelas do PDF
+(componentes por região, perfil dos conselhos) entram como texto. Os quatro
+gráficos do SNC e dos conselhos não têm tabela no repositório de dados e foram
+transcritos do PDF; aparecem com o aviso de dados provisórios. Na tabela de
+componentes por região do PDF, as colunas de % de Plano e de Fundo estão
+trocadas em relação às contagens: o texto usa os percentuais das contagens.
+
+### Eixo 6: de onde vêm os dados
+
+Os JSON do Eixo 6 são gerados das tabelas finais do repositório
+[`cultura-em-numeros-eixo-6`](https://github.com/SGE-Subsecretaria-de-Gestao-Estrategica/cultura-em-numeros-eixo-6)
+(`analytics/outputs/tables/`). Com os dois repositórios lado a lado:
+
+```bash
+npm run dados:eixo-6                          # lê ../cultura-em-numeros-eixo-6
+npm run dados:eixo-6 -- /caminho/para/tables  # ou outra pasta
+```
+
+| Gráfico | Arquivo | Tabelas |
 |---|---|---|
-| Trabalhadores e participação (`LinhaParticipacao`) | `trabalhadores.json` | transcrito do PDF |
-| Informalidade EC × Brasil (`LinhasDiferenca`) | `informalidade.json` | transcrito do PDF |
-| Informalidade por UF e capital (`MapaHexagonal`) | `informalidade-uf.json` | transcrito do PDF |
-| Salário por setor (`LinhasComparadas`) | `salario-setores.json` | **pendente** (o PDF só rotula alguns anos) |
-| Salário de mulheres e homens por domínio (`LinhasAntesDepois`) | `salario-sexo-dominio.json` | transcrito do PDF |
-| Porte das empresas (`TabelaBarras`) | `porte-empresas.json` | transcrito do PDF |
+| Trabalhadores e participação (`LinhaParticipacao`) | `trabalhadores.json` | 6.5 e 6.6 |
+| Informalidade EC × Brasil (`LinhasDiferenca`) | `informalidade.json` | 6.8 |
+| Informalidade por UF e capital (`MapaHexagonal`) | `informalidade-uf.json` | 6.9.1, 6.9.2 e 6.8 (média) |
+| Salário por setor (`LinhasComparadas`) | `salario-setores.json` | 6.17 |
+| Salário de mulheres e homens por domínio (`LinhasAntesDepois`) | `salario-sexo-dominio.json` | 6.20 |
+| Porte das empresas (`TabelaBarras`) | `porte-empresas.json` | 6.27 e 6.28_6.29 |
+
+Ao atualizar os dados, confira os números citados nos textos de
+`src/lib/eixos/eixo-6/index.ts`: eles não são recalculados.
 
 ## Novo eixo
 
-1. Crie `src/lib/eixos/eixo-<n>/index.ts` exportando um `EixoConfig`.
+1. Crie `src/lib/eixos/eixo-<n>/index.ts` exportando um `EixoConfig`, com o
+   gráfico de `destaque` para a página inicial.
 2. Registre-o em `EIXOS`, em `src/lib/eixos/index.ts`.
 3. Coloque os JSON em `static/data/eixo-<n>/`.
+
+O painel de dados (`/eixo/<n>/painel`) e a exploração livre no fim de cada
+gráfico vêm junto, sem configuração.
 
 O design system só tem paletas para os eixos 1 e 6 (`pillarId`); os demais
 usam a do 6 até ganharem a sua.
@@ -122,19 +228,29 @@ usam a do 6 até ganharem a sua.
 - **SSR desligado.** O `sniic-design-system` é distribuído já compilado para o
   cliente, então os gráficos não renderizam no servidor; a aplicação roda como
   SPA (`export const ssr = false` em `src/routes/+layout.ts`).
-- **Fontes.** As mesmas do PDF impresso, carregadas em `src/routes/+layout.svelte`
-  e usadas pelos tokens `--font-*` de `src/lib/styles/global.css`: Rawline
-  (texto; CDN do gov.br), General Sans (títulos e gráficos; vem no pacote),
-  Luckiest Guy (números grandes; Google Fonts) e Author (valores em destaque;
-  Fontshare).
+- **Fontes.** Nos tokens `--font-*` de `src/lib/styles/global.css`: Rawline
+  (texto corrido; CDN do gov.br), General Sans (títulos, números grandes, valores
+  em destaque e gráficos; vem no `sniic-design-system`) e, só no número da capa
+  de cada eixo, Luckiest Guy (Google Fonts). As duas externas são carregadas em
+  `src/routes/+layout.svelte`.
 - **Adapter.** Ainda é o `adapter-auto`; troque pelo adapter do ambiente de
   publicação (ex.: `@sveltejs/adapter-static` com `fallback: 'index.html'`).
 
 ## Pendências
 
-- [ ] **Fontes servidas por terceiros.** Rawline (CDN do gov.br), Luckiest Guy
-  (Google Fonts) e Author (Fontshare) são carregadas de serviços externos em
-  `src/routes/+layout.svelte`; se algum sair do ar, o texto cai na fonte reserva.
+- [ ] **Design system 4.1.0.** Os dois gráficos de faixas do Eixo 1 usam
+  `orientation: 'horizontal'`, que chega no `sniic-design-system` 4.1.0. Até
+  ela ser publicada (e a dependência ir para `^4.1.0`), a 4.0.0 ignora a prop e
+  desenha as faixas na vertical.
+- [ ] **Dados oficiais do SNC no Eixo 1.** Trocar os quatro JSON transcritos do
+  PDF por tabelas da Plataforma do SNC e da MUNIC, geradas pelo `dados:eixo-1`.
+- [ ] **Ordem das fitas.** O `FitasRanqueadasChart` sempre ranqueia as fitas
+  (a maior em cima); o gráfico do PDF mantém uma ordem fixa. O layout do core
+  já aceita `ranked: false`: falta expor a prop no componente do design system.
+
+- [ ] **Fontes servidas por terceiros.** A Rawline vem da CDN do gov.br e a
+  Luckiest Guy do Google Fonts, em `src/routes/+layout.svelte`; se algum sair do
+  ar, o texto cai na fonte reserva.
   Resolver de um destes jeitos:
   - **Preferível:** incluir as fontes no `sniic-design-system`, como já acontece
     com a General Sans (`dist/typefaces/`), e importá-las de lá — assim todas as
@@ -142,6 +258,5 @@ usam a do 6 até ganharem a sua.
   - ou baixar os arquivos para `static/fonts/` e declarar os `@font-face` em
     `src/lib/styles/global.css`.
 
-  Em ambos os casos, conferir a licença de cada fonte (a da Author, no
-  Fontshare, em especial) e os pesos usados: Rawline 400–800, Luckiest Guy 400,
-  Author 500–700.
+  Em ambos os casos, conferir a licença e os pesos usados: Rawline 400–800,
+  Luckiest Guy 400.

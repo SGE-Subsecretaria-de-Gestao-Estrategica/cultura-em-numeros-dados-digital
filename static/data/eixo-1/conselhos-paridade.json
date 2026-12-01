@@ -1,0 +1,36 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do PDF do Eixo 1 (Composição dos Conselhos de Cultura municipais quanto à paridade; MUNIC/IBGE 2014–2021 e Plataforma do SNC 2026). 2026: 1.787 paritários e 460 não paritários entre 2.247.",
+ "props": {
+  "data": [
+   {
+    "label": "2014",
+    "values": {
+     "paritarios": 78,
+     "naoParitarios": 22
+    }
+   },
+   {
+    "label": "2018",
+    "values": {
+     "paritarios": 73,
+     "naoParitarios": 27
+    }
+   },
+   {
+    "label": "2021",
+    "values": {
+     "paritarios": 74,
+     "naoParitarios": 26
+    }
+   },
+   {
+    "label": "2026",
+    "values": {
+     "paritarios": 79.53,
+     "naoParitarios": 20.47
+    }
+   }
+  ]
+ }
+}

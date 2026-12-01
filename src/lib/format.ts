@@ -18,3 +18,7 @@ export const reaisMilVariacao = (casas = 1) => (v: number) =>
 
 /** 5 900 000 → "5,9 mi" */
 export const milhoes = (casas = 1) => (v: number) => `${num(casas).format(v / 1e6)} mi`;
+
+/** 8,63 → "8,6 bi"; 0,275 → "275 mi" (valor em bilhões; curto, para rótulos apertados) */
+export const bilhoes = (casas = 1) => (v: number) =>
+	Math.abs(v) >= 1 ? `${num(casas).format(v)} bi` : `${num(0).format(v * 1000)} mi`;

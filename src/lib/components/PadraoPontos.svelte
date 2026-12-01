@@ -92,9 +92,9 @@
 
 	svg {
 		display: block;
-		fill: var(--decoracao, var(--base-200));
+		fill: var(--decoracao, var(--paper-muted));
 		/* Cantos arredondados: o contorno na mesma cor, com junção redonda. */
-		stroke: var(--decoracao, var(--base-200));
+		stroke: var(--decoracao, var(--paper-muted));
 		stroke-width: 3;
 		stroke-linejoin: round;
 	}

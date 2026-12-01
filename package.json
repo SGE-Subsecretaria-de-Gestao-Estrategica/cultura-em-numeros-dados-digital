@@ -7,6 +7,8 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
+		"dados:eixo-1": "node scripts/dados-eixo-1.js",
+		"dados:eixo-6": "node scripts/dados-eixo-6.js",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
@@ -27,6 +29,6 @@
 	},
 	"dependencies": {
 		"d3": "^7.9.0",
-		"sniic-design-system": "^3.1.0"
+		"sniic-design-system": "^4.0.0"
 	}
 }

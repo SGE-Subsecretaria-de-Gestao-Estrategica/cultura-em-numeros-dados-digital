@@ -13,6 +13,16 @@ export type Passo = {
 	/** Os trechos entre `**` saem em destaque: `'chegou a **44,6%** em 2024'`. */
 	texto: string;
 	etapa?: number;
+	/**
+	 * Série, categoria ou região que o gráfico realça neste parágrafo (a prop
+	 * `highlight` do design system); as demais esmaecem.
+	 */
+	destaque?: string;
+	/**
+	 * Colunas (o `label` delas nos dados) cujo total aparece neste parágrafo
+	 * no celular, quando a seção tem `valoresSoNoDestaque`.
+	 */
+	valores?: string[];
 };
 
 /** Um gráfico com scrollytelling. */
@@ -32,11 +42,30 @@ export type SecaoGrafico = {
 	props: Record<string, unknown>;
 	/** Props que valem só no desktop (largura ≥ 900px), por cima de `props`. */
 	propsDesktop?: Record<string, unknown>;
+	/** Props que valem só no celular (largura < 900px), por cima de `props`. */
+	propsCelular?: Record<string, unknown>;
+	/**
+	 * No celular, soma as colunas de `data` de N em N (a partir da última),
+	 * para uma série longa caber na tela. Os `valores` dos passos que citam
+	 * uma coluna somada passam a apontar para o grupo dela.
+	 */
+	agruparNoCelular?: number;
 	/**
 	 * No desktop, estreita o gráfico até ele caber na altura da tela. Para
 	 * gráficos cuja altura cresce com a largura, como os mapas.
 	 */
 	caberNaTela?: boolean;
+	/**
+	 * No desktop, dá mais largura ao gráfico e estreita a coluna de texto. Para
+	 * gráficos com muitas colunas, como uma série longa de anos.
+	 */
+	largo?: boolean;
+	/**
+	 * No celular, esconde os totais das colunas e só mostra os das colunas
+	 * que o passo cita em `valores`. Para séries longas demais para rotular
+	 * cada coluna numa tela estreita. Por ora, só as `FitasRanqueadas`.
+	 */
+	valoresSoNoDestaque?: boolean;
 	/** Fundo decorativo atrás do texto do scroll: o padrão de pontos do impresso. */
 	fundo?: 'pontos';
 	passos: Passo[];
@@ -51,9 +80,17 @@ export type SecaoTexto = {
 	paragrafos: string[];
 	/** Um número em destaque ao lado do texto. */
 	destaque?: { valor: string; legenda: string };
+	/** Sem a forma decorativa (o sol do SNIIC) atrás do texto. */
+	semForma?: boolean;
 };
 
 export type Secao = SecaoGrafico | SecaoTexto;
+
+/**
+ * Um gráfico que só aparece no painel de dados, sem narrativa: complementa os
+ * do capítulo com outro recorte dos mesmos temas.
+ */
+export type GraficoPainel = Omit<SecaoGrafico, 'tipo' | 'passos' | 'fundo' | 'valoresSoNoDestaque' | 'caberNaTela' | 'largo'>;
 
 export type Capitulo = {
 	numero: number;
@@ -61,6 +98,8 @@ export type Capitulo = {
 	pergunta: string;
 	resumo: string;
 	secoes: Secao[];
+	/** Gráficos a mais do capítulo, só no painel de dados, depois dos da narrativa. */
+	painel?: GraficoPainel[];
 };
 
 /**
@@ -83,6 +122,14 @@ export type GrupoAchados = {
 	itens: ItemAchado[];
 };
 
+/** Um verbete do glossário do eixo. A página os põe em ordem alfabética. */
+export type TermoGlossario = {
+	termo: string;
+	/** Sigla pela qual o termo aparece no texto e nos gráficos, como `RCL`. */
+	sigla?: string;
+	definicao: string;
+};
+
 export type EixoConfig = {
 	numero: number;
 	titulo: string;
@@ -90,8 +137,17 @@ export type EixoConfig = {
 	pillarId: number;
 	abertura: string[];
 	achados: GrupoAchados[];
+	/** Sem as formas decorativas (o sol do SNIIC) atrás dos principais achados. */
+	achadosSemForma?: boolean;
 	capitulos: Capitulo[];
+	/**
+	 * O gráfico que representa o eixo na página inicial, completo, com um
+	 * parágrafo que resume o que ele mostra (os trechos entre `**` em destaque).
+	 */
+	destaque: { grafico: string; texto: string };
 	fechamento: { titulo: string; paragrafos: string[] };
+	/** Os termos, siglas e fontes que aparecem no eixo, explicados. */
+	glossario: TermoGlossario[];
 	fontes: string;
 };
 

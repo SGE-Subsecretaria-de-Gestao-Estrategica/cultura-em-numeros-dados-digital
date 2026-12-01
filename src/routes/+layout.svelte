@@ -15,8 +15,9 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<!-- Fontes da publicação: ver os tokens --font-* em global.css.
-	     PENDENTE: deixar de depender destas CDNs (ver "Pendências" no README). -->
+	<!-- A Rawline, do texto corrido, e a Luckiest Guy, do número da capa de cada
+	     eixo (a General Sans vem do design system): ver os tokens --font-* em
+	     global.css. PENDENTE: deixar de depender destas CDNs (ver "Pendências" no README). -->
 	<link
 		rel="stylesheet"
 		href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css"
@@ -24,10 +25,6 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" />
-	<link
-		rel="stylesheet"
-		href="https://api.fontshare.com/v2/css?f[]=author@500,600,700&display=swap"
-	/>
 </svelte:head>
 
 {@render children()}

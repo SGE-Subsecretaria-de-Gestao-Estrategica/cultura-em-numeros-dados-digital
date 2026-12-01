@@ -1,9 +1,9 @@
 <script lang="ts">
 	import Achados from '#lib/components/Achados.svelte';
-	import Flor from '#lib/components/Flor.svelte';
-	import FormaDecorativa, { FORMAS } from '#lib/components/FormaDecorativa.svelte';
+	import FormaDecorativa from '#lib/components/FormaDecorativa.svelte';
+	import Glossario from '#lib/components/Glossario.svelte';
+	import NavEixo from '#lib/components/NavEixo.svelte';
 	import SecaoGrafico from '#lib/components/SecaoGrafico.svelte';
-	import { LISTA_EIXOS } from '#lib/eixos/index.ts';
 	import { estiloDoEixo } from '#lib/tema.ts';
 	import type { PageProps } from './$types';
 
@@ -32,29 +32,7 @@
 </svelte:head>
 
 <div class="eixo" style={estiloEixo}>
-	<nav class="topo" aria-label="Eixos">
-		<div class="identidade">
-			<a href="/" class="marca">Cultura em Números</a>
-			<span class="eixo-atual" title="Eixo {eixo.numero}: {eixo.titulo}">
-				<span class="flor"><Flor tamanho={18} /></span>
-				<strong>Eixo {eixo.numero}</strong>
-				{eixo.titulo}
-			</span>
-		</div>
-		<ol>
-			{#each LISTA_EIXOS as e (e.numero)}
-				<li>
-					{#if e.disponivel}
-						<a href="/eixo/{e.numero}" aria-current={e.numero === eixo.numero ? 'page' : undefined}
-							>{e.numero}</a
-						>
-					{:else}
-						<span title="Em preparação">{e.numero}</span>
-					{/if}
-				</li>
-			{/each}
-		</ol>
-	</nav>
+	<NavEixo {eixo} vista="narrativa" />
 
 	<header class="capa">
 		<div class="capa-conteudo">
@@ -71,7 +49,12 @@
 		</div>
 	</header>
 
-	<Achados grupos={eixo.achados} />
+	<Achados grupos={eixo.achados} semForma={eixo.achadosSemForma} />
+
+	<p class="atalho-painel">
+		Prefere ir direto aos números?
+		<a href="/eixo/{eixo.numero}/painel">Abra o painel de dados</a>, com filtros, ordenação e download.
+	</p>
 
 	{#each eixo.capitulos as capitulo (capitulo.numero)}
 		<section class="capitulo" aria-labelledby="capitulo-{capitulo.numero}">
@@ -93,11 +76,13 @@
 				{:else}
 					{@const ordem = ordemTextos.get(secao) ?? 0}
 					<div class="texto" class:com-destaque={secao.destaque}>
-						<FormaDecorativa
-							forma={FORMAS[ordem % FORMAS.length]}
-							tamanho="clamp(14rem, 30vw, 24rem)"
-							class={ordem % 2 === 0 ? 'forma-direita' : 'forma-esquerda'}
-						/>
+						{#if !secao.semForma}
+							<FormaDecorativa
+								espelhar={ordem % 2 === 0}
+								tamanho="clamp(14rem, 30vw, 24rem)"
+								class={ordem % 2 === 0 ? 'forma-direita' : 'forma-esquerda'}
+							/>
+						{/if}
 						<div>
 							{#if secao.titulo}<h3>{secao.titulo}</h3>{/if}
 							{#each secao.paragrafos as paragrafo, j (j)}
@@ -122,8 +107,11 @@
 			{#each eixo.fechamento.paragrafos as paragrafo, i (i)}
 				<p>{paragrafo}</p>
 			{/each}
+			<a class="ir-painel" href="/eixo/{eixo.numero}/painel">Explore todos os dados no painel →</a>
 		</div>
 	</section>
+
+	<Glossario termos={eixo.glossario} />
 
 	<footer class="rodape">
 		<p><strong>Fontes:</strong> {eixo.fontes}</p>
@@ -140,122 +128,11 @@
 		--sticky-top: 3.25rem;
 	}
 
-	/* Navegação */
-	.topo {
-		position: sticky;
-		top: 0;
-		z-index: 10;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		height: var(--sticky-top);
-		padding: 0 var(--gutter);
-		background: var(--paper);
-		border-bottom: 1px solid var(--rule);
-	}
-
-	.identidade {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		/* Deixa o título do eixo encolher, com reticências, antes dos números. */
-		min-width: 0;
-	}
-
-	.marca {
-		flex-shrink: 0;
-		font-weight: 700;
-		color: var(--ink);
-		text-decoration: none;
-		white-space: nowrap;
-	}
-
-	.eixo-atual {
-		min-width: 0;
-		padding-left: 0.75rem;
-		border-left: 1px solid var(--rule-strong);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		font-size: 0.9rem;
-		color: var(--ink-muted);
-	}
-
-	.flor {
-		display: inline-flex;
-		margin-right: 0.4rem;
-		/* Alinha o centro da flor com a altura das minúsculas. */
-		vertical-align: -0.2em;
-	}
-
-	.eixo-atual strong {
-		margin-right: 0.25rem;
-		color: var(--eixo-secondary);
-	}
-
-	.topo ol {
-		flex-shrink: 0;
-		display: flex;
-		gap: 0.25rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.topo li a,
-	.topo li span {
-		display: grid;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		border-radius: 50%;
-		font-size: 0.85rem;
-		font-weight: 700;
-		text-decoration: none;
-	}
-
-	.topo li a {
-		color: var(--ink);
-		background: var(--paper-muted);
-	}
-
-	.topo li a[aria-current='page'] {
-		background: var(--eixo-secondary);
-		color: var(--paper);
-	}
-
-	.topo li span {
-		color: var(--ink-faint);
-	}
-
-	@media (max-width: 480px) {
-		.marca {
-			font-size: 0.85rem;
-		}
-
-		/* Sem espaço para o título; o eixo atual segue marcado nos números. */
-		.eixo-atual {
-			display: none;
-		}
-
-		.topo ol {
-			gap: 0.125rem;
-		}
-
-		.topo li a,
-		.topo li span {
-			width: 1.5rem;
-			height: 1.5rem;
-			font-size: 0.75rem;
-		}
-	}
-
 	/* Capa: o número do eixo enorme à esquerda, levemente inclinado, com
 	   "Eixo" por cima; o título e a apresentação à direita. */
 	.capa {
 		background: var(--eixo-primary);
-		color: var(--ink);
+		color: var(--eixo-ink);
 		overflow: hidden;
 	}
 
@@ -291,7 +168,7 @@
 		line-height: 1;
 		/* Descarta o espaço do descendente, que o algarismo não usa. */
 		margin-bottom: -0.3em;
-		color: var(--eixo-secondary-variant);
+		color: var(--eixo-numero);
 		user-select: none;
 	}
 
@@ -320,7 +197,7 @@
 		font-weight: 700;
 		line-height: 1.1;
 		letter-spacing: -0.01em;
-		color: var(--ink);
+		color: var(--eixo-ink);
 	}
 
 	.capa-texto p {
@@ -350,7 +227,7 @@
 	.abertura {
 		margin-top: 4rem;
 		background: var(--eixo-primary);
-		color: var(--ink);
+		color: var(--eixo-ink);
 		overflow: hidden;
 	}
 
@@ -368,7 +245,7 @@
 	}
 
 	/* Na mesma linha do número e alinhado pelo topo dele: com line-height 1, a
-	   caixa dos algarismos da Luckiest Guy começa onde a tinta começa. */
+	   caixa dos algarismos começa perto de onde a tinta começa. */
 	.marca-eixo {
 		grid-column: 4;
 		grid-row: 1;
@@ -381,12 +258,12 @@
 		font-size: clamp(1.25rem, 2.5vw, 2rem);
 		font-weight: 700;
 		line-height: 1;
-		color: var(--ink);
+		color: var(--eixo-ink);
 	}
 
 	.marca-eixo span {
-		font-family: var(--font-numero);
-		font-weight: 400;
+		font-family: var(--font-display);
+		font-weight: 700;
 		font-size: 2.2em;
 		line-height: 1;
 	}
@@ -411,11 +288,11 @@
 		/* A margem inferior negativa descarta o espaço do descendente, que os
 		   algarismos não usam. */
 		margin: 0 0 -0.3em calc(var(--numero) * -0.02);
-		font-family: var(--font-numero);
+		font-family: var(--font-display);
 		font-size: var(--numero);
-		font-weight: 400;
+		font-weight: 700;
 		line-height: 1;
-		color: var(--eixo-secondary-variant);
+		color: var(--eixo-numero);
 		user-select: none;
 	}
 
@@ -431,7 +308,7 @@
 		font-weight: 700;
 		line-height: 1.12;
 		letter-spacing: -0.01em;
-		color: var(--ink);
+		color: var(--eixo-ink);
 		/* Contorno na cor do fundo, por trás do preenchimento, para o título se
 		   destacar onde passa sobre o número. */
 		-webkit-text-stroke: 0.14em var(--eixo-primary);
@@ -550,7 +427,7 @@
 	}
 
 	.destaque strong {
-		font-family: var(--font-valor);
+		font-family: var(--font-display);
 		font-size: 2.75rem;
 		font-weight: 700;
 		line-height: 1;
@@ -580,6 +457,30 @@
 		margin-top: 0;
 		color: var(--eixo-primary);
 		font-size: 1.75rem;
+	}
+
+	.atalho-painel {
+		max-width: var(--measure);
+		margin: 2rem auto 0;
+		padding: 0 var(--gutter);
+		text-align: center;
+		font-weight: 600;
+	}
+
+	.atalho-painel a,
+	.ir-painel {
+		color: var(--eixo-accent);
+		font-weight: 700;
+	}
+
+	.ir-painel {
+		display: inline-block;
+		margin-top: 1rem;
+		padding: 0.6rem 1.25rem;
+		border-radius: 999px;
+		background: var(--eixo-primary);
+		color: var(--eixo-ink);
+		text-decoration: none;
 	}
 
 	.rodape {

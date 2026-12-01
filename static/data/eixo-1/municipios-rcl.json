@@ -1,0 +1,71 @@
+{
+ "status": "oficial",
+ "nota": "Indicador_3_Niveis_Investimento_Série_Histórica.csv do repositório do Eixo 1 (MSC/SICONFI): municípios em cada faixa de destinação da RCL à cultura.",
+ "props": {
+  "data": [
+   {
+    "label": "2019",
+    "values": {
+     "ate05": 1501,
+     "de05a1": 1176,
+     "de1a2": 1298,
+     "mais2": 924
+    }
+   },
+   {
+    "label": "2020",
+    "values": {
+     "ate05": 2147,
+     "de05a1": 1402,
+     "de1a2": 972,
+     "mais2": 392
+    }
+   },
+   {
+    "label": "2021",
+    "values": {
+     "ate05": 2773,
+     "de05a1": 1306,
+     "de1a2": 657,
+     "mais2": 192
+    }
+   },
+   {
+    "label": "2022",
+    "values": {
+     "ate05": 1443,
+     "de05a1": 1088,
+     "de1a2": 1420,
+     "mais2": 1134
+    }
+   },
+   {
+    "label": "2023",
+    "values": {
+     "ate05": 1139,
+     "de05a1": 939,
+     "de1a2": 1387,
+     "mais2": 1676
+    }
+   },
+   {
+    "label": "2024",
+    "values": {
+     "ate05": 1111,
+     "de05a1": 948,
+     "de1a2": 1232,
+     "mais2": 1900
+    }
+   },
+   {
+    "label": "2025",
+    "values": {
+     "ate05": 975,
+     "de05a1": 797,
+     "de1a2": 1125,
+     "mais2": 1891
+    }
+   }
+  ]
+ }
+}
