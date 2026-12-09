@@ -1,0 +1,143 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): projetos do INRC por ano de início (Iphan). Soma 198; os demais projetos dos 232 não têm ano.",
+ "props": {
+  "data": [
+   {
+    "group": "Projetos iniciados",
+    "year": 2000,
+    "value": 2
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2001,
+    "value": 5
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2002,
+    "value": 2
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2003,
+    "value": 2
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2004,
+    "value": 11
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2005,
+    "value": 18
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2006,
+    "value": 20
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2007,
+    "value": 18
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2008,
+    "value": 16
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2009,
+    "value": 18
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2010,
+    "value": 18
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2011,
+    "value": 9
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2012,
+    "value": 11
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2013,
+    "value": 13
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2014,
+    "value": 9
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2015,
+    "value": 4
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2016,
+    "value": 0
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2017,
+    "value": 3
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2018,
+    "value": 4
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2019,
+    "value": 0
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2020,
+    "value": 0
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2021,
+    "value": 0
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2022,
+    "value": 0
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2023,
+    "value": 5
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2024,
+    "value": 5
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2025,
+    "value": 2
+   },
+   {
+    "group": "Projetos iniciados",
+    "year": 2026,
+    "value": 3
+   }
+  ]
+ }
+}

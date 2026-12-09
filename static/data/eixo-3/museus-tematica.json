@@ -1,0 +1,44 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): museus por temática principal (Ibram, Cadastro de Museus).",
+ "props": {
+  "data": [
+   {
+    "label": "História",
+    "value": 1969
+   },
+   {
+    "label": "Artes, arquitetura e linguística",
+    "value": 560
+   },
+   {
+    "label": "Ciências exatas, da terra, biológicas e da saúde",
+    "value": 522
+   },
+   {
+    "label": "Antropologia e arqueologia",
+    "value": 241
+   },
+   {
+    "label": "Educação, esporte e lazer",
+    "value": 101
+   },
+   {
+    "label": "Meios de comunicação e transporte",
+    "value": 76
+   },
+   {
+    "label": "Produção de bens e serviços",
+    "value": 33
+   },
+   {
+    "label": "Defesa e segurança pública",
+    "value": 33
+   },
+   {
+    "label": "Não informada",
+    "value": 623
+   }
+  ]
+ }
+}

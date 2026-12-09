@@ -1,0 +1,36 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): Pontos e Pontões por ação estruturante ligada a patrimônio, memória e PCTs, entre os 10.470 que informaram (MinC/SCDC). Um ponto pode ter mais de uma ação.",
+ "props": {
+  "data": [
+   {
+    "label": "Conhecimentos tradicionais",
+    "value": 5386
+   },
+   {
+    "label": "Memória e patrimônio cultural",
+    "value": 5056
+   },
+   {
+    "label": "Culturas populares",
+    "value": 3363
+   },
+   {
+    "label": "Culturas de matriz africana",
+    "value": 1894
+   },
+   {
+    "label": "Culturas tradicionais",
+    "value": 1761
+   },
+   {
+    "label": "Mestres e mestras das culturas tradicionais e populares",
+    "value": 1644
+   },
+   {
+    "label": "Culturas indígenas",
+    "value": 521
+   }
+  ]
+ }
+}

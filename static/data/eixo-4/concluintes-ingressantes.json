@@ -1,0 +1,108 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): concluintes a cada 100 ingressantes no mesmo ano (Censo da Educação Superior/INEP).",
+ "props": {
+  "data": [
+   {
+    "group": "Arte e Cultura",
+    "year": 2015,
+    "value": 0.35
+   },
+   {
+    "group": "Arte e Cultura",
+    "year": 2016,
+    "value": 0.41
+   },
+   {
+    "group": "Arte e Cultura",
+    "year": 2017,
+    "value": 0.43
+   },
+   {
+    "group": "Arte e Cultura",
+    "year": 2018,
+    "value": 0.47
+   },
+   {
+    "group": "Arte e Cultura",
+    "year": 2019,
+    "value": 0.44
+   },
+   {
+    "group": "Arte e Cultura",
+    "year": 2020,
+    "value": 0.39
+   },
+   {
+    "group": "Arte e Cultura",
+    "year": 2021,
+    "value": 0.33
+   },
+   {
+    "group": "Arte e Cultura",
+    "year": 2022,
+    "value": 0.3
+   },
+   {
+    "group": "Arte e Cultura",
+    "year": 2023,
+    "value": 0.32
+   },
+   {
+    "group": "Arte e Cultura",
+    "year": 2024,
+    "value": 0.31
+   },
+   {
+    "group": "Total da educação superior",
+    "year": 2015,
+    "value": 0.39
+   },
+   {
+    "group": "Total da educação superior",
+    "year": 2016,
+    "value": 0.39
+   },
+   {
+    "group": "Total da educação superior",
+    "year": 2017,
+    "value": 0.37
+   },
+   {
+    "group": "Total da educação superior",
+    "year": 2018,
+    "value": 0.37
+   },
+   {
+    "group": "Total da educação superior",
+    "year": 2019,
+    "value": 0.34
+   },
+   {
+    "group": "Total da educação superior",
+    "year": 2020,
+    "value": 0.34
+   },
+   {
+    "group": "Total da educação superior",
+    "year": 2021,
+    "value": 0.34
+   },
+   {
+    "group": "Total da educação superior",
+    "year": 2022,
+    "value": 0.27
+   },
+   {
+    "group": "Total da educação superior",
+    "year": 2023,
+    "value": 0.28
+   },
+   {
+    "group": "Total da educação superior",
+    "year": 2024,
+    "value": 0.27
+   }
+  ]
+ }
+}

@@ -49,7 +49,7 @@ export const eixo6: EixoConfig = {
 				},
 				{
 					destaque: '**1,1%** do PIB em 2023',
-					complemento: '(R$ 115 bilhões)',
+					complemento: '(R$ 114,9 bilhões)',
 					texto: 'segundo estimativa da participação do setor cultural na economia brasileira (Athias e Hallak Neto, 2026).'
 				}
 			]
@@ -274,7 +274,7 @@ export const eixo6: EixoConfig = {
 						{
 							etapa: 2,
 							texto:
-								'Em **20 estados**, a taxa superou a média da economia brasileira, de **40,6%**. A parte em vermelho mostra o tamanho dessa diferença.'
+								'Em **18 estados**, a taxa superou a média da economia brasileira, de **40,6%**. A parte em vermelho mostra o tamanho dessa diferença.'
 						},
 						{
 							etapa: 3,
@@ -450,7 +450,8 @@ export const eixo6: EixoConfig = {
 		titulo: 'Agenda para o Plano Nacional de Cultura',
 		paragrafos: [
 			'Os dados deste eixo mostram uma economia criativa relevante para o país, mas marcada por informalidade elevada, desigualdades de renda e concentração territorial.',
-			'Avançar nos objetivos do Plano Nacional de Cultura até 2036 exige ampliar a formalização e a proteção social dos trabalhadores da cultura, com atenção ao Norte, ao Nordeste e às formas de trabalho mais instáveis; enfrentar as diferenças de remuneração por sexo, cor ou raça e território; desconcentrar as oportunidades para além do eixo Sul-Sudeste e das metrópoles; e fortalecer os micro e pequenos empreendimentos.',
+			'Avançar nos objetivos do Plano Nacional de Cultura até 2036 exige, em primeiro lugar, ampliar a formalização e a proteção social dos trabalhadores da cultura, com atenção ao Norte, ao Nordeste e às formas de trabalho mais instáveis.',
+			'É igualmente necessário enfrentar as diferenças de remuneração por sexo, cor ou raça e território, incorporando esses recortes às políticas de fomento e de qualificação, desconcentrar as oportunidades para além do eixo Sul-Sudeste e das metrópoles e fortalecer os micro e pequenos empreendimentos, que reúnem a maior parte dos estabelecimentos do setor.',
 			'Para acompanhar esses avanços, é preciso consolidar a medição da economia criativa, com uma conta-satélite da cultura, o monitoramento periódico do trabalho e da renda e a produção de dados sobre as ocupações informais.'
 		]
 	},

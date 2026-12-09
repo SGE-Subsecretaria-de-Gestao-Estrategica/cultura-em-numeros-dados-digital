@@ -1,0 +1,32 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): % das escolas regulares com cada espaço (Censo Escolar 2025).",
+ "props": {
+  "data": [
+   {
+    "label": "Sala de leitura",
+    "value": 31
+   },
+   {
+    "label": "Sala multiuso",
+    "value": 12
+   },
+   {
+    "label": "Ateliê de artes",
+    "value": 6
+   },
+   {
+    "label": "Sala de música ou coral",
+    "value": 3
+   },
+   {
+    "label": "Estúdio de dança",
+    "value": 2
+   },
+   {
+    "label": "Estúdio de gravação",
+    "value": 1
+   }
+  ]
+ }
+}

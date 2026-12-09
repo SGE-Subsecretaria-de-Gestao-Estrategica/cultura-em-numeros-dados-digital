@@ -1,10 +1,14 @@
 import { eixo1 } from './eixo-1/index.ts';
+import { eixo3 } from './eixo-3/index.ts';
+import { eixo4 } from './eixo-4/index.ts';
 import { eixo6 } from './eixo-6/index.ts';
 import type { ArquivoDados, Capitulo, EixoConfig, EixoResumo, GraficoPainel, SecaoGrafico } from './types.ts';
 
 /** Narrativas prontas, por número do eixo. Acrescente os demais aqui. */
 const EIXOS: Partial<Record<number, EixoConfig>> = {
 	1: eixo1,
+	3: eixo3,
+	4: eixo4,
 	6: eixo6
 };
 

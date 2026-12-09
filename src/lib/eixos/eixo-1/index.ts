@@ -31,7 +31,7 @@ export const eixo1: EixoConfig = {
 	titulo: 'Gestão e Participação Social',
 	pillarId: 1,
 	abertura: [
-		'O Sistema Nacional de Cultura (SNC) passou por mudanças profundas nos últimos anos. A Lei nº 14.835/2024 regulamentou seu funcionamento e a Política Nacional Aldir Blanc passou a garantir repasses anuais da União a estados e municípios. Com isso, o financiamento federal da cultura se tornou contínuo e descentralizado, e hoje todas as unidades da federação e cerca de 4 mil municípios integram o SNC.',
+		'O Sistema Nacional de Cultura (SNC) passou por mudanças profundas nos últimos anos. A Lei nº 14.835/2024 regulamentou seu funcionamento e a Política Nacional Aldir Blanc passou a garantir repasses anuais da União a estados e municípios. Com isso, o financiamento federal da cultura se tornou contínuo e descentralizado, e em agosto de 2026 todas as unidades da federação e cerca de 4 mil municípios integram o SNC.',
 		'Esse novo cenário exige olhar além da adesão formal ao Sistema. É preciso acompanhar a capacidade institucional dos entes, a efetividade dos conselhos e da participação social, a presença das políticas em todo o território e a qualidade dos investimentos. Este eixo reúne os dados disponíveis para acompanhar essas dimensões.'
 	],
 	achadosSemForma: true,
@@ -62,9 +62,10 @@ export const eixo1: EixoConfig = {
 				{ destaque: '**27** UFs e **3.945** municípios', texto: 'aderiram ao sistema.' },
 				{ destaque: 'Mais de **1.200**', texto: 'novas adesões municipais desde 2021.' },
 				{
-					destaque: 'De **64%** a **97%**',
-					texto: 'a adesão cresce com o porte: dos municípios de até 20 mil habitantes aos de mais de 100 mil.'
-				}
+					destaque: 'De **64,1%** a **96,9%**',
+					texto: 'a adesão cresce com o porte: dos municípios de até 20 mil habitantes (2.477) aos de mais de 100 mil (308).'
+				},
+				{ destaque: 'No Sul, **83%**', texto: 'dos municípios aderiram ao SNC (989), a maior adesão relativa; no Norte, apenas 58,9% (265).' }
 			]
 		},
 		{
@@ -74,17 +75,22 @@ export const eixo1: EixoConfig = {
 					destaque: '**23%** dos aderentes',
 					texto: 'têm Conselho, Plano e Fundo de Cultura implementados conjuntamente.'
 				},
-				{ destaque: 'No Sul, **42,7%**', texto: 'dos municípios têm os três componentes; no Norte, apenas 5,8%.' },
+				{ destaque: 'O Plano de Cultura', texto: 'é o componente menos frequente: existe em 28,3% dos municípios aderentes.' },
+				{ destaque: '**2.247** municípios', texto: 'têm Conselho de Cultura instituído por lei; 79,5% deles são paritários.' },
 				{
-					destaque: 'Só **12,1%**',
-					texto: 'dos 2.247 Conselhos de Cultura municipais se reuniram ao menos uma vez entre 2025 e 2026.'
+					destaque: 'Mas só **12,1%**',
+					texto: 'dos Conselhos de Cultura municipais se reuniram ao menos uma vez entre 2025 e 2026.'
 				}
 			]
 		},
 		{
-			titulo: 'A participação social mobiliza milhares de pessoas',
+			titulo: 'A participação social se ampliou e se fortaleceu',
 			itens: [
 				{ destaque: 'Mais de **104 mil** pessoas', texto: 'nas conferências municipais e estaduais de cultura de 2023 e 2024.' },
+				{
+					destaque: 'Mais de **4.200** pessoas',
+					texto: 'participaram da 4ª Conferência Nacional de Cultura, como delegados, observadores ou convidados.'
+				},
 				{ destaque: '**57,2%**', texto: 'dos delegados da 4ª Conferência Nacional de Cultura eram pessoas negras.' },
 				{
 					destaque: '**71 mil** pessoas',

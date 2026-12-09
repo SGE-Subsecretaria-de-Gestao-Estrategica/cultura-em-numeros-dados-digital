@@ -191,6 +191,25 @@ export const barrasPorCategoria: Adaptador = {
 	recompor: (props, linhas) => ({ ...props, sort: 'none', data: registros(props, 'data', linhas) })
 };
 
+/** `data: { label, value, group? }[]` — categorias em blocos (rede, etapa, localização…). */
+export const pontosPorRecorte: Adaptador = {
+	tabela(props) {
+		const data = lista(props, 'data') as { label: string; value: number; group?: string }[];
+		return {
+			colunas: [
+				{ id: 'group', label: texto(props, 'groupLabel', 'Recorte'), tipo: 'texto' },
+				{ id: 'label', label: texto(props, 'categoryLabel', 'Categoria'), tipo: 'texto' },
+				{ id: 'value', label: texto(props, 'valueLabel', 'Valor'), tipo: 'numero', formato: formato(props) }
+			],
+			linhas: data.map((d, _i) => ({ _i, group: d.group ?? '', label: d.label, value: d.value })),
+			filtros: ['group'],
+			ordenaGrafico: true,
+			filtraGrafico: true
+		};
+	},
+	recompor: (props, linhas) => ({ ...props, sort: 'none', data: registros(props, 'data', linhas) })
+};
+
 /** `data: { label, before, after }[]` — a mesma medida em dois momentos ou grupos. */
 export const antesDepois: Adaptador = {
 	tabela(props) {

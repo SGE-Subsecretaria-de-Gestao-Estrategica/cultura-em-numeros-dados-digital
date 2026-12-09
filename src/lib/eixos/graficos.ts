@@ -11,6 +11,7 @@ import {
 	MapaHexagonalCategoricoChart,
 	MapaHexagonalChart,
 	MapaUfChart,
+	PontosCoberturaChart,
 	TabelaBarrasChart,
 	getCategoricalColor,
 	BARRAS_RANKING_STEPS,
@@ -23,6 +24,7 @@ import {
 	LINHAS_DIFERENCA_STEPS,
 	MAPA_CLASSES_STEPS,
 	MAPA_HEXAGONAL_STEPS,
+	PONTOS_COBERTURA_STEPS,
 	mapaHexagonalCategoricoSteps,
 	tabelaBarrasSteps,
 	type ChartStep,
@@ -37,6 +39,7 @@ import {
 	colunasPorSerie,
 	linhasPorGrupo,
 	participacoesComparadas,
+	pontosPorRecorte,
 	tabelaDeBarras,
 	ufComDoisValores,
 	ufComValor,
@@ -174,6 +177,12 @@ export const GRAFICOS = {
 		destaques: porChaves,
 		tabela: colunasPorSerie,
 		cores: coresPorChave
+	},
+	PontosCobertura: {
+		componente: as(PontosCoberturaChart),
+		etapas: fixas(PONTOS_COBERTURA_STEPS),
+		destaques: porCampo('data', 'label'),
+		tabela: pontosPorRecorte
 	},
 	MapaUf: { componente: as(MapaUfChart), etapas: fixas(MAPA_CLASSES_STEPS), tabela: ufComValor },
 	MapaHexagonal: {

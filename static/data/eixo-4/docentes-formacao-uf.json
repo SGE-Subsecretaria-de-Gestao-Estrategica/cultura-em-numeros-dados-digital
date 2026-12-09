@@ -1,0 +1,121 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): % dos docentes que lecionam Artes no Fundamental e Médio com formação específica (Censo Escolar 2023). Brasil: 8,2%.",
+ "props": {
+  "values": [
+   {
+    "uf": "RO",
+    "value": 1
+   },
+   {
+    "uf": "AC",
+    "value": 2
+   },
+   {
+    "uf": "AM",
+    "value": 3
+   },
+   {
+    "uf": "RR",
+    "value": 4
+   },
+   {
+    "uf": "PA",
+    "value": 5
+   },
+   {
+    "uf": "AP",
+    "value": 8
+   },
+   {
+    "uf": "TO",
+    "value": 2
+   },
+   {
+    "uf": "MA",
+    "value": 2
+   },
+   {
+    "uf": "PI",
+    "value": 2
+   },
+   {
+    "uf": "CE",
+    "value": 1
+   },
+   {
+    "uf": "RN",
+    "value": 4
+   },
+   {
+    "uf": "PB",
+    "value": 3
+   },
+   {
+    "uf": "PE",
+    "value": 2
+   },
+   {
+    "uf": "AL",
+    "value": 3
+   },
+   {
+    "uf": "SE",
+    "value": 3
+   },
+   {
+    "uf": "BA",
+    "value": 3
+   },
+   {
+    "uf": "MG",
+    "value": 6
+   },
+   {
+    "uf": "ES",
+    "value": 28
+   },
+   {
+    "uf": "RJ",
+    "value": 9
+   },
+   {
+    "uf": "SP",
+    "value": 31
+   },
+   {
+    "uf": "PR",
+    "value": 19
+   },
+   {
+    "uf": "SC",
+    "value": 18
+   },
+   {
+    "uf": "RS",
+    "value": 8
+   },
+   {
+    "uf": "MS",
+    "value": 34
+   },
+   {
+    "uf": "MT",
+    "value": 3
+   },
+   {
+    "uf": "GO",
+    "value": 2
+   },
+   {
+    "uf": "DF",
+    "value": 7
+   }
+  ],
+  "breaks": [
+   3,
+   8,
+   20
+  ]
+ }
+}

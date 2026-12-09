@@ -1,0 +1,117 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): mediana do tempo de deslocamento, em minutos, dos municípios da UF ao curso de Arte e Cultura mais próximo (INEP 2024, REGIC/IBGE). O DF, com um só município, fica de fora.",
+ "props": {
+  "values": [
+   {
+    "uf": "AC",
+    "value": 227
+   },
+   {
+    "uf": "AP",
+    "value": 221
+   },
+   {
+    "uf": "AM",
+    "value": 507
+   },
+   {
+    "uf": "PA",
+    "value": 195
+   },
+   {
+    "uf": "RO",
+    "value": 90
+   },
+   {
+    "uf": "RR",
+    "value": 257
+   },
+   {
+    "uf": "TO",
+    "value": 133
+   },
+   {
+    "uf": "AL",
+    "value": 55
+   },
+   {
+    "uf": "BA",
+    "value": 81
+   },
+   {
+    "uf": "CE",
+    "value": 61
+   },
+   {
+    "uf": "MA",
+    "value": 166
+   },
+   {
+    "uf": "PB",
+    "value": 53
+   },
+   {
+    "uf": "PE",
+    "value": 53
+   },
+   {
+    "uf": "PI",
+    "value": 95
+   },
+   {
+    "uf": "RN",
+    "value": 56
+   },
+   {
+    "uf": "SE",
+    "value": 43
+   },
+   {
+    "uf": "ES",
+    "value": 56
+   },
+   {
+    "uf": "MG",
+    "value": 53
+   },
+   {
+    "uf": "RJ",
+    "value": 29
+   },
+   {
+    "uf": "SP",
+    "value": 34
+   },
+   {
+    "uf": "PR",
+    "value": 48
+   },
+   {
+    "uf": "RS",
+    "value": 49
+   },
+   {
+    "uf": "SC",
+    "value": 33
+   },
+   {
+    "uf": "GO",
+    "value": 66
+   },
+   {
+    "uf": "MT",
+    "value": 111
+   },
+   {
+    "uf": "MS",
+    "value": 93
+   }
+  ],
+  "breaks": [
+   45,
+   60,
+   120
+  ]
+ }
+}

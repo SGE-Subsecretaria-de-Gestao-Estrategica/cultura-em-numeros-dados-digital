@@ -1,0 +1,121 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): bens tombados pelo Iphan por UF, 1938–2026 (posição de maio de 2026).",
+ "props": {
+  "values": [
+   {
+    "uf": "RJ",
+    "value": 226
+   },
+   {
+    "uf": "MG",
+    "value": 202
+   },
+   {
+    "uf": "BA",
+    "value": 184
+   },
+   {
+    "uf": "SP",
+    "value": 104
+   },
+   {
+    "uf": "PE",
+    "value": 89
+   },
+   {
+    "uf": "SC",
+    "value": 85
+   },
+   {
+    "uf": "RS",
+    "value": 42
+   },
+   {
+    "uf": "PA",
+    "value": 28
+   },
+   {
+    "uf": "DF",
+    "value": 28
+   },
+   {
+    "uf": "GO",
+    "value": 26
+   },
+   {
+    "uf": "SE",
+    "value": 25
+   },
+   {
+    "uf": "MA",
+    "value": 22
+   },
+   {
+    "uf": "PB",
+    "value": 21
+   },
+   {
+    "uf": "PR",
+    "value": 19
+   },
+   {
+    "uf": "CE",
+    "value": 19
+   },
+   {
+    "uf": "PI",
+    "value": 15
+   },
+   {
+    "uf": "ES",
+    "value": 15
+   },
+   {
+    "uf": "RN",
+    "value": 15
+   },
+   {
+    "uf": "AL",
+    "value": 10
+   },
+   {
+    "uf": "MS",
+    "value": 7
+   },
+   {
+    "uf": "MT",
+    "value": 7
+   },
+   {
+    "uf": "AM",
+    "value": 5
+   },
+   {
+    "uf": "AP",
+    "value": 2
+   },
+   {
+    "uf": "RO",
+    "value": 2
+   },
+   {
+    "uf": "AC",
+    "value": 2
+   },
+   {
+    "uf": "TO",
+    "value": 1
+   },
+   {
+    "uf": "RR",
+    "value": 1
+   }
+  ],
+  "breaks": [
+   10,
+   25,
+   100
+  ]
+ }
+}

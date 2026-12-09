@@ -1,0 +1,28 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): % dos 3.219 museus que informaram o público das atividades.",
+ "props": {
+  "data": [
+   {
+    "label": "Norte",
+    "value": 24.1
+   },
+   {
+    "label": "Nordeste",
+    "value": 21.0
+   },
+   {
+    "label": "Centro-Oeste",
+    "value": 15.1
+   },
+   {
+    "label": "Sul",
+    "value": 14.4
+   },
+   {
+    "label": "Sudeste",
+    "value": 12.8
+   }
+  ]
+ }
+}

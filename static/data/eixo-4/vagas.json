@@ -1,0 +1,58 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): vagas de graduação em Arte e Cultura (Censo da Educação Superior/INEP). Valores arredondados como no gráfico impresso, exceto 2024.",
+ "props": {
+  "data": [
+   {
+    "year": 2015,
+    "value": 382000,
+    "share": 0.045
+   },
+   {
+    "year": 2016,
+    "value": 420000,
+    "share": 0.039
+   },
+   {
+    "year": 2017,
+    "value": 477000,
+    "share": 0.044000000000000004
+   },
+   {
+    "year": 2018,
+    "value": 606000,
+    "share": 0.045
+   },
+   {
+    "year": 2019,
+    "value": 733000,
+    "share": 0.045
+   },
+   {
+    "year": 2020,
+    "value": 947000,
+    "share": 0.048
+   },
+   {
+    "year": 2021,
+    "value": 1180000,
+    "share": 0.052000000000000005
+   },
+   {
+    "year": 2022,
+    "value": 1200000,
+    "share": 0.053
+   },
+   {
+    "year": 2023,
+    "value": 1300000,
+    "share": 0.052000000000000005
+   },
+   {
+    "year": 2024,
+    "value": 1035889,
+    "share": 0.044000000000000004
+   }
+  ]
+ }
+}

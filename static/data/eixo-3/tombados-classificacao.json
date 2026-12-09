@@ -1,0 +1,68 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): bens tombados por classificação do Iphan.",
+ "props": {
+  "data": [
+   {
+    "label": "Edificação",
+    "value": 427
+   },
+   {
+    "label": "Edificação e acervo",
+    "value": 367
+   },
+   {
+    "label": "Conjunto arquitetônico",
+    "value": 96
+   },
+   {
+    "label": "Conjunto urbano",
+    "value": 61
+   },
+   {
+    "label": "Bem móvel ou integrado",
+    "value": 59
+   },
+   {
+    "label": "Infraestrutura ou equipamento urbano",
+    "value": 46
+   },
+   {
+    "label": "Ruína",
+    "value": 32
+   },
+   {
+    "label": "Conjunto rural",
+    "value": 31
+   },
+   {
+    "label": "Coleção ou acervo",
+    "value": 27
+   },
+   {
+    "label": "Patrimônio natural",
+    "value": 17
+   },
+   {
+    "label": "Jardim histórico",
+    "value": 16
+   },
+   {
+    "label": "Terreiro",
+    "value": 13
+   },
+   {
+    "label": "Sítio arqueológico",
+    "value": 8
+   },
+   {
+    "label": "Quilombo",
+    "value": 1
+   },
+   {
+    "label": "Bem paleontológico",
+    "value": 1
+   }
+  ]
+ }
+}

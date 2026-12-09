@@ -1,0 +1,52 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): % dos 528 Pontos de Memória (Ibram, Cadastro de Pontos de Memória).",
+ "props": {
+  "data": [
+   {
+    "label": "Promove eventos abertos ao público",
+    "value": 96
+   },
+   {
+    "label": "Promove atividades regulares",
+    "value": 92
+   },
+   {
+    "label": "Promove ações de capacitação",
+    "value": 74
+   },
+   {
+    "label": "Contemplado em editais de outras instituições",
+    "value": 73
+   },
+   {
+    "label": "Faz parte de alguma rede",
+    "value": 68
+   },
+   {
+    "label": "Possui sede própria",
+    "value": 64
+   },
+   {
+    "label": "Participa ativamente de conselhos",
+    "value": 53
+   },
+   {
+    "label": "Tem parceria com o poder público",
+    "value": 48
+   },
+   {
+    "label": "Tem parceria com instituições privadas",
+    "value": 32
+   },
+   {
+    "label": "Integrantes participaram de ação do Ibram",
+    "value": 14
+   },
+   {
+    "label": "Contemplado em edital do Ibram",
+    "value": 10
+   }
+  ]
+ }
+}

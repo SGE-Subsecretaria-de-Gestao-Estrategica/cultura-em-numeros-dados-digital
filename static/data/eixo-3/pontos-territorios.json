@@ -1,0 +1,36 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): territórios em que atuam os Pontos e Pontões, entre os 8.025 com perfil atual (MinC/SCDC). Um ponto pode atuar em mais de um.",
+ "props": {
+  "data": [
+   {
+    "label": "Regiões periféricas",
+    "value": 4810
+   },
+   {
+    "label": "Territórios de outros povos e comunidades tradicionais",
+    "value": 1826
+   },
+   {
+    "label": "Territórios quilombolas",
+    "value": 994
+   },
+   {
+    "label": "Territórios indígenas",
+    "value": 681
+   },
+   {
+    "label": "Florestas e áreas de proteção ambiental",
+    "value": 603
+   },
+   {
+    "label": "Áreas atingidas por desastres naturais",
+    "value": 550
+   },
+   {
+    "label": "Assentamentos e acampamentos",
+    "value": 545
+   }
+  ]
+ }
+}

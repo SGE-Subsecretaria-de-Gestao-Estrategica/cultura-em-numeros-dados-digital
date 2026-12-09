@@ -1,0 +1,48 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): valor do prêmio individual corrigido pelo IPCA até dez. 2025, em R$ mil.",
+ "props": {
+  "data": [
+   {
+    "group": "Valor corrigido",
+    "year": 2007,
+    "value": 27.1
+   },
+   {
+    "group": "Valor corrigido",
+    "year": 2008,
+    "value": 25.6
+   },
+   {
+    "group": "Valor corrigido",
+    "year": 2009,
+    "value": 24.5
+   },
+   {
+    "group": "Valor corrigido",
+    "year": 2012,
+    "value": 29.4
+   },
+   {
+    "group": "Valor corrigido",
+    "year": 2017,
+    "value": 17.8
+   },
+   {
+    "group": "Valor corrigido",
+    "year": 2018,
+    "value": 29
+   },
+   {
+    "group": "Valor corrigido",
+    "year": 2019,
+    "value": 27.8
+   },
+   {
+    "group": "Valor corrigido",
+    "year": 2023,
+    "value": 32.8
+   }
+  ]
+ }
+}
