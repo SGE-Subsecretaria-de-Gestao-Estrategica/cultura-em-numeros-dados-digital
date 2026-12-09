@@ -10,6 +10,7 @@ import {
 	LinhasDiferencaChart,
 	MapaHexagonalCategoricoChart,
 	MapaHexagonalChart,
+	MapaHexagonalClassesChart,
 	MapaUfChart,
 	PontosCoberturaChart,
 	TabelaBarrasChart,
@@ -191,6 +192,12 @@ export const GRAFICOS = {
 		legenda: as(LegendaMapaHexagonal),
 		destaques: regioes,
 		tabela: ufComDoisValores
+	},
+	MapaHexagonalClasses: {
+		componente: as(MapaHexagonalClassesChart),
+		etapas: fixas(MAPA_CLASSES_STEPS),
+		destaques: regioes,
+		tabela: ufComValor
 	},
 	MapaHexagonalCategorico: {
 		componente: as(MapaHexagonalCategoricoChart),
