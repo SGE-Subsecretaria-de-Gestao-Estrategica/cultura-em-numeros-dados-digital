@@ -1,0 +1,64 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): ações de salvaguarda dos bens registrados por tipologia (Iphan, Bem Brasileiro).",
+ "props": {
+  "data": [
+   {
+    "label": "Formação e mobilização de detentores e parceiros",
+    "value": 856
+   },
+   {
+    "label": "Divulgação do bem registrado",
+    "value": 539
+   },
+   {
+    "label": "Cooperação institucional",
+    "value": 448
+   },
+   {
+    "label": "Gestão participativa de planos e ações",
+    "value": 413
+   },
+   {
+    "label": "Produção de conhecimento",
+    "value": 330
+   },
+   {
+    "label": "Transmissão de saberes",
+    "value": 310
+   },
+   {
+    "label": "Ações educativas",
+    "value": 209
+   },
+   {
+    "label": "Fomento a projetos e trajetórias de detentores",
+    "value": 115
+   },
+   {
+    "label": "Condições materiais de produção e reprodução",
+    "value": 103
+   },
+   {
+    "label": "Espaços físicos de referência",
+    "value": 51
+   },
+   {
+    "label": "Formação em gestão cultural para detentores",
+    "value": 48
+   },
+   {
+    "label": "Ampliação de mercado e cadeias produtivas",
+    "value": 36
+   },
+   {
+    "label": "Defesa de direitos culturais coletivos",
+    "value": 31
+   },
+   {
+    "label": "Difusão",
+    "value": 1
+   }
+  ]
+ }
+}

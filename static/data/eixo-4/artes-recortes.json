@@ -1,0 +1,68 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): % das escolas de Ensino Fundamental ou Médio com turmas de Artes, por recorte (Censo Escolar 2025).",
+ "props": {
+  "data": [
+   {
+    "group": "Rede",
+    "label": "Estadual",
+    "value": 99.4
+   },
+   {
+    "group": "Rede",
+    "label": "Municipal",
+    "value": 99.3
+   },
+   {
+    "group": "Rede",
+    "label": "Federal",
+    "value": 97.8
+   },
+   {
+    "group": "Rede",
+    "label": "Privada",
+    "value": 96.6
+   },
+   {
+    "group": "Etapa",
+    "label": "Ensino Fundamental",
+    "value": 99.0
+   },
+   {
+    "group": "Etapa",
+    "label": "Ensino Médio",
+    "value": 98.7
+   },
+   {
+    "group": "Localização",
+    "label": "Rural",
+    "value": 99.1
+   },
+   {
+    "group": "Localização",
+    "label": "Urbana",
+    "value": 98.6
+   },
+   {
+    "group": "Localização diferenciada",
+    "label": "Povos e comunidades tradicionais",
+    "value": 99.9
+   },
+   {
+    "group": "Localização diferenciada",
+    "label": "Área de assentamento",
+    "value": 99.6
+   },
+   {
+    "group": "Localização diferenciada",
+    "label": "Comunidade quilombola",
+    "value": 99.2
+   },
+   {
+    "group": "Localização diferenciada",
+    "label": "Terra indígena",
+    "value": 98.2
+   }
+  ]
+ }
+}

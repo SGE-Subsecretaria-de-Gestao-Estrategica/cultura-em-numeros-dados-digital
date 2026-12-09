@@ -1,0 +1,48 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): 15 bens tombados sem ano de inscrição ficam de fora.",
+ "props": {
+  "data": [
+   {
+    "label": "1938–39",
+    "value": 272
+   },
+   {
+    "label": "1940",
+    "value": 186
+   },
+   {
+    "label": "1950",
+    "value": 149
+   },
+   {
+    "label": "1960",
+    "value": 147
+   },
+   {
+    "label": "1970",
+    "value": 75
+   },
+   {
+    "label": "1980",
+    "value": 93
+   },
+   {
+    "label": "1990",
+    "value": 31
+   },
+   {
+    "label": "2000",
+    "value": 42
+   },
+   {
+    "label": "2010",
+    "value": 166
+   },
+   {
+    "label": "2020–26",
+    "value": 26
+   }
+  ]
+ }
+}

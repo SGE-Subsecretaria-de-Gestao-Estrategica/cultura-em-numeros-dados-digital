@@ -1,0 +1,121 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): % das escolas de Ensino Fundamental ou Médio com turmas do componente de Artes (Censo Escolar 2025).",
+ "props": {
+  "values": [
+   {
+    "uf": "PI",
+    "value": 99.8
+   },
+   {
+    "uf": "CE",
+    "value": 99.6
+   },
+   {
+    "uf": "AM",
+    "value": 99.6
+   },
+   {
+    "uf": "AL",
+    "value": 99.6
+   },
+   {
+    "uf": "PA",
+    "value": 99.6
+   },
+   {
+    "uf": "TO",
+    "value": 99.5
+   },
+   {
+    "uf": "MS",
+    "value": 99.5
+   },
+   {
+    "uf": "MA",
+    "value": 99.5
+   },
+   {
+    "uf": "MG",
+    "value": 99.4
+   },
+   {
+    "uf": "ES",
+    "value": 99.3
+   },
+   {
+    "uf": "PR",
+    "value": 99.2
+   },
+   {
+    "uf": "RO",
+    "value": 99.1
+   },
+   {
+    "uf": "RN",
+    "value": 99.1
+   },
+   {
+    "uf": "SC",
+    "value": 99.1
+   },
+   {
+    "uf": "RS",
+    "value": 99.1
+   },
+   {
+    "uf": "SP",
+    "value": 98.8
+   },
+   {
+    "uf": "PE",
+    "value": 98.8
+   },
+   {
+    "uf": "SE",
+    "value": 98.8
+   },
+   {
+    "uf": "AP",
+    "value": 98.8
+   },
+   {
+    "uf": "AC",
+    "value": 98.8
+   },
+   {
+    "uf": "RR",
+    "value": 98.4
+   },
+   {
+    "uf": "GO",
+    "value": 98.3
+   },
+   {
+    "uf": "PB",
+    "value": 98.0
+   },
+   {
+    "uf": "BA",
+    "value": 98.0
+   },
+   {
+    "uf": "MT",
+    "value": 97.3
+   },
+   {
+    "uf": "DF",
+    "value": 97.3
+   },
+   {
+    "uf": "RJ",
+    "value": 96.0
+   }
+  ],
+  "breaks": [
+   98,
+   99,
+   99.5
+  ]
+ }
+}

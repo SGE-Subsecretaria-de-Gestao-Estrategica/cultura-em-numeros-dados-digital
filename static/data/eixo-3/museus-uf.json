@@ -1,0 +1,121 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): museus do Cadastro Nacional de Museus por 100 mil habitantes (Censo 2022). Média nacional: 2,05.",
+ "props": {
+  "values": [
+   {
+    "uf": "SP",
+    "value": 1.6
+   },
+   {
+    "uf": "MG",
+    "value": 2.5
+   },
+   {
+    "uf": "RS",
+    "value": 4.6
+   },
+   {
+    "uf": "RJ",
+    "value": 2.2
+   },
+   {
+    "uf": "PR",
+    "value": 2.8
+   },
+   {
+    "uf": "SC",
+    "value": 3.5
+   },
+   {
+    "uf": "BA",
+    "value": 1.4
+   },
+   {
+    "uf": "CE",
+    "value": 2.1
+   },
+   {
+    "uf": "PE",
+    "value": 1.7
+   },
+   {
+    "uf": "PB",
+    "value": 2.7
+   },
+   {
+    "uf": "RN",
+    "value": 2.8
+   },
+   {
+    "uf": "DF",
+    "value": 3.2
+   },
+   {
+    "uf": "ES",
+    "value": 2.4
+   },
+   {
+    "uf": "GO",
+    "value": 1.2
+   },
+   {
+    "uf": "AL",
+    "value": 2.2
+   },
+   {
+    "uf": "PA",
+    "value": 0.8
+   },
+   {
+    "uf": "MS",
+    "value": 2.2
+   },
+   {
+    "uf": "MT",
+    "value": 1.6
+   },
+   {
+    "uf": "MA",
+    "value": 0.8
+   },
+   {
+    "uf": "AM",
+    "value": 1.2
+   },
+   {
+    "uf": "SE",
+    "value": 1.6
+   },
+   {
+    "uf": "PI",
+    "value": 1.1
+   },
+   {
+    "uf": "AC",
+    "value": 2.9
+   },
+   {
+    "uf": "TO",
+    "value": 1.5
+   },
+   {
+    "uf": "RO",
+    "value": 1.1
+   },
+   {
+    "uf": "AP",
+    "value": 1.5
+   },
+   {
+    "uf": "RR",
+    "value": 0.5
+   }
+  ],
+  "breaks": [
+   1,
+   2,
+   3
+  ]
+ }
+}

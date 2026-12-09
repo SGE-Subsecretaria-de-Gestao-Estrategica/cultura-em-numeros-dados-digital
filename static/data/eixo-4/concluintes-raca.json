@@ -1,0 +1,68 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): concluintes por cor ou raça, 2024 (Censo da Educação Superior/INEP); o restante não declarou.",
+ "props": {
+  "data": [
+   {
+    "scope": "grupo",
+    "category": "Branca",
+    "share": 0.52
+   },
+   {
+    "scope": "referencia",
+    "category": "Branca",
+    "share": 0.46
+   },
+   {
+    "scope": "grupo",
+    "category": "Parda",
+    "share": 0.25
+   },
+   {
+    "scope": "referencia",
+    "category": "Parda",
+    "share": 0.3
+   },
+   {
+    "scope": "grupo",
+    "category": "Preta",
+    "share": 0.07
+   },
+   {
+    "scope": "referencia",
+    "category": "Preta",
+    "share": 0.07
+   },
+   {
+    "scope": "grupo",
+    "category": "Amarela",
+    "share": 0.02
+   },
+   {
+    "scope": "referencia",
+    "category": "Amarela",
+    "share": 0.02
+   },
+   {
+    "scope": "grupo",
+    "category": "Indígena",
+    "share": 0.003
+   },
+   {
+    "scope": "referencia",
+    "category": "Indígena",
+    "share": 0.004
+   },
+   {
+    "scope": "grupo",
+    "category": "Não declarada",
+    "share": 0.13699999999999998
+   },
+   {
+    "scope": "referencia",
+    "category": "Não declarada",
+    "share": 0.146
+   }
+  ]
+ }
+}

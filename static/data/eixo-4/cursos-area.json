@@ -1,0 +1,60 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): % dos cursos superiores de Arte e Cultura por área (2024, todos os graus).",
+ "props": {
+  "data": [
+   {
+    "label": "Arquitetura e planejamento urbano",
+    "value": 23
+   },
+   {
+    "label": "Produção audiovisual, de mídia e cultural",
+    "value": 18
+   },
+   {
+    "label": "Moda, design de interiores e desenho industrial",
+    "value": 17
+   },
+   {
+    "label": "Comunicação e reportagem",
+    "value": 13
+   },
+   {
+    "label": "Religião e teologia",
+    "value": 7
+   },
+   {
+    "label": "Música e artes cênicas",
+    "value": 6
+   },
+   {
+    "label": "Letras",
+    "value": 5
+   },
+   {
+    "label": "Ciência da informação e museologia",
+    "value": 3
+   },
+   {
+    "label": "Filosofia e ética",
+    "value": 3
+   },
+   {
+    "label": "História e arqueologia",
+    "value": 3
+   },
+   {
+    "label": "Belas artes",
+    "value": 2
+   },
+   {
+    "label": "Têxteis",
+    "value": 0.2
+   },
+   {
+    "label": "Artesanato",
+    "value": 0
+   }
+  ]
+ }
+}

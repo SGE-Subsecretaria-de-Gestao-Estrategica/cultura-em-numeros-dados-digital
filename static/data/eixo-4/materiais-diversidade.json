@@ -1,0 +1,20 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): % das escolas com materiais pedagógicos sobre diversidade cultural e relações étnico-raciais (Censo Escolar 2025).",
+ "props": {
+  "data": [
+   {
+    "label": "Material étnico-racial",
+    "value": 24
+   },
+   {
+    "label": "Material indígena",
+    "value": 2
+   },
+   {
+    "label": "Material quilombola",
+    "value": 1
+   }
+  ]
+ }
+}

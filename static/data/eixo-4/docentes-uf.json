@@ -1,0 +1,121 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): registros de docentes em turmas de Artes, em % das funções docentes ativas (Censo Escolar 2025).",
+ "props": {
+  "values": [
+   {
+    "uf": "RO",
+    "value": 35
+   },
+   {
+    "uf": "AC",
+    "value": 43
+   },
+   {
+    "uf": "AM",
+    "value": 32
+   },
+   {
+    "uf": "RR",
+    "value": 24
+   },
+   {
+    "uf": "PA",
+    "value": 30
+   },
+   {
+    "uf": "AP",
+    "value": 33
+   },
+   {
+    "uf": "TO",
+    "value": 29
+   },
+   {
+    "uf": "MA",
+    "value": 33
+   },
+   {
+    "uf": "PI",
+    "value": 26
+   },
+   {
+    "uf": "CE",
+    "value": 27
+   },
+   {
+    "uf": "RN",
+    "value": 26
+   },
+   {
+    "uf": "PB",
+    "value": 29
+   },
+   {
+    "uf": "PE",
+    "value": 37
+   },
+   {
+    "uf": "AL",
+    "value": 31
+   },
+   {
+    "uf": "SE",
+    "value": 31
+   },
+   {
+    "uf": "BA",
+    "value": 30
+   },
+   {
+    "uf": "MG",
+    "value": 20
+   },
+   {
+    "uf": "ES",
+    "value": 9
+   },
+   {
+    "uf": "RJ",
+    "value": 15
+   },
+   {
+    "uf": "SP",
+    "value": 11
+   },
+   {
+    "uf": "PR",
+    "value": 11
+   },
+   {
+    "uf": "SC",
+    "value": 20
+   },
+   {
+    "uf": "RS",
+    "value": 22
+   },
+   {
+    "uf": "MS",
+    "value": 9
+   },
+   {
+    "uf": "MT",
+    "value": 31
+   },
+   {
+    "uf": "GO",
+    "value": 33
+   },
+   {
+    "uf": "DF",
+    "value": 28
+   }
+  ],
+  "breaks": [
+   15,
+   25,
+   30
+  ]
+ }
+}

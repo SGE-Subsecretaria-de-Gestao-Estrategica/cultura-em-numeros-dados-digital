@@ -1,0 +1,121 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): premiados de 2007 a 2023 por 100 mil habitantes (Censo 2022). Média nacional: 0,41.",
+ "props": {
+  "values": [
+   {
+    "uf": "RR",
+    "value": 1.26
+   },
+   {
+    "uf": "AP",
+    "value": 1.23
+   },
+   {
+    "uf": "AL",
+    "value": 1.18
+   },
+   {
+    "uf": "SE",
+    "value": 1.0
+   },
+   {
+    "uf": "DF",
+    "value": 0.99
+   },
+   {
+    "uf": "PA",
+    "value": 0.99
+   },
+   {
+    "uf": "AC",
+    "value": 0.96
+   },
+   {
+    "uf": "MA",
+    "value": 0.86
+   },
+   {
+    "uf": "RN",
+    "value": 0.67
+   },
+   {
+    "uf": "TO",
+    "value": 0.66
+   },
+   {
+    "uf": "PB",
+    "value": 0.58
+   },
+   {
+    "uf": "PE",
+    "value": 0.53
+   },
+   {
+    "uf": "CE",
+    "value": 0.42
+   },
+   {
+    "uf": "MS",
+    "value": 0.4
+   },
+   {
+    "uf": "ES",
+    "value": 0.39
+   },
+   {
+    "uf": "SC",
+    "value": 0.38
+   },
+   {
+    "uf": "BA",
+    "value": 0.35
+   },
+   {
+    "uf": "MG",
+    "value": 0.34
+   },
+   {
+    "uf": "GO",
+    "value": 0.34
+   },
+   {
+    "uf": "RS",
+    "value": 0.33
+   },
+   {
+    "uf": "MT",
+    "value": 0.33
+   },
+   {
+    "uf": "RO",
+    "value": 0.32
+   },
+   {
+    "uf": "PR",
+    "value": 0.31
+   },
+   {
+    "uf": "PI",
+    "value": 0.31
+   },
+   {
+    "uf": "RJ",
+    "value": 0.29
+   },
+   {
+    "uf": "AM",
+    "value": 0.2
+   },
+   {
+    "uf": "SP",
+    "value": 0.19
+   }
+  ],
+  "breaks": [
+   0.3,
+   0.5,
+   1
+  ]
+ }
+}

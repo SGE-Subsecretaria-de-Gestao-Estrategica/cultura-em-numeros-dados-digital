@@ -1,0 +1,121 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): vagas em Arte e Cultura, em % do total de vagas de graduação da UF (2024).",
+ "props": {
+  "values": [
+   {
+    "uf": "DF",
+    "value": 5
+   },
+   {
+    "uf": "GO",
+    "value": 5
+   },
+   {
+    "uf": "MS",
+    "value": 5
+   },
+   {
+    "uf": "MT",
+    "value": 3
+   },
+   {
+    "uf": "AL",
+    "value": 4
+   },
+   {
+    "uf": "BA",
+    "value": 4
+   },
+   {
+    "uf": "CE",
+    "value": 7
+   },
+   {
+    "uf": "MA",
+    "value": 4
+   },
+   {
+    "uf": "PB",
+    "value": 5
+   },
+   {
+    "uf": "PE",
+    "value": 7
+   },
+   {
+    "uf": "PI",
+    "value": 5
+   },
+   {
+    "uf": "RN",
+    "value": 3
+   },
+   {
+    "uf": "SE",
+    "value": 4
+   },
+   {
+    "uf": "AC",
+    "value": 6
+   },
+   {
+    "uf": "AM",
+    "value": 7
+   },
+   {
+    "uf": "AP",
+    "value": 5
+   },
+   {
+    "uf": "PA",
+    "value": 5
+   },
+   {
+    "uf": "RO",
+    "value": 5
+   },
+   {
+    "uf": "RR",
+    "value": 11
+   },
+   {
+    "uf": "TO",
+    "value": 3
+   },
+   {
+    "uf": "ES",
+    "value": 5
+   },
+   {
+    "uf": "MG",
+    "value": 4
+   },
+   {
+    "uf": "RJ",
+    "value": 4
+   },
+   {
+    "uf": "SP",
+    "value": 4
+   },
+   {
+    "uf": "PR",
+    "value": 5
+   },
+   {
+    "uf": "RS",
+    "value": 7
+   },
+   {
+    "uf": "SC",
+    "value": 6
+   }
+  ],
+  "breaks": [
+   4,
+   5,
+   7
+  ]
+ }
+}

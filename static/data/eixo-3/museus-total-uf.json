@@ -1,0 +1,121 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): número de museus no Cadastro Nacional de Museus por UF.",
+ "props": {
+  "values": [
+   {
+    "uf": "SP",
+    "value": 702
+   },
+   {
+    "uf": "MG",
+    "value": 508
+   },
+   {
+    "uf": "RS",
+    "value": 504
+   },
+   {
+    "uf": "RJ",
+    "value": 355
+   },
+   {
+    "uf": "PR",
+    "value": 318
+   },
+   {
+    "uf": "SC",
+    "value": 265
+   },
+   {
+    "uf": "BA",
+    "value": 196
+   },
+   {
+    "uf": "CE",
+    "value": 186
+   },
+   {
+    "uf": "PE",
+    "value": 153
+   },
+   {
+    "uf": "PB",
+    "value": 107
+   },
+   {
+    "uf": "RN",
+    "value": 93
+   },
+   {
+    "uf": "DF",
+    "value": 90
+   },
+   {
+    "uf": "ES",
+    "value": 90
+   },
+   {
+    "uf": "GO",
+    "value": 86
+   },
+   {
+    "uf": "AL",
+    "value": 70
+   },
+   {
+    "uf": "PA",
+    "value": 65
+   },
+   {
+    "uf": "MS",
+    "value": 61
+   },
+   {
+    "uf": "MT",
+    "value": 58
+   },
+   {
+    "uf": "MA",
+    "value": 55
+   },
+   {
+    "uf": "AM",
+    "value": 48
+   },
+   {
+    "uf": "SE",
+    "value": 35
+   },
+   {
+    "uf": "PI",
+    "value": 35
+   },
+   {
+    "uf": "AC",
+    "value": 24
+   },
+   {
+    "uf": "TO",
+    "value": 22
+   },
+   {
+    "uf": "RO",
+    "value": 18
+   },
+   {
+    "uf": "AP",
+    "value": 11
+   },
+   {
+    "uf": "RR",
+    "value": 3
+   }
+  ],
+  "breaks": [
+   50,
+   100,
+   300
+  ]
+ }
+}

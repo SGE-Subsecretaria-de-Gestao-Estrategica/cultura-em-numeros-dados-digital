@@ -20,7 +20,7 @@ ao lado revela as suas etapas.
 - **Página do eixo (`/eixo/<n>`):** abertura, principais achados, capítulos com
   texto e gráficos, e fechamento.
 
-Dois eixos estão prontos, cada um com seis gráficos (veja [Dados](#dados)):
+Quatro eixos estão prontos (veja [Dados](#dados)):
 
 - **Eixo 1** (Gestão e Participação Social): o financiamento federal e
   municipal da cultura, a adesão ao Sistema Nacional de Cultura, a implementação
@@ -29,6 +29,11 @@ Dois eixos estão prontos, cada um com seis gráficos (veja [Dados](#dados)):
 - **Eixo 6** (Economia Criativa, Economia Solidária, Trabalho, Emprego, Renda e
   Proteção Social): o peso da economia criativa, a informalidade, a renda e o
   porte das empresas (fontes: PNAD Contínua, SIIC/IBGE e RAIS).
+- **Eixo 3** (Patrimônio e Memória): mestres e mestras premiados, inventários,
+  registros e tombamentos do Iphan, línguas inventariadas, museus, Pontos de
+  Memória e Pontos de Cultura e povos e comunidades tradicionais.
+- **Eixo 4** (Formação): Artes na educação básica, quem ensina Arte, acesso ao
+  ensino superior em Arte e Cultura e quem conclui esses cursos.
 
 Os dados são tratados nos repositórios de cada eixo (ex.:
 `cultura-em-numeros-eixo-6`); aqui entram só os JSON finais que alimentam os
@@ -68,6 +73,8 @@ src/
       agrupar.ts            soma de colunas no celular
       index.ts              lista dos 8 eixos e carregamento dos dados
       eixo-1/index.ts       narrativa do Eixo 1
+      eixo-3/index.ts       narrativa do Eixo 3
+      eixo-4/index.ts       narrativa do Eixo 4
       eixo-6/index.ts       narrativa do Eixo 6
     components/
       Scrolly.svelte        gráfico fixo + passos de texto
@@ -210,6 +217,16 @@ npm run dados:eixo-6 -- /caminho/para/tables  # ou outra pasta
 Ao atualizar os dados, confira os números citados nos textos de
 `src/lib/eixos/eixo-6/index.ts`: eles não são recalculados.
 
+### Eixos 3 e 4: de onde vêm os dados
+
+Ainda não há repositório de dados desses eixos. Os JSON de
+`static/data/eixo-3/` e `static/data/eixo-4/` foram transcritos dos arquivos
+diagramados (`eixo-03-single.af` e `eixo-04-single.af`, exportados em PDF) e
+saem com `status: "transcrito-pdf"`. Alguns valores do impresso vêm
+arredondados (as vagas de 2015 a 2023 do Eixo 4, por exemplo); a `nota` de
+cada arquivo diz a fonte e o recorte. Troque-os pelas tabelas oficiais quando
+os repositórios dos eixos existirem.
+
 ## Novo eixo
 
 1. Crie `src/lib/eixos/eixo-<n>/index.ts` exportando um `EixoConfig`, com o
@@ -220,8 +237,7 @@ Ao atualizar os dados, confira os números citados nos textos de
 O painel de dados (`/eixo/<n>/painel`) e a exploração livre no fim de cada
 gráfico vêm junto, sem configuração.
 
-O design system só tem paletas para os eixos 1 e 6 (`pillarId`); os demais
-usam a do 6 até ganharem a sua.
+Desde a 4.2.0, o design system tem paletas para os oito eixos (`pillarId`).
 
 ## Observações
 
@@ -238,10 +254,6 @@ usam a do 6 até ganharem a sua.
 
 ## Pendências
 
-- [ ] **Design system 4.1.0.** Os dois gráficos de faixas do Eixo 1 usam
-  `orientation: 'horizontal'`, que chega no `sniic-design-system` 4.1.0. Até
-  ela ser publicada (e a dependência ir para `^4.1.0`), a 4.0.0 ignora a prop e
-  desenha as faixas na vertical.
 - [ ] **Dados oficiais do SNC no Eixo 1.** Trocar os quatro JSON transcritos do
   PDF por tabelas da Plataforma do SNC e da MUNIC, geradas pelo `dados:eixo-1`.
 - [ ] **Ordem das fitas.** O `FitasRanqueadasChart` sempre ranqueia as fitas
