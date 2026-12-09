@@ -1,0 +1,1361 @@
+{
+ "fonte": "https://docs.google.com/spreadsheets/d/1tXLy-j3Q4BNbWpfztX6U7R8Hg1LeBKrYtJsHNquQ83s",
+ "copiadoEm": "2026-12-09",
+ "bases": [
+  {
+   "eixo": 1,
+   "base": "SIOP – Sistema Integrado de Planejamento e Orçamento",
+   "orgao": "MPO",
+   "tipo": "Registro administrativo",
+   "origem": "Sistema",
+   "detalhe": "SIOP – consulta SPARQL pública",
+   "dados": "Execução orçamentária direta da União na Função 13 – Cultura; Fundo Setorial do Audiovisual identificado pela UO 74912 (ações 006C, 20ZK, 6428 e 8104)",
+   "periodo": "2003/2006–2025",
+   "ondeAparece": "Seção 1.2.1; Figuras 1, 2 e 3",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "SIOP"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "SALIC (Salic Comparar)",
+   "orgao": "MinC",
+   "tipo": "Registro administrativo",
+   "origem": "Sistema",
+   "detalhe": "SALIC – banco SQL Server do MinC (lido via Trino)",
+   "dados": "Renúncia fiscal da Lei Rouanet (recursos indiretos de incentivo)",
+   "periodo": "2003–2025",
+   "ondeAparece": "Seção 1.2.1; Figuras 1 e 2",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "SALIC"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "Ancine – renúncia fiscal do audiovisual",
+   "orgao": "Ancine",
+   "tipo": "Registro administrativo",
+   "origem": "Planilha",
+   "detalhe": "Planilha de captações da Ancine (consulta), carregada manualmente",
+   "dados": "Renúncia fiscal da Lei do Audiovisual",
+   "periodo": "2003–2025",
+   "ondeAparece": "Seção 1.2.1; Figuras 1 e 2",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Ancine"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "Receita Corrente Líquida dos estados e municípios",
+   "orgao": "STN/MF",
+   "tipo": "Registro administrativo",
+   "origem": "Site / portal de dados",
+   "detalhe": "Tesouro Transparente (CKAN) – CSV da RCL da União 2000–2018",
+   "dados": "Orçamento federal total, denominador da participação da cultura no orçamento da União",
+   "periodo": "2003–2025",
+   "ondeAparece": "Figura 3",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": []
+  },
+  {
+   "eixo": 1,
+   "base": "MSC/SICONFI – Matriz de Saldos Contábeis",
+   "orgao": "STN/MF",
+   "tipo": "Registro administrativo",
+   "origem": "API",
+   "detalhe": "API pública do SICONFI (MSC, RREO, RGF, DCA)",
+   "dados": "Despesas estaduais e municipais na Função 13 por fonte de recurso (recursos próprios x transferências LAB, LPG, PNAB, emendas); Receita Corrente Líquida dos municípios; participação da cultura na RCL por porte e região",
+   "periodo": "2019–2025",
+   "ondeAparece": "Seções 1.2.2 e 1.2.3; Figuras 4 a 9; Tabelas 1 e 2",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "Preenchimento sob responsabilidade de cada ente: há lacunas e inconsistências de subfunção",
+   "termos": [
+    "SICONFI"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "BB Ágil (BB Gestão Ágil)",
+   "orgao": "Banco do Brasil / MinC",
+   "tipo": "Registro administrativo",
+   "origem": "API",
+   "detalhe": "BB Gestão Ágil – API do Banco do Brasil",
+   "dados": "Execução municipal da Lei Aldir Blanc 1 (complemento ao SICONFI)",
+   "periodo": "2019–2025",
+   "ondeAparece": "Figuras 7 e 8",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "BB Ágil"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "Plataforma do Sistema Nacional de Cultura",
+   "orgao": "MinC",
+   "tipo": "Registro administrativo",
+   "origem": "Site / portal de dados",
+   "detalhe": "Portal dados.cultura.gov.br (CKAN) – planilha de entes da Plataforma do SNC",
+   "dados": "Adesão de estados, DF e municípios ao SNC; componentes do CPF da Cultura (conselho, plano, fundo) por região e porte; ano de criação de fundos, conselhos e planos; perfil dos conselhos municipais instituídos por lei",
+   "periodo": "até ago/2026",
+   "ondeAparece": "Seções 1.3 e 1.4.1; Tabelas 1.1 a 1.4; Figuras 10 a 15; Infográfico 1",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Plataforma do SNC"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "MUNIC – Pesquisa de Informações Básicas Municipais",
+   "orgao": "IBGE",
+   "tipo": "Pesquisa estatística",
+   "origem": "Pesquisa",
+   "detalhe": "IBGE – arquivos da MUNIC no FTP",
+   "dados": "Composição dos conselhos municipais de cultura (série histórica)",
+   "periodo": "2014, 2018 e 2021",
+   "ondeAparece": "Figura 15; Quadro 1.1 (resultado sobre formação de gestores, não abordado)",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "Recomendada pelo SNIIC como fonte periódica para o eixo",
+   "termos": [
+    "MUNIC"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "ESTADIC",
+   "orgao": "IBGE",
+   "tipo": "Pesquisa estatística",
+   "origem": "Pesquisa",
+   "detalhe": "IBGE",
+   "dados": "",
+   "periodo": "",
+   "ondeAparece": "",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "ESTADIC"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "Relatórios Estaduais das Conferências de Cultura",
+   "orgao": "MinC / UFs",
+   "tipo": "Documento/relatório",
+   "origem": "Documento",
+   "detalhe": "Relatórios das conferências estaduais (PDF)",
+   "dados": "Participação nas conferências estaduais e municipais",
+   "periodo": "2023–2024",
+   "ondeAparece": "Seção 1.4.2",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Conferências"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "Relatório da 4ª Conferência Nacional de Cultura",
+   "orgao": "MinC",
+   "tipo": "Documento/relatório",
+   "origem": "Documento",
+   "detalhe": "Relatório da 4ª CNC (PDF)",
+   "dados": "Perfil das pessoas delegadas (raça/cor, gênero etc.) e origem dos delegados",
+   "periodo": "mar/2024",
+   "ondeAparece": "Seção 1.4.2; Infográfico; Tabela 1.6",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Conferência Nacional"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "Painel de Acompanhamento do Programa Nacional dos Comitês de Cultura (PNCC)",
+   "orgao": "MinC",
+   "tipo": "Registro administrativo",
+   "origem": "Sistema",
+   "detalhe": "Painel interno do PNCC (MinC)",
+   "dados": "Ações de mobilização dos Comitês de Cultura e participantes; agentes territoriais de cultura por UF",
+   "periodo": "até jul/2026",
+   "ondeAparece": "Seção 1.4.3; Tabelas 1.7 e 1.8",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "PNCC"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "IPCA",
+   "orgao": "IBGE/Banco Central",
+   "tipo": "Índice de preços",
+   "origem": "API",
+   "detalhe": "API SGS do Banco Central (série 433 – IPCA)",
+   "dados": "",
+   "periodo": "até 2025",
+   "ondeAparece": "",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "IPCA"
+   ]
+  },
+  {
+   "eixo": 1,
+   "base": "Censo Demográfico 2022",
+   "orgao": "IBGE",
+   "tipo": "Pesquisa estatística",
+   "origem": "API",
+   "detalhe": "API de Agregados do IBGE (SIDRA)",
+   "dados": "",
+   "periodo": "",
+   "ondeAparece": "",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Censo Demográfico"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "Rede de Mestres",
+   "orgao": "MinC/SCDC",
+   "tipo": "Registro administrativo",
+   "origem": "Planilha",
+   "detalhe": "Base interna da SCDC/MinC (Rede de Mestres)",
+   "dados": "Mestras e mestres premiados por edital, valor dos prêmios, UF e município, número de premiações por pessoa",
+   "periodo": "2007–2023",
+   "ondeAparece": "Seção 3.2; Gráficos 3.1 a 3.5",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "SNIIC recomenda criar identificador único na base",
+   "termos": [
+    "Rede de Mestres"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "IPCA",
+   "orgao": "IBGE",
+   "tipo": "Índice de preços",
+   "origem": "API",
+   "detalhe": "API SGS do Banco Central (série 433 – IPCA)",
+   "dados": "Correção dos valores dos prêmios",
+   "periodo": "até 2025",
+   "ondeAparece": "Gráfico 3.2",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "IPCA"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "Censo Demográfico 2022",
+   "orgao": "IBGE",
+   "tipo": "Pesquisa estatística",
+   "origem": "API",
+   "detalhe": "API de Agregados do IBGE (SIDRA)",
+   "dados": "População por UF (taxas por 100 mil hab.) e classificação capital/RM/interior; população indígena e quilombola, terras indígenas e territórios quilombolas, etnias e línguas",
+   "periodo": "2022",
+   "ondeAparece": "Gráficos 3.3, 3.5 e 3.23; Seção 3.8 (big numbers)",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida parcialmente",
+   "observacoes": "",
+   "termos": [
+    "Censo Demográfico"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "REGIC – Regiões de Influência das Cidades",
+   "orgao": "IBGE",
+   "tipo": "Classificação territorial",
+   "origem": "Site / portal de dados",
+   "detalhe": "Planilhas do IBGE no geoftp",
+   "dados": "Hierarquia urbana dos municípios dos mestres premiados",
+   "periodo": "2018",
+   "ondeAparece": "Item de 3.2.2",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "REGIC"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "INRC – Inventário Nacional de Referências Culturais",
+   "orgao": "Iphan",
+   "tipo": "Registro administrativo",
+   "origem": "API",
+   "detalhe": "Repositório Tainacan do Iphan (API REST, instância inrc)",
+   "dados": "Projetos de inventário por ano de início, UF e macrorregião; bens culturais identificados por categoria; detentores (inclusive gênero)",
+   "periodo": "até 2026",
+   "ondeAparece": "Seção 3.3.1; Gráficos 3.6 a 3.9",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Inventário Nacional de Referências Culturais"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "Bem Brasileiro",
+   "orgao": "Iphan",
+   "tipo": "Registro administrativo",
+   "origem": "API",
+   "detalhe": "Repositório Tainacan do Iphan (API REST, instância bcr)",
+   "dados": "Bens imateriais registrados por livro, ano e macrorregião de ocorrência; ações de salvaguarda por tipologia e por bem; planos de salvaguarda; etiqueta temática de povos e comunidades tradicionais",
+   "periodo": "2002–2026",
+   "ondeAparece": "Seções 3.3.2, 3.3.3 e 3.8; Gráficos 3.10 a 3.14",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Bem Brasileiro"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "Lista de bens tombados e processos de tombamento",
+   "orgao": "Iphan",
+   "tipo": "Registro administrativo",
+   "origem": "Planilha",
+   "detalhe": "Planilha do Iphan com bens tombados e processos de tombamento",
+   "dados": "Bens tombados por década de inscrição, UF, município e classificação; pedidos de tombamento de bens de povos e comunidades tradicionais por situação",
+   "periodo": "1938–2026",
+   "ondeAparece": "Seção 3.4 e 3.8.3; Gráficos 3.15 a 3.17 e 3.36",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "bens tombados"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "INDL – Inventário Nacional da Diversidade Linguística",
+   "orgao": "Iphan",
+   "tipo": "Registro administrativo",
+   "origem": "API",
+   "detalhe": "Repositório Tainacan do Iphan (API REST, instância indl)",
+   "dados": "Línguas inventariadas por situação, grau de vitalidade, falantes fluentes por faixa etária, instituições promotoras",
+   "periodo": "2026",
+   "ondeAparece": "Seção 3.5; Gráficos 3.18 a 3.21",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Diversidade Linguística"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "Cadastro Nacional de Museus",
+   "orgao": "Ibram",
+   "tipo": "Registro administrativo",
+   "origem": "API",
+   "detalhe": "Repositório Tainacan do Ibram (API REST, coleção do Cadastro de Museus)",
+   "dados": "Museus por esfera, UF, temática, caráter comunitário, tamanho e tipologia do acervo; atividades voltadas a povos e comunidades tradicionais",
+   "periodo": "2026",
+   "ondeAparece": "Seções 3.6 e 3.8; Gráficos 3.22 a 3.28 e 3.40",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Cadastro Nacional de Museus"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "Cadastro Nacional de Pontos e Pontões de Cultura",
+   "orgao": "MinC/SCDC",
+   "tipo": "Registro administrativo",
+   "origem": "Sistema",
+   "detalhe": "Cadastro Nacional de Pontos e Pontões (plataforma Rede Cultura Viva, sobre Mapas Culturais)",
+   "dados": "Ações estruturantes e áreas de atuação ligadas a patrimônio e memória; autodeclaração como povo ou comunidade tradicional; povos que participam das ações; territórios de atuação",
+   "periodo": "2026",
+   "ondeAparece": "Seções 3.7.1 e 3.8; Gráficos 3.29 a 3.32 e 3.37 a 3.39",
+   "uso": "analise",
+   "statusDataCultura": "A confirmar",
+   "observacoes": "",
+   "termos": [
+    "Pontos e Pontões"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "Cadastro de Pontos de Memória",
+   "orgao": "Ibram",
+   "tipo": "Registro administrativo",
+   "origem": "API",
+   "detalhe": "Repositório Tainacan do Ibram (API REST, coleção de Pontos de Memória)",
+   "dados": "Pontos de Memória por macrorregião, situação dos acervos, atividades, apoios recebidos e articulação",
+   "periodo": "2026",
+   "ondeAparece": "Seções 3.7.2 a 3.7.4; Gráficos 3.33 a 3.35",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "Atenção: o Gráfico 3.35 traz como fonte o Cadastro de Pontos e Pontões (SCDC), não o de Pontos de Memória. Conferir. SNIIC recomenda incluir município na base",
+   "termos": [
+    "Pontos de Memória"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "Certificação de comunidades quilombolas",
+   "orgao": "Fundação Cultural Palmares",
+   "tipo": "Registro administrativo",
+   "origem": "Planilha",
+   "detalhe": "Google Sheets publicado pela Fundação Palmares (atualização mensal)",
+   "dados": "Comunidades quilombolas certificadas e certidões emitidas",
+   "periodo": "2004–jul/2026",
+   "ondeAparece": "Seção 3.8.2 (big number)",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Certificação de comunidades quilombolas"
+   ]
+  },
+  {
+   "eixo": 3,
+   "base": "Títulos expedidos às comunidades quilombolas",
+   "orgao": "Incra",
+   "tipo": "Registro administrativo",
+   "origem": "Site / portal de dados",
+   "detalhe": "Site do Incra (planilha de títulos expedidos)",
+   "dados": "Territórios quilombolas titulados, famílias e área",
+   "periodo": "1995–2026",
+   "ondeAparece": "Seção 3.8.2 (big number)",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Títulos expedidos às comunidades quilombolas"
+   ]
+  },
+  {
+   "eixo": 4,
+   "base": "Censo Escolar",
+   "orgao": "Inep",
+   "tipo": "Registro administrativo",
+   "origem": "Pesquisa",
+   "detalhe": "Microdados do INEP (download.inep.gov.br)",
+   "dados": "Componente curricular de Artes por UF, localização, dependência administrativa, etapa e localização diferenciada; escolas indígenas; espaços (ateliê, sala de música, estúdio de dança); biblioteca e profissional de biblioteca; materiais artísticos, instrumentos e materiais de diversidade; docentes de Artes com formação específica e perfil (sexo, idade, cor/raça); formação continuada étnico-racial e indígena; docentes de Artes por UF",
+   "periodo": "2023 e 2025",
+   "ondeAparece": "Seções 4.2 e 4.3; Gráficos 4.1 a 4.8, 4.10 e 4.11 (docentes); Mapas 4.1 a 4.3; Tabela 4.2; Infográfico 4.1",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida parcialmente",
+   "observacoes": "Dados de docentes de Artes com formação específica e perfil referem-se a 2023",
+   "termos": [
+    "Censo Escolar"
+   ]
+  },
+  {
+   "eixo": 4,
+   "base": "Pesquisa Hábitos Culturais (6ª edição)",
+   "orgao": "Fundação Itaú / Datafolha",
+   "tipo": "Pesquisa amostral",
+   "origem": "Pesquisa",
+   "detalhe": "Relatório publicado da pesquisa Hábitos Culturais",
+   "dados": "Formação artística durante o período escolar e locais onde ocorreu",
+   "periodo": "2025",
+   "ondeAparece": "Seção 4.2.12; Gráfico 4.9",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Hábitos Culturais"
+   ]
+  },
+  {
+   "eixo": 4,
+   "base": "Censo da Educação Superior",
+   "orgao": "Inep",
+   "tipo": "Registro administrativo",
+   "origem": "Pesquisa",
+   "detalhe": "Microdados do INEP",
+   "dados": "Licenciaturas em Artes (cursos, vagas, concluintes por componente e UF); cursos e vagas de Arte e Cultura e participação no total; modalidade (EaD x presencial); classificação de curso; ingressantes e concluintes por macrorregião; perfil dos concluintes (gênero, raça/cor, idade); cotas",
+   "periodo": "2015–2024",
+   "ondeAparece": "Seções 4.3.5, 4.4 e 4.5; Gráficos 4.10 a 4.23; Mapas 4.4 a 4.8; Infográfico 4.3",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Censo da Educação Superior"
+   ]
+  },
+  {
+   "eixo": 4,
+   "base": "REGIC e população",
+   "orgao": "IBGE",
+   "tipo": "Classificação territorial",
+   "origem": "Site / portal de dados",
+   "detalhe": "IBGE (geoftp e API SIDRA)",
+   "dados": "Tempo de deslocamento até o curso superior de Arte e Cultura mais próximo",
+   "periodo": "2018 / 2024",
+   "ondeAparece": "Mapa 4.5",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "REGIC"
+   ]
+  },
+  {
+   "eixo": 4,
+   "base": "PISA e SAEB",
+   "orgao": "OCDE / Inep",
+   "tipo": "Avaliação educacional",
+   "origem": "Pesquisa",
+   "detalhe": "Microdados OCDE / INEP",
+   "dados": "Condições de aprendizagem (citadas no lead do eixo)",
+   "periodo": "",
+   "ondeAparece": "Lead da Subseção 4.1.3; referências",
+   "uso": "citada",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Não há gráfico com estas fontes; avaliar se ficam no lead",
+   "termos": [
+    "PISA",
+    "SAEB"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "CNEFE – Cadastro Nacional de Endereços para Fins Estatísticos",
+   "orgao": "IBGE",
+   "tipo": "Cadastro estatístico",
+   "origem": "Pesquisa",
+   "detalhe": "Arquivos do CNEFE 2022 no FTP do IBGE",
+   "dados": "Centros culturais e equipamentos de artes cênicas identificados por mineração textual (regex) dos endereços",
+   "periodo": "2022/2026",
+   "ondeAparece": "Itens Centros Culturais e Artes Cênicas; Gráficos 5.13 a 5.16; base consolidada (Gráficos 5.1 a 5.4; Tabelas 5.1 a 5.4)",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida parcialmente",
+   "observacoes": "",
+   "termos": [
+    "CNEFE"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "OCA – Observatório Brasileiro do Cinema e do Audiovisual",
+   "orgao": "Ancine",
+   "tipo": "Registro administrativo",
+   "origem": "Site / portal de dados",
+   "detalhe": "Portal de dados abertos da Ancine/OCA (CSV mensal)",
+   "dados": "Salas de cinema em funcionamento por UF, perfil de exibição e concentração nas capitais; acessibilidade arquitetônica das salas",
+   "periodo": "2026",
+   "ondeAparece": "Item Salas de Cinema e Seção 5.5.1; Gráficos 5.5 a 5.7; Tabela 5.6",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida parcialmente",
+   "observacoes": "",
+   "termos": [
+    "OCA"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "Cadastro Nacional de Museus",
+   "orgao": "Ibram",
+   "tipo": "Registro administrativo",
+   "origem": "API",
+   "detalhe": "Repositório Tainacan do Ibram (API REST, Cadastro de Museus)",
+   "dados": "Museus em funcionamento por UF, temática x esfera administrativa, concentração nas capitais",
+   "periodo": "2026",
+   "ondeAparece": "Item Museus; Gráficos 5.8 e 5.9; Tabela 5.5",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Cadastro Nacional de Museus"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "SNBP – Sistema Nacional de Bibliotecas Públicas",
+   "orgao": "MinC",
+   "tipo": "Registro administrativo",
+   "origem": "Site / portal de dados",
+   "detalhe": "Portal dados.cultura.gov.br (planilha do SNBP); cadastro BiblioBR/SEFLI",
+   "dados": "Bibliotecas por UF, tipo e concentração nas capitais",
+   "periodo": "2026",
+   "ondeAparece": "Item Bibliotecas; Gráficos 5.10 a 5.12",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida parcialmente",
+   "observacoes": "",
+   "termos": [
+    "SNBP"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "Programa Territórios da Cultura (CEUs das Artes, CEUs da Cultura, MovCEUs)",
+   "orgao": "MinC/SEEC",
+   "tipo": "Registro administrativo",
+   "origem": "Planilha",
+   "detalhe": "Base interna da SEEC/MinC",
+   "dados": "Equipamentos por UF, concentração nas capitais, polos-sede e rotas dos MovCEUs",
+   "periodo": "2026",
+   "ondeAparece": "Item CEUs e MovCEUs; Gráficos 5.17 a 5.19",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Programa Territórios da Cultura"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "Cadastro Nacional de Pontos e Pontões de Cultura",
+   "orgao": "MinC/SCDC",
+   "tipo": "Registro administrativo",
+   "origem": "Sistema",
+   "detalhe": "Cadastro Nacional de Pontos e Pontões (plataforma Rede Cultura Viva, sobre Mapas Culturais)",
+   "dados": "Pontos e Pontões por UF e capitais; acessibilidade arquitetônica, comunicacional e atitudinal; público com deficiência",
+   "periodo": "ago/2026",
+   "ondeAparece": "Seções 5.3 e 5.5.2; Gráficos 5.20, 5.21 e 5.37 a 5.39",
+   "uso": "analise",
+   "statusDataCultura": "A confirmar",
+   "observacoes": "",
+   "termos": [
+    "Pontos e Pontões"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "Diagnóstico Econômico da Cultura Viva",
+   "orgao": "MinC",
+   "tipo": "Pesquisa/levantamento",
+   "origem": "Pesquisa",
+   "detalhe": "Levantamento do MinC (Diagnóstico Econômico da Cultura Viva)",
+   "dados": "Infraestruturas que os Pontos e Pontões disponibilizam para a comunidade",
+   "periodo": "2026",
+   "ondeAparece": "Gráfico 5.22",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Diagnóstico Econômico da Cultura Viva"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "MUNIC",
+   "orgao": "IBGE",
+   "tipo": "Pesquisa estatística",
+   "origem": "Pesquisa",
+   "detalhe": "IBGE – arquivos da MUNIC no FTP",
+   "dados": "",
+   "periodo": "",
+   "ondeAparece": "Gráficos 5.1 a 5.4; Tabelas 5.1 a 5.4",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "Não aparece no Quadro 5.1, só nas notas de fonte",
+   "termos": [
+    "MUNIC"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "Pesquisa Hábitos Culturais",
+   "orgao": "Fundação Itaú / Datafolha",
+   "tipo": "Pesquisa amostral",
+   "origem": "Pesquisa",
+   "detalhe": "Relatório publicado da pesquisa Hábitos Culturais",
+   "dados": "Atividades culturais presenciais por região, sexo, cor/raça, classe e escolaridade; percepção da oferta de equipamentos; motivos para não realizar atividades presenciais",
+   "periodo": "2023–2026 (percepção: 2025–2026)",
+   "ondeAparece": "Seção 5.4; Gráficos 5.23 a 5.36",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Amostra de 2.448 entrevistas",
+   "termos": [
+    "Hábitos Culturais"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "IDH municipal",
+   "orgao": "não informado no documento",
+   "tipo": "Indicador socioeconômico",
+   "origem": "Site / portal de dados",
+   "detalhe": "Atlas do Desenvolvimento Humano (PNUD), provável",
+   "dados": "IDH médio dos municípios com e sem equipamento cultural",
+   "periodo": "",
+   "ondeAparece": "Tabela 5.3",
+   "uso": "analise",
+   "statusDataCultura": "A confirmar",
+   "observacoes": "Fonte do IDH não está citada; a nota da tabela só lista as bases de equipamentos. Incluir a fonte (PNUD/Atlas)",
+   "termos": [
+    "IDH municipal"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "Censo Demográfico 2022",
+   "orgao": "IBGE",
+   "tipo": "Pesquisa estatística",
+   "origem": "API",
+   "detalhe": "API de Agregados do IBGE (SIDRA)",
+   "dados": "",
+   "periodo": "",
+   "ondeAparece": "",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Censo Demográfico"
+   ]
+  },
+  {
+   "eixo": 5,
+   "base": "Malha territorial Municipal",
+   "orgao": "IBGE",
+   "tipo": "Pesquisa estatística",
+   "origem": "API",
+   "detalhe": "",
+   "dados": "",
+   "periodo": "",
+   "ondeAparece": "",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Malha territorial Municipal"
+   ]
+  },
+  {
+   "eixo": 6,
+   "base": "RAIS – Vínculos",
+   "orgao": "MTE",
+   "tipo": "Registro administrativo",
+   "origem": "Site / portal de dados",
+   "detalhe": "Microdados do MTE no FTP do PDET",
+   "dados": "Vínculos ativos em 31/12 por CNAE subclasse, CBO, município, sexo, raça/cor, escolaridade, idade, deficiência, trabalho intermitente, natureza jurídica e tamanho do estabelecimento; remuneração média nominal e de dezembro, massa salarial (deflacionada)",
+   "periodo": "2016–2025",
+   "ondeAparece": "Seções 6.3 e 6.4; Gráficos 6.7, 6.11 a 6.26, 6.31 e 6.32",
+   "uso": "analise",
+   "statusDataCultura": "Bloqueada",
+   "observacoes": "Detalhe de variáveis conferido na Ficha de Metadados do repositório cultura-em-numeros-eixo-6",
+   "termos": [
+    "RAIS"
+   ]
+  },
+  {
+   "eixo": 6,
+   "base": "RAIS – Estabelecimentos",
+   "orgao": "MTE",
+   "tipo": "Registro administrativo",
+   "origem": "Site / portal de dados",
+   "detalhe": "Microdados do MTE no FTP do PDET",
+   "dados": "Estabelecimentos da economia criativa por natureza jurídica e porte; trabalhadores e média salarial por porte",
+   "periodo": "2025",
+   "ondeAparece": "Gráficos 6.27 a 6.29",
+   "uso": "analise",
+   "statusDataCultura": "Bloqueada",
+   "observacoes": "",
+   "termos": [
+    "RAIS"
+   ]
+  },
+  {
+   "eixo": 6,
+   "base": "Novo CAGED (CAGEDMOV, CAGEDFOR, CAGEDEXC)",
+   "orgao": "MTE",
+   "tipo": "Registro administrativo",
+   "origem": "Site / portal de dados",
+   "detalhe": "Microdados do MTE no FTP do PDET",
+   "dados": "Saldo de movimentações, fluxo e massa salarial, salário de admissão; índice de acompanhamento (IRCA, base dez/2024)",
+   "periodo": "2024–2026",
+   "ondeAparece": "Seção 6.2.3; Gráfico 6.30",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Caged"
+   ]
+  },
+  {
+   "eixo": 6,
+   "base": "SIIC/IBGE – Tabela 6.4 (Indicadores Culturais, PNAD Contínua)",
+   "orgao": "IBGE",
+   "tipo": "Pesquisa estatística",
+   "origem": "Site / portal de dados",
+   "detalhe": "Tabela publicada pelo IBGE (Indicadores Culturais, XLSX)",
+   "dados": "Ocupação formal e informal no setor cultural; taxas de informalidade por UF e capitais; participação da economia criativa no total de ocupados",
+   "periodo": "2015–2024",
+   "ondeAparece": "Seções 6.3 e 6.3.2; Gráficos 6.5, 6.6 e 6.8 a 6.10",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "SIIC"
+   ]
+  },
+  {
+   "eixo": 6,
+   "base": "IPCA",
+   "orgao": "IBGE",
+   "tipo": "Índice de preços",
+   "origem": "API",
+   "detalhe": "API SGS do Banco Central (série 433 – IPCA)",
+   "dados": "Deflação de salários e massa salarial",
+   "periodo": "série mensal",
+   "ondeAparece": "Gráficos 6.17 e 6.30",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "IPCA"
+   ]
+  },
+  {
+   "eixo": 6,
+   "base": "CNAE-IBGE (lista da economia criativa)",
+   "orgao": "IBGE (auxiliar do projeto)",
+   "tipo": "Classificação",
+   "origem": "Planilha",
+   "detalhe": "Arquivo auxiliar local (CNAE-ibge.xlsx)",
+   "dados": "CNAEs que definem a economia criativa e o domínio cultural de cada atividade",
+   "periodo": "",
+   "ondeAparece": "Todos os recortes da RAIS e do CAGED",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Arquivo auxiliar CNAE-ibge.xlsx",
+   "termos": []
+  },
+  {
+   "eixo": 6,
+   "base": "Tabela de municípios",
+   "orgao": "IBGE (auxiliar do projeto)",
+   "tipo": "Tabela de referência",
+   "origem": "Planilha",
+   "detalhe": "Arquivo auxiliar local (municipios.xlsx)",
+   "dados": "Código do município, UF, região e capital",
+   "periodo": "",
+   "ondeAparece": "Recortes territoriais",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida parcialmente",
+   "observacoes": "Arquivo auxiliar municipios.xlsx",
+   "termos": []
+  },
+  {
+   "eixo": 6,
+   "base": "REGIC – Regiões de Influência das Cidades",
+   "orgao": "IBGE",
+   "tipo": "Classificação territorial",
+   "origem": "Site / portal de dados",
+   "detalhe": "Planilhas do IBGE no geoftp",
+   "dados": "Hierarquia urbana dos municípios dos vínculos",
+   "periodo": "2018",
+   "ondeAparece": "Gráficos 6.31 e 6.32",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "REGIC"
+   ]
+  },
+  {
+   "eixo": 6,
+   "base": "PIB Criativo",
+   "orgao": "Firjan",
+   "tipo": "Estudo setorial",
+   "origem": "Documento",
+   "detalhe": "Estudo publicado pela Firjan",
+   "dados": "Participação da economia criativa no PIB e mercado de trabalho formal",
+   "periodo": "2004–2023",
+   "ondeAparece": "Seção 6.2; Gráficos 6.1 a 6.3",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Firjan"
+   ]
+  },
+  {
+   "eixo": 6,
+   "base": "Economia da Cultura e das Indústrias Criativas (ECIC)",
+   "orgao": "Observatório Itaú Cultural",
+   "tipo": "Estudo setorial",
+   "origem": "Documento",
+   "detalhe": "Estudo publicado pelo Observatório Itaú Cultural",
+   "dados": "PIB da ECIC pela ótica da renda",
+   "periodo": "2012–2020",
+   "ondeAparece": "Seção 6.2; Gráficos 6.1 a 6.3",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Itaú"
+   ]
+  },
+  {
+   "eixo": 6,
+   "base": "Athias e Hallak Neto (PAS, PIA, PNAD Contínua)",
+   "orgao": "IBGE (pesquisadores)",
+   "tipo": "Estudo acadêmico",
+   "origem": "Documento",
+   "detalhe": "Artigo publicado (Athias e Hallak Neto)",
+   "dados": "Valor adicionado da cultura e participação no PIB",
+   "periodo": "2013 e 2023",
+   "ondeAparece": "Seção 6.2; Gráficos 6.1 a 6.3",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Athias"
+   ]
+  },
+  {
+   "eixo": 6,
+   "base": "CEMPRE – Cadastro Central de Empresas",
+   "orgao": "IBGE",
+   "tipo": "Cadastro estatístico",
+   "origem": "API",
+   "detalhe": "IBGE – SIDRA",
+   "dados": "Distribuição das empresas da economia total por porte (comparação)",
+   "periodo": "2023",
+   "ondeAparece": "Texto da seção sobre estabelecimentos",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "CEMPRE"
+   ]
+  },
+  {
+   "eixo": 6,
+   "base": "UNCTAD",
+   "orgao": "ONU",
+   "tipo": "Estudo internacional",
+   "origem": "Documento",
+   "detalhe": "Publicações da UNCTAD",
+   "dados": "—",
+   "periodo": "",
+   "ondeAparece": "Quadro 6.1",
+   "uso": "citada",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Sem gráfico ou número no texto",
+   "termos": [
+    "UNCTAD"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Censo Demográfico 2022",
+   "orgao": "IBGE",
+   "tipo": "Pesquisa estatística",
+   "origem": "Pesquisa",
+   "detalhe": "IBGE – API SIDRA e malha de setores do Censo 2022",
+   "dados": "População indígena e quilombola dentro e fora de territórios regularizados; etnias; setores censitários e agrupamentos indígenas e quilombolas",
+   "periodo": "2022",
+   "ondeAparece": "Seção 7.2; Tabela 7.1; Gráficos 7.x de população",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida parcialmente",
+   "observacoes": "",
+   "termos": [
+    "Censo Demográfico"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Terras indígenas",
+   "orgao": "Funai",
+   "tipo": "Registro administrativo",
+   "origem": "Site / portal de dados",
+   "detalhe": "Geoserviço/site da Funai",
+   "dados": "Terras indígenas por fase de reconhecimento, mapa e homologações por ano",
+   "periodo": "1981–2025/2026",
+   "ondeAparece": "Figuras 7.1 e 7.2; Gráficos e Mapa 7.x",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Terras indígenas"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Territórios quilombolas",
+   "orgao": "Incra",
+   "tipo": "Registro administrativo",
+   "origem": "Site / portal de dados",
+   "detalhe": "Site do Incra",
+   "dados": "Territórios titulados ou em regularização, área por fase, titulações por ano",
+   "periodo": "1995–2025/2026",
+   "ondeAparece": "Figuras 7.3 a 7.5; Mapa 7.x",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Territórios quilombolas"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "SISFamílias",
+   "orgao": "ICMBio",
+   "tipo": "Registro administrativo",
+   "origem": "Sistema",
+   "detalhe": "Sistema SISFamílias (ICMBio)",
+   "dados": "Famílias em Unidades de Conservação federais (Flona, Resex, RDS) por UF",
+   "periodo": "até 2026",
+   "ondeAparece": "Figura 5; Gráfico 7.x",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Ano de referência a confirmar no texto",
+   "termos": [
+    "SISFamílias"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Conflitos no Campo",
+   "orgao": "Comissão Pastoral da Terra (CPT)",
+   "tipo": "Levantamento da sociedade civil",
+   "origem": "Documento",
+   "detalhe": "Relatório Conflitos no Campo (CPT)",
+   "dados": "Conflitos no campo e por água, violência por terra, por UF e categoria afetada",
+   "periodo": "10 anos acumulados",
+   "ondeAparece": "Gráficos e Mapas 7.x",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Conflitos no Campo"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Fundação Cultural Palmares",
+   "orgao": "FCP",
+   "tipo": "Registro administrativo",
+   "origem": "Planilha",
+   "detalhe": "Google Sheets publicado pela Fundação Palmares",
+   "dados": "Certificação de comunidades quilombolas; ações da FCP",
+   "periodo": "2004–2026",
+   "ondeAparece": "Seção 7.3",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Fundação Cultural Palmares"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Bens tombados, Bem Brasileiro e INDL",
+   "orgao": "Iphan",
+   "tipo": "Registro administrativo",
+   "origem": "API",
+   "detalhe": "Tainacan do Iphan (Bem Brasileiro e INDL) e planilha de tombamento",
+   "dados": "Bens materiais tombados de povos e comunidades tradicionais; bens imateriais com etiqueta temática PCT; línguas inventariadas",
+   "periodo": "até 2026",
+   "ondeAparece": "Figuras 7.8 e 7.9",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida parcialmente",
+   "observacoes": "",
+   "termos": [
+    "Bem Brasileiro"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Painel Monitora MinC",
+   "orgao": "MinC",
+   "tipo": "Painel de monitoramento",
+   "origem": "Sistema",
+   "detalhe": "Painel Monitora MinC",
+   "dados": "Ações da Fundação Cultural Palmares por tipo, beneficiários",
+   "periodo": "desde 2023",
+   "ondeAparece": "Figura 7.10",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "Painel Monitora MinC"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Censo Escolar",
+   "orgao": "Inep",
+   "tipo": "Registro administrativo",
+   "origem": "Pesquisa",
+   "detalhe": "Microdados do INEP",
+   "dados": "Escolas indígenas e línguas indígenas de ensino",
+   "periodo": "2025",
+   "ondeAparece": "Figura 7.12",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida parcialmente",
+   "observacoes": "",
+   "termos": [
+    "Censo Escolar"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Cadastro Nacional de Museus",
+   "orgao": "Ibram",
+   "tipo": "Registro administrativo",
+   "origem": "API",
+   "detalhe": "Repositório Tainacan do Ibram (API REST)",
+   "dados": "Museus voltados a povos e comunidades tradicionais por UF, temática e grupo representado",
+   "periodo": "2026",
+   "ondeAparece": "Tabela 7.u; Figuras 7.u",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Cadastro Nacional de Museus"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "SALIC",
+   "orgao": "MinC",
+   "tipo": "Registro administrativo",
+   "origem": "Sistema",
+   "detalhe": "SALIC – banco SQL Server do MinC",
+   "dados": "Proponentes da Lei Rouanet geolocalizados em setores censitários (agrupamentos indígenas e quilombolas)",
+   "periodo": "2006–2025",
+   "ondeAparece": "Tópico 7.3.1.1",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "SALIC"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Lei Paulo Gustavo (Boletim SNIIC Pesquisa nº 4)",
+   "orgao": "MinC/SNIIC",
+   "tipo": "Pesquisa sobre base administrativa",
+   "origem": "Planilha",
+   "detalhe": "Planilhas da LPG no Transferegov",
+   "dados": "Recursos e agentes contemplados em territórios tradicionais x total",
+   "periodo": "2023–2024",
+   "ondeAparece": "Tabela 7.z",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "Referência marcada como \"ajeitar a ref\" no documento",
+   "termos": [
+    "Lei Paulo Gustavo"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Política Nacional Aldir Blanc – Ciclo 1 (via BB Gestão Ágil, Receita Federal, CadÚnico, RAIS, setores censitários)",
+   "orgao": "MinC/SNIIC",
+   "tipo": "Pesquisa sobre base administrativa",
+   "origem": "API",
+   "detalhe": "BB Gestão Ágil (API), Transferegov e bases de beneficiários",
+   "dados": "Editais específicos por grupo de ação afirmativa; reserva de vagas e orçamento para indígenas nas UFs e capitais; recursos e agentes em territórios tradicionais",
+   "periodo": "2023–2024",
+   "ondeAparece": "Tópico 7.3.1.3; Figuras 7.y; Tabela 7.z",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida",
+   "observacoes": "",
+   "termos": [
+    "Aldir Blanc"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "Mapas da Cultura / Cadastro Nacional de Pontos e Pontões de Cultura",
+   "orgao": "MinC",
+   "tipo": "Registro administrativo",
+   "origem": "Sistema",
+   "detalhe": "Banco do Mapas Culturais (PostgreSQL, lido via Trino)",
+   "dados": "Pontos e Pontões com área de atuação ou ação estruturante ligada a povos indígenas, quilombolas e tradicionais",
+   "periodo": "2026",
+   "ondeAparece": "Figuras 7. e 7.z; seção de risco climático",
+   "uso": "analise",
+   "statusDataCultura": "Ingerida parcialmente",
+   "observacoes": "Fonte de uma figura aparece como \"pesquisa (x)\": completar",
+   "termos": [
+    "Pontos e Pontões"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "PPA 2024–2027 (SIOP – Espelho do Programa 5838)",
+   "orgao": "MPO / Funai",
+   "tipo": "Registro administrativo",
+   "origem": "Planilha",
+   "detalhe": "Planilha enviada pela Funai (extraída do SIOP)",
+   "dados": "Entregas e indicadores da agenda transversal de povos indígenas",
+   "periodo": "2024–out/2026",
+   "ondeAparece": "Tópico 7.3.1.5; Figuras x (3 eixos)",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Dados enviados pela Funai ao MinC",
+   "termos": [
+    "SIOP"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "AdaptaBrasil",
+   "orgao": "MCTI",
+   "tipo": "Índice de risco climático",
+   "origem": "Site / portal de dados",
+   "detalhe": "Plataforma AdaptaBrasil (MCTI)",
+   "dados": "Risco alto/muito alto de deslizamentos, inundações e estresse hídrico por município, cruzado com patrimônio material, equipamentos e Pontos de Cultura",
+   "periodo": "",
+   "ondeAparece": "Seção de adaptação climática; Figuras de risco (7.14 e demais)",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Integração pelo código IBGE do município",
+   "termos": [
+    "AdaptaBrasil"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "MUNIC 2025",
+   "orgao": "IBGE",
+   "tipo": "Pesquisa estatística",
+   "origem": "Pesquisa",
+   "detalhe": "IBGE – MUNIC 2025",
+   "dados": "Municípios que relataram eventos climáticos extremos",
+   "periodo": "2021–2024",
+   "ondeAparece": "Texto da seção climática",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "",
+   "termos": [
+    "MUNIC 2025"
+   ]
+  },
+  {
+   "eixo": 7,
+   "base": "SIRENE e SEEG",
+   "orgao": "MCTI / Observatório do Clima",
+   "tipo": "Inventário de emissões",
+   "origem": "Site / portal de dados",
+   "detalhe": "Plataformas SIRENE (MCTI) e SEEG (Observatório do Clima)",
+   "dados": "Emissões de gases de efeito estufa (discussão de disponibilidade)",
+   "periodo": "",
+   "ondeAparece": "Quadro 7.1; texto sobre emissões",
+   "uso": "citada",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Não há inventário de emissões do setor cultural",
+   "termos": [
+    "SIRENE e SEEG"
+   ]
+  },
+  {
+   "eixo": 8,
+   "base": "Pesquisa Hábitos Culturais (7ª edição)",
+   "orgao": "Fundação Itaú / Datafolha",
+   "tipo": "Pesquisa amostral",
+   "origem": "Pesquisa",
+   "detalhe": "Relatório publicado da pesquisa Hábitos Culturais",
+   "dados": "Participação cultural online x presencial; streaming x cinema; práticas culturais digitais; serviços de vídeo sob demanda usados (tabela P19)",
+   "periodo": "2024–2026",
+   "ondeAparece": "Seção 8.2; Gráficos 8.2 a 8.4",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Eixo em rascunho: Quadro 8.1 sem fontes preenchidas",
+   "termos": [
+    "Hábitos Culturais"
+   ]
+  },
+  {
+   "eixo": 8,
+   "base": "TIC Domicílios",
+   "orgao": "Cetic.br/NIC.br",
+   "tipo": "Pesquisa amostral",
+   "origem": "Pesquisa",
+   "detalhe": "Tabelas publicadas pelo Cetic.br",
+   "dados": "Uso da internet (2015–2025); plataformas para ouvir música e ver vídeos",
+   "periodo": "2015–2025",
+   "ondeAparece": "Seção 8.2; Gráficos 8.1 e 8.7",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Eixo em rascunho",
+   "termos": [
+    "TIC Domicílios"
+   ]
+  },
+  {
+   "eixo": 8,
+   "base": "Panorama do mercado de VoD (Anexos I e III)",
+   "orgao": "Ancine",
+   "tipo": "Estudo setorial",
+   "origem": "Documento",
+   "detalhe": "Publicação Panorama VoD (PDF, Ancine/OCA)",
+   "dados": "Plataformas de vídeo sob demanda (Tela Brasil e outras)",
+   "periodo": "2025",
+   "ondeAparece": "Seção 8.4",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Eixo em rascunho",
+   "termos": [
+    "Panorama do mercado de VoD"
+   ]
+  },
+  {
+   "eixo": 8,
+   "base": "MEC Livros (Agência Gov / Agência Brasil)",
+   "orgao": "MEC",
+   "tipo": "Notícia oficial",
+   "origem": "Documento",
+   "detalhe": "Notícias oficiais (Agência Gov/Agência Brasil)",
+   "dados": "Usuários e empréstimos desde o lançamento",
+   "periodo": "abr–set/2026",
+   "ondeAparece": "Gráfico 8.16",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Eixo em rascunho",
+   "termos": [
+    "MEC Livros"
+   ]
+  },
+  {
+   "eixo": 8,
+   "base": "Brasiliana Museus (API Tainacan)",
+   "orgao": "Ibram",
+   "tipo": "Registro administrativo",
+   "origem": "API",
+   "detalhe": "API do Tainacan da Brasiliana Museus",
+   "dados": "Itens de acervo publicados por instituição",
+   "periodo": "consulta em 28/10/2026",
+   "ondeAparece": "Gráfico 8.17",
+   "uso": "analise",
+   "statusDataCultura": "Não ingerida",
+   "observacoes": "Eixo em rascunho",
+   "termos": [
+    "Brasiliana Museus"
+   ]
+  }
+ ]
+}

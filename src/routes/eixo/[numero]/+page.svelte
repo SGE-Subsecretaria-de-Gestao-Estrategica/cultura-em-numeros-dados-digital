@@ -114,7 +114,7 @@
 	<Glossario termos={eixo.glossario} />
 
 	<footer class="rodape">
-		<p><strong>Fontes:</strong> {eixo.fontes}</p>
+		<p><strong>Fontes:</strong> {eixo.fontes} <a href="/bases?eixo={eixo.numero}">Ver as bases de dados do eixo</a></p>
 		<p>Cultura em Números 2026 · SNIIC</p>
 	</footer>
 </div>
@@ -481,6 +481,11 @@
 		background: var(--eixo-primary);
 		color: var(--eixo-ink);
 		text-decoration: none;
+	}
+
+	.rodape a {
+		color: inherit;
+		font-weight: 700;
 	}
 
 	.rodape {

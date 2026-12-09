@@ -1,27 +1,27 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): participação de cada modalidade nas vagas de Arte e Cultura (Censo da Educação Superior/INEP).",
+ "status": "oficial",
+ "nota": "Tabela 4.23 do Eixo 4 (Censo da Educação Superior/Inep): participação de cada modalidade nas vagas.",
  "props": {
   "data": [
    {
     "scope": "grupo",
     "category": "Presencial",
-    "share": 0.29
+    "share": 0.2944
    },
    {
     "scope": "grupo",
     "category": "A distância",
-    "share": 0.71
+    "share": 0.7056
    },
    {
     "scope": "referencia",
     "category": "Presencial",
-    "share": 0.96
+    "share": 0.9598
    },
    {
     "scope": "referencia",
     "category": "A distância",
-    "share": 0.04
+    "share": 0.0402
    }
   ]
  }

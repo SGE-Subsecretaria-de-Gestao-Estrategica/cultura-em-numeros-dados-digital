@@ -301,7 +301,7 @@ export const eixo4: EixoConfig = {
 						{
 							etapa: 0,
 							texto:
-								'Em 2015, eram cerca de **382 mil** vagas de graduação em Arte e Cultura. A oferta cresceu ano a ano até passar de **1,3 milhão** em 2023.'
+								'Em 2015, eram cerca de **382 mil** vagas de graduação em Arte e Cultura. A oferta cresceu ano a ano até chegar a **1,27 milhão** em 2023.'
 						},
 						{
 							etapa: 1,

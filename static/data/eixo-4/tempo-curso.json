@@ -1,15 +1,15 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): mediana do tempo de deslocamento, em minutos, dos municípios da UF ao curso de Arte e Cultura mais próximo (INEP 2024, REGIC/IBGE). O DF, com um só município, fica de fora.",
+ "status": "oficial",
+ "nota": "Tabela 4.20 do Eixo 4 (Censo da Educação Superior/Inep 2024; REGIC/IBGE): mediana, em minutos. O DF, com um só município, fica de fora.",
  "props": {
   "values": [
    {
     "uf": "AC",
-    "value": 227
+    "value": 226.5
    },
    {
     "uf": "AP",
-    "value": 221
+    "value": 220.5
    },
    {
     "uf": "AM",
@@ -21,7 +21,7 @@
    },
    {
     "uf": "RO",
-    "value": 90
+    "value": 89.5
    },
    {
     "uf": "RR",
@@ -33,7 +33,7 @@
    },
    {
     "uf": "AL",
-    "value": 55
+    "value": 54.5
    },
    {
     "uf": "BA",
@@ -41,7 +41,7 @@
    },
    {
     "uf": "CE",
-    "value": 61
+    "value": 60.5
    },
    {
     "uf": "MA",
@@ -53,11 +53,11 @@
    },
    {
     "uf": "PE",
-    "value": 53
+    "value": 52.5
    },
    {
     "uf": "PI",
-    "value": 95
+    "value": 94.5
    },
    {
     "uf": "RN",
@@ -69,7 +69,7 @@
    },
    {
     "uf": "ES",
-    "value": 56
+    "value": 55.5
    },
    {
     "uf": "MG",
