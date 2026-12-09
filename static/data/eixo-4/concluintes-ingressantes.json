@@ -1,107 +1,107 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): concluintes a cada 100 ingressantes no mesmo ano (Censo da Educação Superior/INEP).",
+ "status": "oficial",
+ "nota": "Tabela 4.24 do Eixo 4 (Censo da Educação Superior/Inep): concluintes por ingressante no mesmo ano.",
  "props": {
   "data": [
    {
     "group": "Arte e Cultura",
     "year": 2015,
-    "value": 0.35
+    "value": 0.3548
    },
    {
     "group": "Arte e Cultura",
     "year": 2016,
-    "value": 0.41
+    "value": 0.4083
    },
    {
     "group": "Arte e Cultura",
     "year": 2017,
-    "value": 0.43
+    "value": 0.4327
    },
    {
     "group": "Arte e Cultura",
     "year": 2018,
-    "value": 0.47
+    "value": 0.467
    },
    {
     "group": "Arte e Cultura",
     "year": 2019,
-    "value": 0.44
+    "value": 0.4371
    },
    {
     "group": "Arte e Cultura",
     "year": 2020,
-    "value": 0.39
+    "value": 0.3903
    },
    {
     "group": "Arte e Cultura",
     "year": 2021,
-    "value": 0.33
+    "value": 0.3338
    },
    {
     "group": "Arte e Cultura",
     "year": 2022,
-    "value": 0.3
+    "value": 0.3009
    },
    {
     "group": "Arte e Cultura",
     "year": 2023,
-    "value": 0.32
+    "value": 0.3193
    },
    {
     "group": "Arte e Cultura",
     "year": 2024,
-    "value": 0.31
+    "value": 0.3104
    },
    {
     "group": "Total da educação superior",
     "year": 2015,
-    "value": 0.39
+    "value": 0.3943
    },
    {
     "group": "Total da educação superior",
     "year": 2016,
-    "value": 0.39
+    "value": 0.3921
    },
    {
     "group": "Total da educação superior",
     "year": 2017,
-    "value": 0.37
+    "value": 0.3722
    },
    {
     "group": "Total da educação superior",
     "year": 2018,
-    "value": 0.37
+    "value": 0.367
    },
    {
     "group": "Total da educação superior",
     "year": 2019,
-    "value": 0.34
+    "value": 0.3441
    },
    {
     "group": "Total da educação superior",
     "year": 2020,
-    "value": 0.34
+    "value": 0.3396
    },
    {
     "group": "Total da educação superior",
     "year": 2021,
-    "value": 0.34
+    "value": 0.3361
    },
    {
     "group": "Total da educação superior",
     "year": 2022,
-    "value": 0.27
+    "value": 0.2707
    },
    {
     "group": "Total da educação superior",
     "year": 2023,
-    "value": 0.28
+    "value": 0.2753
    },
    {
     "group": "Total da educação superior",
     "year": 2024,
-    "value": 0.27
+    "value": 0.2662
    }
   ]
  }

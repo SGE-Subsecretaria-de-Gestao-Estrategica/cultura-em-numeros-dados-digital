@@ -1,57 +1,57 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): docentes do Fundamental e Médio por cor ou raça (Censo Escolar 2023); cerca de um quarto não declarado.",
+ "status": "oficial",
+ "nota": "Tabela 4.13 do Eixo 4 (Censo Escolar/Inep 2023, via Sedap+).",
  "props": {
   "data": [
    {
     "scope": "grupo",
     "category": "Preta ou parda",
-    "share": 0.38
+    "share": 0.3765
    },
    {
     "scope": "referencia",
     "category": "Preta ou parda",
-    "share": 0.33
+    "share": 0.3295
    },
    {
     "scope": "grupo",
     "category": "Branca",
-    "share": 0.34
+    "share": 0.3401
    },
    {
     "scope": "referencia",
     "category": "Branca",
-    "share": 0.41
-   },
-   {
-    "scope": "grupo",
-    "category": "Indígena",
-    "share": 0.01
-   },
-   {
-    "scope": "referencia",
-    "category": "Indígena",
-    "share": 0.01
-   },
-   {
-    "scope": "grupo",
-    "category": "Amarela",
-    "share": 0.01
-   },
-   {
-    "scope": "referencia",
-    "category": "Amarela",
-    "share": 0.01
+    "share": 0.4125
    },
    {
     "scope": "grupo",
     "category": "Não declarada",
-    "share": 0.26
+    "share": 0.2591
    },
    {
     "scope": "referencia",
     "category": "Não declarada",
-    "share": 0.24
+    "share": 0.2409
+   },
+   {
+    "scope": "grupo",
+    "category": "Indígena",
+    "share": 0.0137
+   },
+   {
+    "scope": "referencia",
+    "category": "Indígena",
+    "share": 0.0082
+   },
+   {
+    "scope": "grupo",
+    "category": "Amarela",
+    "share": 0.0106
+   },
+   {
+    "scope": "referencia",
+    "category": "Amarela",
+    "share": 0.0089
    }
   ]
  }

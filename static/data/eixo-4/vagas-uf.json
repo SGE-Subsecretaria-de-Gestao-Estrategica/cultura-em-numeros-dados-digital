@@ -1,115 +1,115 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): vagas em Arte e Cultura, em % do total de vagas de graduação da UF (2024).",
+ "status": "oficial",
+ "nota": "Tabela 4.19 do Eixo 4 (Censo da Educação Superior/Inep 2024).",
  "props": {
   "values": [
    {
     "uf": "DF",
-    "value": 5
+    "value": 5.3
    },
    {
     "uf": "GO",
-    "value": 5
+    "value": 5.1
    },
    {
     "uf": "MS",
-    "value": 5
+    "value": 4.5
    },
    {
     "uf": "MT",
-    "value": 3
+    "value": 3.3
    },
    {
     "uf": "AL",
-    "value": 4
+    "value": 4.3
    },
    {
     "uf": "BA",
-    "value": 4
+    "value": 4.2
    },
    {
     "uf": "CE",
-    "value": 7
+    "value": 7.1
    },
    {
     "uf": "MA",
-    "value": 4
+    "value": 3.8
    },
    {
     "uf": "PB",
-    "value": 5
+    "value": 5.3
    },
    {
     "uf": "PE",
-    "value": 7
+    "value": 6.9
    },
    {
     "uf": "PI",
-    "value": 5
+    "value": 5.3
    },
    {
     "uf": "RN",
-    "value": 3
+    "value": 3.3
    },
    {
     "uf": "SE",
-    "value": 4
+    "value": 3.7
    },
    {
     "uf": "AC",
-    "value": 6
+    "value": 5.6
    },
    {
     "uf": "AM",
-    "value": 7
+    "value": 7.3
    },
    {
     "uf": "AP",
-    "value": 5
+    "value": 5.4
    },
    {
     "uf": "PA",
-    "value": 5
+    "value": 4.8
    },
    {
     "uf": "RO",
-    "value": 5
+    "value": 5.5
    },
    {
     "uf": "RR",
-    "value": 11
+    "value": 10.9
    },
    {
     "uf": "TO",
-    "value": 3
+    "value": 2.7
    },
    {
     "uf": "ES",
-    "value": 5
+    "value": 4.7
    },
    {
     "uf": "MG",
-    "value": 4
+    "value": 4.3
    },
    {
     "uf": "RJ",
-    "value": 4
+    "value": 4.4
    },
    {
     "uf": "SP",
-    "value": 4
+    "value": 4.1
    },
    {
     "uf": "PR",
-    "value": 5
+    "value": 4.7
    },
    {
     "uf": "RS",
-    "value": 7
+    "value": 6.6
    },
    {
     "uf": "SC",
-    "value": 6
+    "value": 6.2
    }
   ],
   "breaks": [

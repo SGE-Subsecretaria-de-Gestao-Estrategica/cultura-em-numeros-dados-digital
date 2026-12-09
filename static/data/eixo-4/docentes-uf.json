@@ -1,35 +1,35 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): registros de docentes em turmas de Artes, em % das funções docentes ativas (Censo Escolar 2025).",
+ "status": "oficial",
+ "nota": "Tabela 4.15 do Eixo 4 (Censo Escolar/Inep 2025).",
  "props": {
   "values": [
    {
     "uf": "RO",
-    "value": 35
+    "value": 35.1
    },
    {
     "uf": "AC",
-    "value": 43
+    "value": 42.6
    },
    {
     "uf": "AM",
-    "value": 32
+    "value": 32.4
    },
    {
     "uf": "RR",
-    "value": 24
+    "value": 24.2
    },
    {
     "uf": "PA",
-    "value": 30
+    "value": 30.2
    },
    {
     "uf": "AP",
-    "value": 33
+    "value": 32.8
    },
    {
     "uf": "TO",
-    "value": 29
+    "value": 29.1
    },
    {
     "uf": "MA",
@@ -37,79 +37,79 @@
    },
    {
     "uf": "PI",
-    "value": 26
+    "value": 26.5
    },
    {
     "uf": "CE",
-    "value": 27
+    "value": 26.9
    },
    {
     "uf": "RN",
-    "value": 26
+    "value": 26.2
    },
    {
     "uf": "PB",
-    "value": 29
+    "value": 29.2
    },
    {
     "uf": "PE",
-    "value": 37
+    "value": 37.2
    },
    {
     "uf": "AL",
-    "value": 31
+    "value": 31.4
    },
    {
     "uf": "SE",
-    "value": 31
+    "value": 31.1
    },
    {
     "uf": "BA",
-    "value": 30
+    "value": 29.6
    },
    {
     "uf": "MG",
-    "value": 20
+    "value": 20.5
    },
    {
     "uf": "ES",
-    "value": 9
+    "value": 8.8
    },
    {
     "uf": "RJ",
-    "value": 15
+    "value": 15.4
    },
    {
     "uf": "SP",
-    "value": 11
+    "value": 10.7
    },
    {
     "uf": "PR",
-    "value": 11
+    "value": 11.3
    },
    {
     "uf": "SC",
-    "value": 20
+    "value": 19.5
    },
    {
     "uf": "RS",
-    "value": 22
+    "value": 22.5
    },
    {
     "uf": "MS",
-    "value": 9
+    "value": 9.3
    },
    {
     "uf": "MT",
-    "value": 31
+    "value": 31.2
    },
    {
     "uf": "GO",
-    "value": 33
+    "value": 32.5
    },
    {
     "uf": "DF",
-    "value": 28
+    "value": 27.7
    }
   ],
   "breaks": [

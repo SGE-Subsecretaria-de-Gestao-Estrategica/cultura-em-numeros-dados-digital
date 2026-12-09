@@ -232,3 +232,6 @@ node_modules
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .DS_Store
+
+# Arquivos diagramados do Affinity (originais dos cadernos), mantidos fora do repositório
+/Arquivos affinity/

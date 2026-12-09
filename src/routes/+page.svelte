@@ -213,6 +213,7 @@
 				cidadãos encontram a informação de que precisam para planejar, decidir e acompanhar as políticas
 				culturais.
 			</p>
+			<a class="chamada-bases" href="/bases">Conhecer as bases de dados de cada eixo</a>
 		</div>
 	</section>
 
@@ -344,6 +345,23 @@
 	.chamada:hover,
 	.chamada:focus-visible {
 		background: var(--paper);
+	}
+
+	/* Na seção de fontes, sobre o fundo claro da página. */
+	.chamada-bases {
+		display: inline-block;
+		margin-top: 0.5rem;
+		padding: 0.7rem 1.25rem;
+		border-radius: 999px;
+		background: var(--eixo-primary);
+		color: var(--eixo-ink);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.chamada-bases:hover,
+	.chamada-bases:focus-visible {
+		text-decoration: underline;
 	}
 
 	/* Sobre a publicação */

@@ -1,6 +1,6 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): % das escolas de Ensino Fundamental ou Médio com turmas de Artes, por recorte (Censo Escolar 2025).",
+ "status": "oficial",
+ "nota": "Tabelas 4.2 a 4.5 do Eixo 4 (Censo Escolar/Inep 2025). Brasil: 98.8%.",
  "props": {
   "data": [
    {
@@ -26,7 +26,7 @@
    {
     "group": "Etapa",
     "label": "Ensino Fundamental",
-    "value": 99.0
+    "value": 99
    },
    {
     "group": "Etapa",

@@ -1,63 +1,63 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): % dos docentes que lecionam Artes no Fundamental e Médio com formação específica (Censo Escolar 2023). Brasil: 8,2%.",
+ "status": "oficial",
+ "nota": "Tabela 4.12 do Eixo 4 (Censo Escolar/Inep 2023, via Sedap+). Brasil: 8,2%.",
  "props": {
   "values": [
    {
     "uf": "RO",
-    "value": 1
+    "value": 1.2
    },
    {
     "uf": "AC",
-    "value": 2
+    "value": 2.2
    },
    {
     "uf": "AM",
-    "value": 3
+    "value": 3.5
    },
    {
     "uf": "RR",
-    "value": 4
+    "value": 3.9
    },
    {
     "uf": "PA",
-    "value": 5
+    "value": 4.6
    },
    {
     "uf": "AP",
-    "value": 8
+    "value": 8.3
    },
    {
     "uf": "TO",
-    "value": 2
+    "value": 1.5
    },
    {
     "uf": "MA",
-    "value": 2
+    "value": 1.9
    },
    {
     "uf": "PI",
-    "value": 2
+    "value": 2.1
    },
    {
     "uf": "CE",
-    "value": 1
+    "value": 1.5
    },
    {
     "uf": "RN",
-    "value": 4
+    "value": 3.5
    },
    {
     "uf": "PB",
-    "value": 3
+    "value": 2.8
    },
    {
     "uf": "PE",
-    "value": 2
+    "value": 1.7
    },
    {
     "uf": "AL",
-    "value": 3
+    "value": 2.8
    },
    {
     "uf": "SE",
@@ -65,51 +65,51 @@
    },
    {
     "uf": "BA",
-    "value": 3
+    "value": 2.6
    },
    {
     "uf": "MG",
-    "value": 6
+    "value": 5.9
    },
    {
     "uf": "ES",
-    "value": 28
+    "value": 27.5
    },
    {
     "uf": "RJ",
-    "value": 9
+    "value": 9.4
    },
    {
     "uf": "SP",
-    "value": 31
+    "value": 30.7
    },
    {
     "uf": "PR",
-    "value": 19
+    "value": 19.2
    },
    {
     "uf": "SC",
-    "value": 18
+    "value": 17.8
    },
    {
     "uf": "RS",
-    "value": 8
+    "value": 7.7
    },
    {
     "uf": "MS",
-    "value": 34
+    "value": 33.6
    },
    {
     "uf": "MT",
-    "value": 3
+    "value": 3.2
    },
    {
     "uf": "GO",
-    "value": 2
+    "value": 1.9
    },
    {
     "uf": "DF",
-    "value": 7
+    "value": 6.7
    }
   ],
   "breaks": [

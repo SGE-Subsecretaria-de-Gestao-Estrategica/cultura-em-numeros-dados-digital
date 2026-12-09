@@ -1,8 +1,18 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): % de falantes fluentes entre crianças (antes) e idosos (depois), INDL/Iphan.",
+ "status": "oficial",
+ "nota": "Gráfico 3.22 do Eixo 3 (Iphan, INDL): % de falantes fluentes entre crianças (antes) e idosos (depois).",
  "props": {
   "data": [
+   {
+    "label": "Oro Win",
+    "before": 0,
+    "after": 44.4
+   },
+   {
+    "label": "Sakurabiat",
+    "before": 0,
+    "after": 66.7
+   },
    {
     "label": "Kawahiba dos Karipuna",
     "before": 0,
@@ -15,7 +25,7 @@
    },
    {
     "label": "Asuriní do Trocará",
-    "before": 7,
+    "before": 6.6,
     "after": 100
    },
    {
@@ -24,19 +34,39 @@
     "after": 100
    },
    {
+    "label": "Kwazá",
+    "before": 30.8,
+    "after": 0
+   },
+   {
+    "label": "Karo",
+    "before": 57.4,
+    "after": 78.3
+   },
+   {
+    "label": "Karitiana",
+    "before": 82.5,
+    "after": 94.4
+   },
+   {
+    "label": "Wari’",
+    "before": 87.6,
+    "after": 97.4
+   },
+   {
     "label": "Paiter",
-    "before": 97,
+    "before": 97.2,
     "after": 100
    },
    {
     "label": "Nahukwa",
-    "before": 67,
-    "after": 100
+    "before": 100,
+    "after": 66.7
    },
    {
     "label": "Kuikuro",
-    "before": 96,
-    "after": 100
+    "before": 100,
+    "after": 95.7
    },
    {
     "label": "Kalapalo",
@@ -47,36 +77,6 @@
     "label": "Matipu",
     "before": 100,
     "after": 100
-   },
-   {
-    "label": "Wari’",
-    "before": 88,
-    "after": 97
-   },
-   {
-    "label": "Karitiana",
-    "before": 83,
-    "after": 94
-   },
-   {
-    "label": "Karo",
-    "before": 57,
-    "after": 78
-   },
-   {
-    "label": "Sakurabiat",
-    "before": 0,
-    "after": 67
-   },
-   {
-    "label": "Oro Win",
-    "before": 0,
-    "after": 44
-   },
-   {
-    "label": "Kwazá",
-    "before": 0,
-    "after": 31
    }
   ]
  }

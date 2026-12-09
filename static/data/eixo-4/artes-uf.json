@@ -1,6 +1,6 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): % das escolas de Ensino Fundamental ou Médio com turmas do componente de Artes (Censo Escolar 2025).",
+ "status": "oficial",
+ "nota": "Tabela 4.1 do Eixo 4 (Censo Escolar/Inep 2025).",
  "props": {
   "values": [
    {
@@ -93,11 +93,11 @@
    },
    {
     "uf": "PB",
-    "value": 98.0
+    "value": 98
    },
    {
     "uf": "BA",
-    "value": 98.0
+    "value": 98
    },
    {
     "uf": "MT",
@@ -109,7 +109,7 @@
    },
    {
     "uf": "RJ",
-    "value": 96.0
+    "value": 96
    }
   ],
   "breaks": [

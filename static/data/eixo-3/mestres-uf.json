@@ -1,6 +1,6 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 3 (Cultura em Números 2026): premiados de 2007 a 2023 por 100 mil habitantes (Censo 2022). Média nacional: 0,41.",
+ "status": "oficial",
+ "nota": "Gráfico 3.3 do Eixo 3 (Rede de Mestres; Censo Demográfico 2022). Média nacional: 0,41.",
  "props": {
   "values": [
    {
@@ -17,7 +17,7 @@
    },
    {
     "uf": "SE",
-    "value": 1.0
+    "value": 1
    },
    {
     "uf": "DF",

@@ -83,8 +83,12 @@ src/
       PainelGrafico.svelte  filtros, gráfico e tabela de um conjunto no painel
       SecaoGrafico.svelte   liga configuração, dados e etapas; mostra "dados pendentes"
     format.ts               formatadores pt-BR
+  lib/bases/
+    bases.json              cópia da planilha de bases de dados por eixo
+    index.ts                tipos e ligação de cada base aos gráficos do site
   routes/
     +page.svelte            índice dos eixos
+    bases/                  bases de dados de cada eixo (/bases?eixo=<n>)
     eixo/[numero]/          página de cada eixo (narrativa)
     eixo/[numero]/painel/   painel de dados do eixo
 static/data/eixo-<n>/*.json dados de cada gráfico
@@ -219,13 +223,36 @@ Ao atualizar os dados, confira os números citados nos textos de
 
 ### Eixos 3 e 4: de onde vêm os dados
 
-Ainda não há repositório de dados desses eixos. Os JSON de
-`static/data/eixo-3/` e `static/data/eixo-4/` foram transcritos dos arquivos
-diagramados (`eixo-03-single.af` e `eixo-04-single.af`, exportados em PDF) e
-saem com `status: "transcrito-pdf"`. Alguns valores do impresso vêm
-arredondados (as vagas de 2015 a 2023 do Eixo 4, por exemplo); a `nota` de
-cada arquivo diz a fonte e o recorte. Troque-os pelas tabelas oficiais quando
-os repositórios dos eixos existirem.
+Os JSON são gerados das tabelas dos repositórios de cada eixo. Com os
+repositórios lado a lado:
+
+```bash
+npm run dados:eixo-3   # lê ../cultura-em-numeros-eixo-3/analytics/reports/capitulo-3/graficos
+npm run dados:eixo-4   # lê ../cultura-em-numeros-eixo-4/analytics/outputs/csv
+```
+
+Os scripts só reescrevem os dados: as classes dos mapas (`breaks`) ficam como
+estão no JSON. No Eixo 3, os cinco gráficos de museus (`museus-*`) ainda não
+têm tabela no repositório e seguem transcritos do arquivo diagramado
+(`transcrito-pdf`).
+
+Ao atualizar os dados, confira os números citados nos textos de
+`src/lib/eixos/eixo-3/index.ts` e `eixo-4/index.ts`: eles não são recalculados.
+
+## Bases de dados
+
+A página `/bases` lista as bases usadas em cada eixo, com o órgão produtor, o
+que foi extraído, onde aparece no caderno, a situação no DataCultura e os
+gráficos do site que usam cada uma. O rodapé de cada eixo leva a ela já
+filtrada (`/bases?eixo=<n>`).
+
+Os dados são uma cópia de `src/lib/bases/bases.json` da planilha
+[Bases_Cultura_em_Numeros_por_eixo](https://docs.google.com/spreadsheets/d/1tXLy-j3Q4BNbWpfztX6U7R8Hg1LeBKrYtJsHNquQ83s)
+(aba "Bases por eixo"), feita em 9/12/2026. A planilha ainda não tem o Eixo 2.
+Para atualizar, troque as linhas de `bases` no JSON e mantenha o campo
+`termos` de cada base: são os nomes com que ela aparece na nota de fonte
+(`source`) dos gráficos, e é por eles que a página liga a base aos gráficos do
+mesmo eixo.
 
 ## Novo eixo
 

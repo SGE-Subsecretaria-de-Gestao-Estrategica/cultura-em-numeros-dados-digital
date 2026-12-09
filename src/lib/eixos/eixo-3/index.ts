@@ -360,7 +360,7 @@ export const eixo3: EixoConfig = {
 						},
 						{
 							etapa: 1,
-							destaque: '2010',
+							destaque: '2010–19',
 							texto:
 								'Quase dois terços dos tombamentos vieram até 1969. A década de 2010 teve **166**, mas 63 deles vieram de um único processo, o dos bens da imigração em Santa Catarina, inscritos em 2015.'
 						}
@@ -462,7 +462,7 @@ export const eixo3: EixoConfig = {
 						{
 							etapa: 1,
 							texto:
-								'Entre os idosos, quase todas as línguas inventariadas ainda têm falantes fluentes. A diferença está nas crianças: quando elas deixam de aprender a língua, a perda passa a ser questão de tempo.'
+								'Na maior parte das línguas inventariadas, os idosos ainda falam com fluência. A diferença está nas crianças: quando elas deixam de aprender a língua, a perda passa a ser questão de tempo.'
 						},
 						{
 							etapa: 2,

@@ -1,32 +1,32 @@
 {
- "status": "transcrito-pdf",
- "nota": "Transcrito do arquivo diagramado do Eixo 4 (Cultura em Números 2026): concluintes a cada 100 ingressantes, 2024: nos cursos em geral (antes) e em Arte e Cultura (depois).",
+ "status": "oficial",
+ "nota": "Tabela 4.24 do Eixo 4 (Censo da Educação Superior/Inep 2024): concluintes a cada 100 ingressantes; antes = todos os cursos, depois = Arte e Cultura.",
  "props": {
   "data": [
    {
     "label": "Sudeste",
-    "before": 27,
-    "after": 33
+    "before": 26.8,
+    "after": 32.9
    },
    {
     "label": "Nordeste",
-    "before": 28,
-    "after": 32
+    "before": 27.9,
+    "after": 32.3
    },
    {
     "label": "Sul",
-    "before": 26,
-    "after": 29
+    "before": 26.2,
+    "after": 28.7
    },
    {
     "label": "Centro-Oeste",
     "before": 25,
-    "after": 27
+    "after": 27.2
    },
    {
     "label": "Norte",
-    "before": 25,
-    "after": 25
+    "before": 25.2,
+    "after": 25.4
    }
   ]
  }
