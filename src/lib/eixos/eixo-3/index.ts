@@ -157,7 +157,7 @@ export const eixo3: EixoConfig = {
 				{
 					tipo: 'grafico',
 					id: 'mestres-uf',
-					grafico: 'MapaUf',
+					grafico: 'MapaHexagonalClasses',
 					formatoDados: '{ values: { uf, value }[], breaks }: premiados por 100 mil habitantes',
 					caberNaTela: true,
 					props: {
@@ -369,7 +369,7 @@ export const eixo3: EixoConfig = {
 				{
 					tipo: 'grafico',
 					id: 'tombados-uf',
-					grafico: 'MapaUf',
+					grafico: 'MapaHexagonalClasses',
 					formatoDados: '{ values: { uf, value }[], breaks }: bens tombados por UF',
 					caberNaTela: true,
 					props: {
@@ -489,7 +489,7 @@ export const eixo3: EixoConfig = {
 				{
 					tipo: 'grafico',
 					id: 'museus-uf',
-					grafico: 'MapaUf',
+					grafico: 'MapaHexagonalClasses',
 					formatoDados: '{ values: { uf, value }[], breaks }: museus por 100 mil habitantes',
 					caberNaTela: true,
 					props: {
@@ -549,7 +549,7 @@ export const eixo3: EixoConfig = {
 			painel: [
 				{
 					id: 'museus-total-uf',
-					grafico: 'MapaUf',
+					grafico: 'MapaHexagonalClasses',
 					formatoDados: '{ values: { uf, value }[], breaks }: número de museus',
 					props: {
 						title: 'São Paulo tem o maior número de museus',

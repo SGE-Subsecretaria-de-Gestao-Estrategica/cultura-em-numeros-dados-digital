@@ -163,7 +163,7 @@ export const eixo4: EixoConfig = {
 			painel: [
 				{
 					id: 'artes-uf',
-					grafico: 'MapaUf',
+					grafico: 'MapaHexagonalClasses',
 					formatoDados: '{ values: { uf, value }[], breaks }, em % das escolas',
 					props: {
 						title: 'A cobertura de Artes passa de 96% em todas as UFs',
@@ -198,7 +198,7 @@ export const eixo4: EixoConfig = {
 				{
 					tipo: 'grafico',
 					id: 'docentes-formacao-uf',
-					grafico: 'MapaUf',
+					grafico: 'MapaHexagonalClasses',
 					formatoDados: '{ values: { uf, value }[], breaks }, em % dos docentes que lecionam Artes',
 					caberNaTela: true,
 					props: {
@@ -261,7 +261,7 @@ export const eixo4: EixoConfig = {
 			painel: [
 				{
 					id: 'docentes-uf',
-					grafico: 'MapaUf',
+					grafico: 'MapaHexagonalClasses',
 					formatoDados: '{ values: { uf, value }[], breaks }, em % das funções docentes',
 					props: {
 						title: 'Norte, Nordeste e Centro-Oeste têm mais docentes em turmas de Artes',
@@ -342,7 +342,7 @@ export const eixo4: EixoConfig = {
 				{
 					tipo: 'grafico',
 					id: 'tempo-curso',
-					grafico: 'MapaUf',
+					grafico: 'MapaHexagonalClasses',
 					formatoDados: '{ values: { uf, value }[], breaks }: mediana do tempo até o curso mais próximo, em minutos',
 					caberNaTela: true,
 					props: {
@@ -370,7 +370,7 @@ export const eixo4: EixoConfig = {
 			painel: [
 				{
 					id: 'vagas-uf',
-					grafico: 'MapaUf',
+					grafico: 'MapaHexagonalClasses',
 					formatoDados: '{ values: { uf, value }[], breaks }, em % das vagas de graduação da UF',
 					props: {
 						title: 'Roraima tem a maior parcela de vagas em Arte e Cultura',
