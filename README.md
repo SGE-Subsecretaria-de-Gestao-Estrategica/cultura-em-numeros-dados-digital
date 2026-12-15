@@ -127,6 +127,7 @@ src/
 static/
   data/eixo-<n>/*.json      dados de cada gráfico
   img/eixos/eixo-<n>.webp   imagem de cada eixo no índice da página inicial
+  favicon.svg               a flor do SNIIC (e apple-touch-icon.png, com fundo branco)
 scripts/dados-eixo-<n>.js   geram os JSON a partir dos repositórios de cada eixo
 .github/workflows/deploy.yml  publicação no GitHub Pages
 ```
