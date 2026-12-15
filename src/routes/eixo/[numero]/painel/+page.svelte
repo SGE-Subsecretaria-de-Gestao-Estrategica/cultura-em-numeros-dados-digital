@@ -140,6 +140,14 @@
 		--sticky-top: 3.25rem;
 	}
 
+	/* No celular e no tablet a navegação ganha uma segunda linha, com a troca
+	   entre destaques e painel (ver NavEixo). */
+	@media (max-width: 899.98px) {
+		.painel {
+			--sticky-top: 5.5rem;
+		}
+	}
+
 	.conteudo {
 		max-width: 80rem;
 		margin: 0 auto;
