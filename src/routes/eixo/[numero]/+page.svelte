@@ -73,15 +73,28 @@
 
 	{#each eixo.capitulos as capitulo (capitulo.numero)}
 		<section class="capitulo" aria-labelledby="capitulo-{capitulo.numero}">
-			<header class="abertura">
+			<header
+				class="abertura"
+				class:com-arte={!!eixo.capa}
+				style:--proporcao-arte={eixo.capa ? eixo.capa.largura / eixo.capa.altura : undefined}
+			>
 				<div class="abertura-conteudo">
-					<p class="marca-eixo" aria-hidden="true">Eixo <span>{eixo.numero}</span></p>
-					<p class="rotulo-capitulo" aria-hidden="true">Capítulo</p>
-					<p class="numero-capitulo" aria-hidden="true">{capitulo.numero}</p>
-					<h2 id="capitulo-{capitulo.numero}">
-						<span class="leitor-de-tela">Capítulo {capitulo.numero}: </span>{capitulo.pergunta}
-					</h2>
-					<p class="resumo">{capitulo.resumo}</p>
+					{#if eixo.capa}
+						<div class="abertura-arte">
+							<ArteCapa arte={eixo.capa} numero={capitulo.numero} rotulo="Capítulo" />
+						</div>
+					{:else}
+						<div class="capa-marca" aria-hidden="true">
+							<span class="capa-numero">{capitulo.numero}</span>
+							<span class="capa-rotulo">Capítulo</span>
+						</div>
+					{/if}
+					<div class="capa-texto">
+						<h2 id="capitulo-{capitulo.numero}">
+							<span class="leitor-de-tela">Capítulo {capitulo.numero}: </span>{capitulo.pergunta}
+						</h2>
+						<p>{capitulo.resumo}</p>
+					</div>
 				</div>
 			</header>
 
@@ -155,14 +168,25 @@
 	}
 
 	/* Capa: o número do eixo enorme à esquerda, levemente inclinado, com
-	   "Eixo" por cima; o título e a apresentação à direita. */
-	.capa {
+	   "Eixo" por cima; o título e a apresentação à direita. As aberturas de
+	   capítulo repetem a capa, menores, com o número do capítulo e "Capítulo". */
+	.capa,
+	.abertura {
 		background: var(--eixo-primary);
 		color: var(--eixo-ink);
 		overflow: hidden;
 	}
 
-	.capa-conteudo {
+	.abertura {
+		/* Na frente das formas de fundo de um texto logo antes, que vazam para
+		   baixo dele: a abertura as corta na sua borda, como uma página. */
+		position: relative;
+		z-index: 1;
+		margin-top: 4rem;
+	}
+
+	.capa-conteudo,
+	.abertura-conteudo {
 		--numero: clamp(16rem, 52vw, 46rem);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -170,6 +194,11 @@
 		max-width: 80rem;
 		margin: 0 auto;
 		padding: 3rem var(--gutter) 4rem;
+	}
+
+	.abertura-conteudo {
+		--numero: clamp(12rem, 36vw, 30rem);
+		max-width: 72rem;
 	}
 
 	/* Proporções tiradas do PDF (capa: "6" com 600pt, "Eixo" com 70pt), em
@@ -208,6 +237,7 @@
 		left: calc(var(--numero) * -0.1207);
 		font-size: calc(var(--numero) * 0.1167);
 		line-height: 1;
+		white-space: nowrap;
 		color: var(--eixo-secondary);
 	}
 
@@ -220,20 +250,29 @@
 	   encosta na borda esquerda e é cortada embaixo, antes do texto; no
 	   desktop, ocupa a coluna da esquerda até o pé da capa, e as flores
 	   passam da área do desenho até a borda da capa, que as corta. */
-	.capa-arte {
+	.capa-arte,
+	.abertura-arte {
 		position: relative;
 		margin: -3rem 0 0 calc(-1 * var(--gutter));
 		width: min(100% + var(--gutter), 26rem);
 		overflow: hidden;
 	}
 
-	.capa-arte :global(.arte) {
+	/* Na abertura, a arte é menor e cortada mais cedo, logo abaixo do número. */
+	.abertura-arte {
+		width: min(100% + var(--gutter), 18rem);
+		max-height: 18rem;
+	}
+
+	.capa-arte :global(.arte),
+	.abertura-arte :global(.arte) {
 		width: 100%;
 		height: auto;
 	}
 
 	@media (min-width: 900px) {
-		.com-arte .capa-conteudo {
+		.com-arte .capa-conteudo,
+		.com-arte .abertura-conteudo {
 			--altura-arte: clamp(30rem, 44vw, 42rem);
 			grid-template-columns: calc(var(--altura-arte) * var(--proporcao-arte)) minmax(0, 1fr);
 			align-items: end;
@@ -242,12 +281,18 @@
 			padding-bottom: 0;
 		}
 
+		.com-arte .abertura-conteudo {
+			--altura-arte: clamp(22rem, 30vw, 28rem);
+		}
+
 		/* A arte começa no topo, como na página: numa capa mais alta que ela
 		   (título e apresentação longos, como no Eixo 6), as flores seguem
 		   para baixo até a borda da capa. */
-		.capa-arte {
+		.capa-arte,
+		.abertura-arte {
 			align-self: start;
 			width: auto;
+			max-height: none;
 			margin: 0;
 			overflow: visible;
 			/* As flores saem pela esquerda, por cima e por baixo, mas não passam
@@ -255,7 +300,8 @@
 			clip-path: inset(-100vh calc(-1 * clamp(1rem, 4vw, 4rem)) -100vh -100vw);
 		}
 
-		.capa-arte :global(.arte) {
+		.capa-arte :global(.arte),
+		.abertura-arte :global(.arte) {
 			width: auto;
 			height: var(--altura-arte);
 		}
@@ -263,9 +309,14 @@
 		.com-arte .capa-texto {
 			padding-block: 4rem;
 		}
+
+		.com-arte .abertura-conteudo .capa-texto {
+			padding-block: 3rem;
+		}
 	}
 
-	h1 {
+	h1,
+	.abertura h2 {
 		max-width: 16em;
 		margin: 0 0 2rem;
 		font-family: var(--font-display);
@@ -276,6 +327,11 @@
 		color: var(--eixo-ink);
 	}
 
+	.abertura h2 {
+		margin-bottom: 1.5rem;
+		font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+	}
+
 	.capa-texto p {
 		max-width: var(--measure);
 		margin: 0 0 1rem;
@@ -284,7 +340,8 @@
 	}
 
 	@media (min-width: 900px) {
-		.capa-conteudo {
+		.capa-conteudo,
+		.abertura-conteudo {
 			grid-template-columns: auto minmax(0, 1fr);
 			align-items: center;
 			column-gap: clamp(1rem, 4vw, 4rem);
@@ -298,114 +355,6 @@
 		}
 	}
 
-	/* Abertura de capítulo: o número grande, levemente inclinado, fica atrás do
-	   título; "Capítulo" corre na vertical ao lado dele. */
-	.abertura {
-		/* Na frente das formas de fundo de um texto logo antes, que vazam para
-		   baixo dele: a abertura as corta na sua borda, como uma página. */
-		position: relative;
-		z-index: 1;
-		margin-top: 4rem;
-		background: var(--eixo-primary);
-		color: var(--eixo-ink);
-		overflow: hidden;
-	}
-
-	.abertura-conteudo {
-		/* Tudo na abertura se mede pelo número. */
-		--numero: clamp(9rem, 24vw, 19rem);
-		position: relative;
-		display: grid;
-		grid-template-columns: auto auto minmax(0, 1fr) auto;
-		grid-template-rows: auto auto;
-		max-width: 64rem;
-		margin: 0 auto;
-		padding: 4rem var(--gutter) 3.5rem;
-		font-family: var(--font-display);
-	}
-
-	/* Na mesma linha do número e alinhado pelo topo dele: com line-height 1, a
-	   caixa dos algarismos começa perto de onde a tinta começa. */
-	.marca-eixo {
-		grid-column: 4;
-		grid-row: 1;
-		align-self: start;
-		justify-self: end;
-		margin: 0;
-		display: flex;
-		align-items: baseline;
-		gap: 0.4rem;
-		font-size: clamp(1.25rem, 2.5vw, 2rem);
-		font-weight: 700;
-		line-height: 1;
-		color: var(--eixo-ink);
-	}
-
-	.marca-eixo span {
-		font-family: var(--font-display);
-		font-weight: 700;
-		font-size: 2.2em;
-		line-height: 1;
-	}
-
-	.rotulo-capitulo {
-		grid-column: 1;
-		grid-row: 1;
-		align-self: start;
-		margin: 0;
-		writing-mode: vertical-rl;
-		transform: rotate(180deg);
-		font-size: clamp(1.25rem, 2.5vw, 2rem);
-		font-weight: 700;
-		line-height: 1;
-		color: var(--eixo-secondary);
-	}
-
-	.numero-capitulo {
-		grid-column: 2;
-		grid-row: 1 / span 2;
-		align-self: start;
-		/* A margem inferior negativa descarta o espaço do descendente, que os
-		   algarismos não usam. */
-		margin: 0 0 -0.3em calc(var(--numero) * -0.02);
-		font-family: var(--font-display);
-		font-size: var(--numero);
-		font-weight: 700;
-		line-height: 1;
-		color: var(--eixo-numero);
-		user-select: none;
-	}
-
-	.abertura h2 {
-		position: relative;
-		z-index: 1;
-		grid-column: 3;
-		grid-row: 1;
-		/* Avança sobre a borda do número e começa abaixo do topo dele. */
-		max-width: 13em;
-		margin: calc(var(--numero) * 0.24) 0 0 calc(var(--numero) * -0.12);
-		font-size: clamp(2rem, 5.2vw, 4rem);
-		font-weight: 700;
-		line-height: 1.12;
-		letter-spacing: -0.01em;
-		color: var(--eixo-ink);
-		/* Contorno na cor do fundo, por trás do preenchimento, para o título se
-		   destacar onde passa sobre o número. */
-		-webkit-text-stroke: 0.14em var(--eixo-primary);
-		paint-order: stroke fill;
-	}
-
-	.resumo {
-		position: relative;
-		z-index: 1;
-		grid-column: 3;
-		grid-row: 2;
-		max-width: var(--measure);
-		margin: 1.5rem 0 0 calc(var(--numero) * 0.04);
-		font-family: var(--font-body);
-		font-size: 1.1rem;
-	}
-
 	.leitor-de-tela {
 		position: absolute;
 		width: 1px;
@@ -413,38 +362,6 @@
 		overflow: hidden;
 		clip-path: inset(50%);
 		white-space: nowrap;
-	}
-
-	@media (max-width: 600px) {
-		.abertura-conteudo {
-			--numero: 9rem;
-			grid-template-columns: auto auto minmax(0, 1fr);
-		}
-
-		/* No celular, "Eixo 6" sobe para uma linha própria, à direita. */
-		.marca-eixo {
-			grid-column: 1 / -1;
-			grid-row: 1;
-			margin-bottom: 1.5rem;
-		}
-
-		.rotulo-capitulo,
-		.numero-capitulo,
-		.abertura h2 {
-			grid-row-start: 2;
-		}
-
-		.abertura h2 {
-			font-size: 1.75rem;
-		}
-
-		/* No celular o resumo ocupa a largura toda, abaixo do número. */
-		.resumo {
-			grid-column: 1 / -1;
-			grid-row: 4;
-			margin-left: 0;
-			font-size: 1rem;
-		}
 	}
 
 	/* Texto corrido */

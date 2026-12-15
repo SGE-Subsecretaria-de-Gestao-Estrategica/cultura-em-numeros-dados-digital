@@ -1,7 +1,8 @@
 <!--
 	A arte da capa de um eixo, quando o impresso tem uma própria: as formas
 	atrás do número, "Eixo" no canto e o número grande, em branco. Decorativa;
-	o título da capa diz o número do eixo para o leitor de tela.
+	o título da capa diz o número do eixo para o leitor de tela. As aberturas
+	de capítulo usam a mesma arte, com "Capítulo" e o número do capítulo.
 
 	As formas saem da área desenhada (o SVG tem `overflow: visible`), e quem
 	usa corta pelas bordas da capa, como as flores que saem da página.
@@ -9,7 +10,11 @@
 <script lang="ts">
 	import type { ArteCapa } from '#lib/eixos/types.ts';
 
-	let { arte, numero }: { arte: ArteCapa; numero: number } = $props();
+	let {
+		arte,
+		numero,
+		rotulo = 'Eixo'
+	}: { arte: ArteCapa; numero: number; rotulo?: string } = $props();
 </script>
 
 <svg
@@ -26,7 +31,7 @@
 			stroke-width={forma.strokeWidth}
 		/>
 	{/each}
-	<text class="rotulo" x={arte.rotulo.x} y={arte.rotulo.y} font-size={arte.rotulo.tamanho}>Eixo</text>
+	<text class="rotulo" x={arte.rotulo.x} y={arte.rotulo.y} font-size={arte.rotulo.tamanho}>{rotulo}</text>
 	<text class="numero" x={arte.numero.x} y={arte.numero.y} font-size={arte.numero.tamanho}>{numero}</text>
 </svg>
 
