@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import NavEixo from '#lib/components/NavEixo.svelte';
 	import PainelGrafico from '#lib/components/PainelGrafico.svelte';
@@ -53,7 +54,7 @@
 			<h1>{eixo.titulo}</h1>
 			<p class="intro">
 				Os dados por trás de cada gráfico dos destaques, para filtrar, ordenar e baixar.
-				<a href="/eixo/{eixo.numero}">Ler os destaques do eixo</a>
+				<a href={resolve(`eixo/${eixo.numero}`)}>Ler os destaques do eixo</a>
 			</p>
 		</div>
 	</header>

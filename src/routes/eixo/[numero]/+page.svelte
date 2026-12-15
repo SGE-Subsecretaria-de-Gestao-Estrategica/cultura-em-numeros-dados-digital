@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import Achados from '#lib/components/Achados.svelte';
 	import ArteCapa from '#lib/components/ArteCapa.svelte';
 	import FormaDecorativa from '#lib/components/FormaDecorativa.svelte';
@@ -64,7 +65,7 @@
 
 	<p class="atalho-painel">
 		Prefere ir direto aos números?
-		<a href="/eixo/{eixo.numero}/painel">Abra o painel de dados</a>, com filtros, ordenação e download.
+		<a href={resolve(`eixo/${eixo.numero}/painel`)}>Abra o painel de dados</a>, com filtros, ordenação e download.
 	</p>
 
 	{#each eixo.capitulos as capitulo (capitulo.numero)}
@@ -118,14 +119,14 @@
 			{#each eixo.fechamento.paragrafos as paragrafo, i (i)}
 				<p>{paragrafo}</p>
 			{/each}
-			<a class="ir-painel" href="/eixo/{eixo.numero}/painel">Explore todos os dados no painel →</a>
+			<a class="ir-painel" href={resolve(`eixo/${eixo.numero}/painel`)}>Explore todos os dados no painel →</a>
 		</div>
 	</section>
 
 	<Glossario termos={eixo.glossario} />
 
 	<footer class="rodape">
-		<p><strong>Fontes:</strong> {eixo.fontes} <a href="/bases?eixo={eixo.numero}">Ver as bases de dados do eixo</a></p>
+		<p><strong>Fontes:</strong> {eixo.fontes} <a href={resolve(`/bases?eixo=${eixo.numero}`)}>Ver as bases de dados do eixo</a></p>
 		<p>Cultura em Números 2026 · SNIIC</p>
 	</footer>
 </div>

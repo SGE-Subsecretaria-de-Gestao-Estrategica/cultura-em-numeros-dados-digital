@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { asset, resolve } from '$app/paths';
+	import type { AssetPath } from '$app/types';
 	import Flor from '#lib/components/Flor.svelte';
 	import FormaDecorativa from '#lib/components/FormaDecorativa.svelte';
 	import GraficoDestaque from '#lib/components/GraficoDestaque.svelte';
@@ -150,11 +152,11 @@
 				<li style={corSniic(i)}>
 					<!-- Decorativa: o gráfico de destaque do eixo, sem textos (static/img/eixos); nos
 						 eixos sem narrativa, um gráfico do anuário recortado do banner. -->
-					<img class="thumb" src="/img/eixos/eixo-{eixo.numero}.webp" alt="" width="800" height="500" loading="lazy" />
+					<img class="thumb" src={asset(`img/eixos/eixo-${eixo.numero}.webp` as AssetPath)} alt="" width="800" height="500" loading="lazy" />
 					<span class="numero" aria-hidden="true">{eixo.numero}</span>
 					<div>
 						<h3>
-							<a href="/eixo/{eixo.numero}"><span class="leitor-de-tela">Eixo {eixo.numero}: </span>{eixo.titulo}</a>
+							<a href={resolve(`eixo/${eixo.numero}`)}><span class="leitor-de-tela">Eixo {eixo.numero}: </span>{eixo.titulo}</a>
 						</h3>
 						<p>{eixo.texto}</p>
 						<span class="ir" aria-hidden="true">
@@ -189,7 +191,7 @@
 							{#each trechos(eixo.destaque.texto) as t, i (i)}{#if t.valor}<strong>{t.texto}</strong
 									>{:else}{t.texto}{/if}{/each}
 						</p>
-						<a href="/eixo/{eixo.numero}">Ler o Eixo {eixo.numero}</a>
+						<a href={resolve(`eixo/${eixo.numero}`)}>Ler o Eixo {eixo.numero}</a>
 					</div>
 					<div class="destaque-grafico">
 						<GraficoDestaque {secao} {dados} pillarId={eixo.pillarId} />
@@ -214,7 +216,7 @@
 				cidadãos encontram a informação de que precisam para planejar, decidir e acompanhar as políticas
 				culturais.
 			</p>
-			<a class="chamada-bases" href="/bases">Conhecer as bases de dados de cada eixo</a>
+			<a class="chamada-bases" href={resolve('/bases')}>Conhecer as bases de dados de cada eixo</a>
 		</div>
 	</section>
 

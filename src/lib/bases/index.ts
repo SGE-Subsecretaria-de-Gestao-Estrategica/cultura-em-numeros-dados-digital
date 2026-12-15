@@ -1,3 +1,4 @@
+import { resolve } from '$app/paths';
 import { EIXOS_DISPONIVEIS, graficosDoPainel, LISTA_EIXOS } from '#lib/eixos/index.ts';
 import copia from './bases.json';
 
@@ -71,5 +72,5 @@ export function graficosDaBase(base: Base): GraficoDaBase[] {
 			const fonte = normalizar(String(g.props.source ?? ''));
 			return termos.some((t) => fonte.includes(t));
 		})
-		.map((g) => ({ titulo: String(g.props.title), href: `/eixo/${eixo.numero}/painel?dados=${g.id}` }));
+		.map((g) => ({ titulo: String(g.props.title), href: resolve(`eixo/${eixo.numero}/painel?dados=${g.id}`) }));
 }

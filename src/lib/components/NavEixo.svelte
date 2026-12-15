@@ -3,6 +3,7 @@
 	troca entre a narrativa e o painel de dados, e os oito eixos.
 -->
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { LISTA_EIXOS } from '#lib/eixos/index.ts';
 	import type { EixoConfig } from '#lib/eixos/types.ts';
 	import Flor from './Flor.svelte';
@@ -18,7 +19,7 @@
 
 <nav class="topo" aria-label="Eixos">
 	<div class="identidade">
-		<a href="/" class="marca">Cultura em Números</a>
+		<a href={resolve('/')} class="marca">Cultura em Números</a>
 		<span class="eixo-atual" title="Eixo {eixo.numero}: {eixo.titulo}">
 			<span class="flor"><Flor tamanho={18} /></span>
 			<strong>Eixo {eixo.numero}</strong>
@@ -26,14 +27,14 @@
 		</span>
 	</div>
 	<div class="vistas">
-		<a href="/eixo/{eixo.numero}" aria-current={vista === 'narrativa' ? 'page' : undefined}>Destaques</a>
-		<a href="/eixo/{eixo.numero}/painel" aria-current={vista === 'painel' ? 'page' : undefined}>Painel de dados</a>
+		<a href={resolve(`eixo/${eixo.numero}`)} aria-current={vista === 'narrativa' ? 'page' : undefined}>Destaques</a>
+		<a href={resolve(`eixo/${eixo.numero}/painel`)} aria-current={vista === 'painel' ? 'page' : undefined}>Painel de dados</a>
 	</div>
 	<ol>
 		{#each LISTA_EIXOS as e (e.numero)}
 			<li>
 				{#if e.disponivel}
-					<a href="/eixo/{e.numero}{vista === 'painel' ? '/painel' : ''}" aria-current={e.numero === eixo.numero ? 'page' : undefined}
+					<a href={resolve(vista === 'painel' ? `eixo/${e.numero}/painel` : `eixo/${e.numero}`)} aria-current={e.numero === eixo.numero ? 'page' : undefined}
 						>{e.numero}</a
 					>
 				{:else}
