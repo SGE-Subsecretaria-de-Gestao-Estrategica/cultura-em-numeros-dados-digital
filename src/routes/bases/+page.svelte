@@ -20,7 +20,7 @@
 		type Base
 	} from '#lib/bases/index.ts';
 	import { LISTA_EIXOS, obterEixo } from '#lib/eixos/index.ts';
-	import { estiloDoEixo, estiloSniic } from '#lib/tema.ts';
+	import { CORES_SNIIC, estiloDoEixo, estiloSniic, paletaDoEixo, tintaSobreCor } from '#lib/tema.ts';
 
 	const EIXOS = [...new Set(BASES.map((b) => b.eixo))].sort((a, b) => a - b);
 	const TIPOS = [...new Set(BASES.map((b) => b.tipo))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
@@ -69,6 +69,27 @@
 	};
 
 	const classeStatus = (s: string) => `status-${normalizar(s).replace(/\s+/g, '-')}`;
+
+	/**
+	 * As cores dos status, na ordem de STATUS, tiradas da paleta do eixo: a
+	 * secundária e a variante dela para o que já está no DataCultura, a
+	 * principal para o que não está, o destaque para o bloqueado e a variante
+	 * da principal para o que falta confirmar. Sem eixo, as cores do SNIIC.
+	 */
+	let coresStatus = $derived.by(() => {
+		if (!configEixo) {
+			return [CORES_SNIIC.azul, CORES_SNIIC.verde, CORES_SNIIC.laranja, CORES_SNIIC.vermelho, CORES_SNIIC.amarelo];
+		}
+		const p = paletaDoEixo(configEixo.pillarId);
+		return [p.secondary, p.secondaryVariant, p.primary, p.accent, p.primaryVariant];
+	});
+	/** --status-<status> e --status-<status>-tinta, a tinta legível sobre ela. */
+	let estiloStatus = $derived(
+		STATUS.map((st, i) => {
+			const nome = classeStatus(st);
+			return `--${nome}: ${coresStatus[i]}; --${nome}-tinta: ${tintaSobreCor(coresStatus[i])}`;
+		}).join('; ')
+	);
 	const dataCopia = new Date(`${BASES_COPIADAS_EM}T12:00:00`).toLocaleDateString('pt-BR');
 </script>
 
@@ -82,7 +103,7 @@
 
 <!-- Nas cores do eixo escolhido, como nos destaques e no painel; sem eixo, ou
 	 num eixo sem narrativa (e sem paleta), nas do SNIIC. -->
-<div class="pagina" class:com-eixo={!!eixoAtual} style={configEixo ? estiloDoEixo(configEixo.pillarId) : estiloSniic()}>
+<div class="pagina" class:com-eixo={!!eixoAtual} style="{configEixo ? estiloDoEixo(configEixo.pillarId) : estiloSniic()}; {estiloStatus}">
 	<NavEixo eixo={eixoAtual} vista="bases" eixosComBases={EIXOS} />
 
 	<header
@@ -237,11 +258,6 @@
 		--gutter: 16px;
 		/* Altura da navegação fixa (NavEixo). */
 		--sticky-top: 3.25rem;
-		--ingerida: #2e7d4f;
-		--parcial: #d99a1e;
-		--nao-ingerida: var(--neutral-100);
-		--bloqueada: #c13f2b;
-		--confirmar: var(--base-300);
 	}
 
 	.conteudo {
@@ -417,29 +433,30 @@
 		line-height: 1.4;
 	}
 
+	/* As cores vêm de `estiloStatus`, na paleta do eixo. */
 	.status-ingerida {
-		background: var(--ingerida);
-		color: var(--paper);
+		background: var(--status-ingerida);
+		color: var(--status-ingerida-tinta);
 	}
 
 	.status-ingerida-parcialmente {
-		background: var(--parcial);
-		color: var(--ink-strong);
+		background: var(--status-ingerida-parcialmente);
+		color: var(--status-ingerida-parcialmente-tinta);
 	}
 
 	.status-nao-ingerida {
-		background: var(--nao-ingerida);
-		color: var(--paper);
+		background: var(--status-nao-ingerida);
+		color: var(--status-nao-ingerida-tinta);
 	}
 
 	.status-bloqueada {
-		background: var(--bloqueada);
-		color: var(--paper);
+		background: var(--status-bloqueada);
+		color: var(--status-bloqueada-tinta);
 	}
 
 	.status-a-confirmar {
-		background: var(--confirmar);
-		color: var(--ink-strong);
+		background: var(--status-a-confirmar);
+		color: var(--status-a-confirmar-tinta);
 	}
 
 	/* Catálogo */
