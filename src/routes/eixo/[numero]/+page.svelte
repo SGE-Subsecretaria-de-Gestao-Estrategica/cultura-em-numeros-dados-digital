@@ -285,12 +285,15 @@
 			--altura-arte: clamp(22rem, 30vw, 28rem);
 		}
 
-		/* A arte começa no topo, como na página: numa capa mais alta que ela
-		   (título e apresentação longos, como no Eixo 6), as flores seguem
-		   para baixo até a borda da capa. */
+		/* Numa capa mais alta que a arte (título e apresentação longos, como no
+		   Eixo 6), a arte se centraliza na altura do texto pelo olho, não pela
+		   régua: as flores pesam embaixo, então um terço da sobra fica acima
+		   e dois terços abaixo, onde elas seguem até a borda da capa. */
 		.capa-arte,
 		.abertura-arte {
-			align-self: start;
+			align-self: stretch;
+			display: flex;
+			flex-direction: column;
 			width: auto;
 			max-height: none;
 			margin: 0;
@@ -300,8 +303,21 @@
 			clip-path: inset(-100vh calc(-1 * clamp(1rem, 4vw, 4rem)) -100vh -100vw);
 		}
 
+		.capa-arte::before,
+		.abertura-arte::before {
+			content: '';
+			flex: 1;
+		}
+
+		.capa-arte::after,
+		.abertura-arte::after {
+			content: '';
+			flex: 2;
+		}
+
 		.capa-arte :global(.arte),
 		.abertura-arte :global(.arte) {
+			flex: none;
 			width: auto;
 			height: var(--altura-arte);
 		}
