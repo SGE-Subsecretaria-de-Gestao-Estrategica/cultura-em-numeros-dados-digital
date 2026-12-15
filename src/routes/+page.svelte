@@ -2,9 +2,9 @@
 	import { asset, resolve } from '$app/paths';
 	import type { AssetPath } from '$app/types';
 	import Flor from '#lib/components/Flor.svelte';
-	import FormaDecorativa from '#lib/components/FormaDecorativa.svelte';
 	import GraficoDestaque from '#lib/components/GraficoDestaque.svelte';
 	import { revelar } from '#lib/attachments/revelar.ts';
+	import { FLORES_CAPA } from '#lib/capa-inicio.ts';
 	import { trechos } from '#lib/destaques.ts';
 	import { LISTA_EIXOS, NOMES_EIXOS } from '#lib/eixos/index.ts';
 	import { corSniic, estiloDoEixo, estiloSniic, SEQUENCIA_SNIIC } from '#lib/tema.ts';
@@ -82,19 +82,34 @@
 
 <main style={estiloSniic()}>
 	<header class="capa">
-		<FormaDecorativa espelhar tamanho={null} class="forma-capa" />
 		<div class="capa-conteudo">
-			<p class="kicker"><Flor tamanho={18} /> Cultura em Números 2026</p>
-			<h1>
-				Para onde caminha a cultura no Brasil?
-				<span class="subtitulo">Como ler o Cultura em Números</span>
-			</h1>
-			<p class="lede">
-				O Cultura em Números é o anuário estatístico do Sistema Nacional de Informações e Indicadores
-				Culturais (SNIIC). Ele reúne, organiza e interpreta os dados sobre a cultura brasileira para
-				responder a uma pergunta simples e decisiva: como estamos?
-			</p>
-			<a class="chamada" href="#eixos-titulo">Conhecer os oito eixos</a>
+			<div class="capa-texto">
+				<p class="kicker"><Flor tamanho={18} /> Cultura em Números 2026</p>
+				<h1>
+					Para onde caminha a cultura no Brasil?
+					<span class="subtitulo">Como ler o Cultura em Números</span>
+				</h1>
+				<p class="lede">
+					O Cultura em Números é o anuário estatístico do Sistema Nacional de Informações e Indicadores
+					Culturais (SNIIC). Ele reúne, organiza e interpreta os dados sobre a cultura brasileira para
+					responder a uma pergunta simples e decisiva: como estamos?
+				</p>
+				<a class="chamada" href="#eixos-titulo">Conhecer os oito eixos</a>
+			</div>
+			<!-- Decorativa: as flores das capas dos eixos, nas cores do SNIIC. -->
+			<div class="capa-arte" aria-hidden="true">
+				<svg viewBox="0 0 1000 1000" focusable="false">
+					{#each FLORES_CAPA as forma, i (i)}
+						<path
+							d={forma.d}
+							transform={forma.transform}
+							fill={forma.fill ?? 'none'}
+							stroke={forma.stroke}
+							stroke-width={forma.strokeWidth}
+						/>
+					{/each}
+				</svg>
+			</div>
 		</div>
 		<div class="faixa-cores" aria-hidden="true">
 			{#each SEQUENCIA_SNIIC as cor (cor)}<span style:background={cor}></span>{/each}
@@ -254,29 +269,6 @@
 		overflow: hidden;
 	}
 
-	/* No celular, o sol menor e saindo pelo canto, para não ficar atrás do
-	   texto. */
-	.capa :global(.forma-capa) {
-		--decoracao: var(--eixo-numero);
-		top: -4rem;
-		right: -6rem;
-		width: clamp(14rem, 34vw, 28rem);
-		height: clamp(14rem, 34vw, 28rem);
-	}
-
-	/* No desktop, um pouco menor que a capa e apoiado no pé dela, com os
-	   cortes retos rentes à borda direita e ao pé do bloco azul. */
-	@media (min-width: 900px) {
-		.capa :global(.forma-capa) {
-			top: auto;
-			right: 0;
-			bottom: 0;
-			height: 75%;
-			width: auto;
-			aspect-ratio: 1;
-		}
-	}
-
 	/* As seis cores do SNIIC, lado a lado, fecham a capa. */
 	.faixa-cores {
 		position: relative;
@@ -292,10 +284,58 @@
 
 	.capa-conteudo {
 		position: relative;
-		z-index: 1;
 		max-width: var(--largura);
 		margin: 0 auto;
-		padding: 5rem var(--gutter) 4.5rem;
+		padding: 4rem var(--gutter) 0;
+	}
+
+	.capa-texto {
+		position: relative;
+		z-index: 1;
+	}
+
+	/* As flores das capas dos eixos, nas cores do SNIIC. No celular, abaixo do
+	   texto e cortadas pela faixa de cores, como as flores que saem da página. */
+	.capa-arte {
+		position: relative;
+		height: 15rem;
+		margin: 2.5rem calc(-1 * var(--gutter)) 0;
+	}
+
+	.capa-arte svg {
+		position: absolute;
+		bottom: -35%;
+		right: -12%;
+		width: min(110%, 30rem);
+		height: auto;
+		overflow: visible;
+	}
+
+	/* No desktop, à direita do texto, da altura da capa, saindo pela borda
+	   direita e pelo pé dela. */
+	@media (min-width: 900px) {
+		.capa-conteudo {
+			padding-block: 6rem 6.5rem;
+		}
+
+		.capa-texto {
+			max-width: 58%;
+		}
+
+		.capa-arte {
+			position: absolute;
+			inset: 0 calc(-1 * max(var(--gutter), (100vw - var(--largura)) / 2)) 0 auto;
+			width: clamp(24rem, 46vw, 46rem);
+			height: auto;
+			margin: 0;
+		}
+
+		.capa-arte svg {
+			top: 6%;
+			bottom: auto;
+			right: -4%;
+			width: 100%;
+		}
 	}
 
 	.kicker {
