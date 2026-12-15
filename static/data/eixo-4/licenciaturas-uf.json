@@ -1,0 +1,121 @@
+{
+ "status": "oficial",
+ "nota": "Tabela 4.16 do Eixo 4 (Censo da Educação Superior/Inep 2024): licenciaturas em artes visuais, dança, música e teatro.",
+ "props": {
+  "values": [
+   {
+    "uf": "AC",
+    "value": 3
+   },
+   {
+    "uf": "AL",
+    "value": 3
+   },
+   {
+    "uf": "AM",
+    "value": 12
+   },
+   {
+    "uf": "AP",
+    "value": 4
+   },
+   {
+    "uf": "BA",
+    "value": 17
+   },
+   {
+    "uf": "CE",
+    "value": 16
+   },
+   {
+    "uf": "DF",
+    "value": 9
+   },
+   {
+    "uf": "ES",
+    "value": 6
+   },
+   {
+    "uf": "GO",
+    "value": 11
+   },
+   {
+    "uf": "MA",
+    "value": 8
+   },
+   {
+    "uf": "MG",
+    "value": 29
+   },
+   {
+    "uf": "MS",
+    "value": 6
+   },
+   {
+    "uf": "MT",
+    "value": 2
+   },
+   {
+    "uf": "PA",
+    "value": 11
+   },
+   {
+    "uf": "PB",
+    "value": 6
+   },
+   {
+    "uf": "PE",
+    "value": 9
+   },
+   {
+    "uf": "PI",
+    "value": 2
+   },
+   {
+    "uf": "PR",
+    "value": 31
+   },
+   {
+    "uf": "RJ",
+    "value": 24
+   },
+   {
+    "uf": "RN",
+    "value": 7
+   },
+   {
+    "uf": "RO",
+    "value": 3
+   },
+   {
+    "uf": "RR",
+    "value": 2
+   },
+   {
+    "uf": "RS",
+    "value": 36
+   },
+   {
+    "uf": "SC",
+    "value": 21
+   },
+   {
+    "uf": "SE",
+    "value": 4
+   },
+   {
+    "uf": "SP",
+    "value": 77
+   },
+   {
+    "uf": "TO",
+    "value": 4
+   }
+  ],
+  "breaks": [
+   5,
+   10,
+   20
+  ]
+ }
+}

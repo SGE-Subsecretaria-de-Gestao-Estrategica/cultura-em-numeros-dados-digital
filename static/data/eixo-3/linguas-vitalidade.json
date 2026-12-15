@@ -1,0 +1,32 @@
+{
+ "status": "oficial",
+ "nota": "Gráfico 3.21 do Eixo 3 (Iphan, INDL): 22 línguas avaliadas.",
+ "props": {
+  "data": [
+   {
+    "label": "Forte",
+    "value": 4
+   },
+   {
+    "label": "Vulnerável",
+    "value": 7
+   },
+   {
+    "label": "Ameaçada",
+    "value": 2
+   },
+   {
+    "label": "Severamente ameaçada",
+    "value": 7
+   },
+   {
+    "label": "Desaparecendo",
+    "value": 2
+   },
+   {
+    "label": "Extinta",
+    "value": 0
+   }
+  ]
+ }
+}

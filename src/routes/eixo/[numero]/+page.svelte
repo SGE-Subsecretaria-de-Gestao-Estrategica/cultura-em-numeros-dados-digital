@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Achados from '#lib/components/Achados.svelte';
+	import ArteCapa from '#lib/components/ArteCapa.svelte';
 	import FormaDecorativa from '#lib/components/FormaDecorativa.svelte';
 	import Glossario from '#lib/components/Glossario.svelte';
 	import NavEixo from '#lib/components/NavEixo.svelte';
@@ -31,15 +32,25 @@
 	<meta name="description" content={eixo.abertura[0]} />
 </svelte:head>
 
-<div class="eixo" style={estiloEixo}>
+<div class="eixo" data-eixo={eixo.numero} style={estiloEixo}>
 	<NavEixo {eixo} vista="narrativa" />
 
-	<header class="capa">
+	<header
+		class="capa"
+		class:com-arte={!!eixo.capa}
+		style:--proporcao-arte={eixo.capa ? eixo.capa.largura / eixo.capa.altura : undefined}
+	>
 		<div class="capa-conteudo">
-			<div class="capa-marca" aria-hidden="true">
-				<span class="capa-numero">{eixo.numero}</span>
-				<span class="capa-rotulo">Eixo</span>
-			</div>
+			{#if eixo.capa}
+				<div class="capa-arte">
+					<ArteCapa arte={eixo.capa} numero={eixo.numero} />
+				</div>
+			{:else}
+				<div class="capa-marca" aria-hidden="true">
+					<span class="capa-numero">{eixo.numero}</span>
+					<span class="capa-rotulo">Eixo</span>
+				</div>
+			{/if}
 			<div class="capa-texto">
 				<h1><span class="leitor-de-tela">Eixo {eixo.numero}: </span>{eixo.titulo}</h1>
 				{#each eixo.abertura as paragrafo, i (i)}
@@ -189,6 +200,56 @@
 		align-self: center;
 	}
 
+	/* Capa com a arte do impresso (Eixos 1, 3, 4 e 6): flores atrás do número branco,
+	   saindo pelas bordas esquerda e de baixo da capa. No celular, a arte
+	   encosta na borda esquerda e é cortada embaixo, antes do texto; no
+	   desktop, ocupa a coluna da esquerda até o pé da capa, e as flores
+	   passam da área do desenho até a borda da capa, que as corta. */
+	.capa-arte {
+		position: relative;
+		margin: -3rem 0 0 calc(-1 * var(--gutter));
+		width: min(100% + var(--gutter), 26rem);
+		overflow: hidden;
+	}
+
+	.capa-arte :global(.arte) {
+		width: 100%;
+		height: auto;
+	}
+
+	@media (min-width: 900px) {
+		.com-arte .capa-conteudo {
+			--altura-arte: clamp(30rem, 44vw, 42rem);
+			grid-template-columns: calc(var(--altura-arte) * var(--proporcao-arte)) minmax(0, 1fr);
+			align-items: end;
+			min-height: var(--altura-arte);
+			padding-top: 0;
+			padding-bottom: 0;
+		}
+
+		/* A arte começa no topo, como na página: numa capa mais alta que ela
+		   (título e apresentação longos, como no Eixo 6), as flores seguem
+		   para baixo até a borda da capa. */
+		.capa-arte {
+			align-self: start;
+			width: auto;
+			margin: 0;
+			overflow: visible;
+			/* As flores saem pela esquerda, por cima e por baixo, mas não passam
+			   do espaço entre as colunas: nunca correm por trás do texto. */
+			clip-path: inset(-100vh calc(-1 * clamp(1rem, 4vw, 4rem)) -100vh -100vw);
+		}
+
+		.capa-arte :global(.arte) {
+			width: auto;
+			height: var(--altura-arte);
+		}
+
+		.com-arte .capa-texto {
+			padding-block: 4rem;
+		}
+	}
+
 	h1 {
 		max-width: 16em;
 		margin: 0 0 2rem;
@@ -225,6 +286,10 @@
 	/* Abertura de capítulo: o número grande, levemente inclinado, fica atrás do
 	   título; "Capítulo" corre na vertical ao lado dele. */
 	.abertura {
+		/* Na frente das formas de fundo de um texto logo antes, que vazam para
+		   baixo dele: a abertura as corta na sua borda, como uma página. */
+		position: relative;
+		z-index: 1;
 		margin-top: 4rem;
 		background: var(--eixo-primary);
 		color: var(--eixo-ink);
@@ -457,6 +522,11 @@
 		margin-top: 0;
 		color: var(--eixo-primary);
 		font-size: 1.75rem;
+	}
+
+	/* No Eixo 1, o título da agenda vai em branco, como o texto. */
+	.eixo[data-eixo='1'] .fechamento h2 {
+		color: var(--paper);
 	}
 
 	.atalho-painel {

@@ -149,6 +149,61 @@ export const linhasPorGrupo: Adaptador = {
 	})
 };
 
+/** `panels: { label, values[] }[]` com `years` — um painel de linha por grupo. */
+export const paineisDeLinhas: Adaptador = {
+	tabela(props) {
+		const years = (props.years as number[] | undefined) ?? [];
+		const panels = lista(props, 'panels') as { label: string; values: (number | null)[] }[];
+		return {
+			colunas: [
+				{ id: 'label', label: texto(props, 'panelLabel', 'Grupo'), tipo: 'texto' },
+				{ id: 'year', label: 'Ano', tipo: 'texto' },
+				{ id: 'value', label: texto(props, 'valueLabel', 'Valor'), tipo: 'numero', formato: formato(props) }
+			],
+			// `_i` aponta para o painel; o ano diz qual valor dele.
+			linhas: panels.flatMap((p, _i) => years.map((y, j) => ({ _i, label: p.label, year: String(y), value: p.values[j] ?? null }))),
+			tempo: 'year',
+			filtros: ['label'],
+			ordenaGrafico: false,
+			filtraGrafico: true
+		};
+	},
+	recompor(props, linhas) {
+		const years = (props.years as number[] | undefined) ?? [];
+		const panels = lista(props, 'panels') as { label: string; values: (number | null)[] }[];
+		const anos = years.filter((y) => linhas.some((l) => l.year === String(y)));
+		const paineis = [...new Set(linhas.map((l) => l._i))].sort((a, b) => a - b);
+		return {
+			...props,
+			years: anos,
+			panels: paineis.map((i) => ({ ...panels[i], values: anos.map((y) => panels[i].values[years.indexOf(y)] ?? null) }))
+		};
+	}
+};
+
+/** `rows: { label, values[] }[]` com `columns` — uma bolha por linha e coluna. */
+export const matrizDeBolhas: Adaptador = {
+	tabela(props) {
+		const rows = lista(props, 'rows') as { label: string; values: number[] }[];
+		const colunas = (props.columns as string[] | undefined) ?? [];
+		return {
+			colunas: [
+				{ id: 'label', label: texto(props, 'rowLabel', 'Categoria'), tipo: 'texto' },
+				...colunas.map((c, j) => ({ id: `c${j}`, label: c, tipo: 'numero' as const, formato: formato(props) }))
+			],
+			linhas: rows.map((r, _i) => ({
+				_i,
+				label: r.label,
+				...Object.fromEntries(colunas.map((_, j) => [`c${j}`, r.values[j] ?? null]))
+			})),
+			filtros: [],
+			ordenaGrafico: true,
+			filtraGrafico: true
+		};
+	},
+	recompor: (props, linhas) => ({ ...props, rows: registros(props, 'rows', linhas) })
+};
+
 /** `data: { year, value, share }[]` — um valor e sua participação no total. */
 export const valorEParticipacao: Adaptador = {
 	tabela(props) {

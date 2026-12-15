@@ -1,0 +1,44 @@
+{
+ "status": "oficial",
+ "nota": "Tabela 6.25_6.26 do Eixo 6 (RAIS 2025): renda média dos vínculos formais por domínio cultural. Deflacionada a preços de 2024.",
+ "props": {
+  "data": [
+   {
+    "label": "Equipamentos e materiais de apoio",
+    "value": 6.215
+   },
+   {
+    "label": "Mídias audiovisuais e interativas",
+    "value": 5.3
+   },
+   {
+    "label": "Livro e imprensa",
+    "value": 3.726
+   },
+   {
+    "label": "Patrimônio natural e cultural",
+    "value": 3.651
+   },
+   {
+    "label": "Apresentações artísticas e celebrações",
+    "value": 3.635
+   },
+   {
+    "label": "Design e serviços criativos",
+    "value": 3.141
+   },
+   {
+    "label": "Artes visuais e artesanato",
+    "value": 2.874
+   },
+   {
+    "label": "Esportes e recreação",
+    "value": 2.526
+   },
+   {
+    "label": "Educação e Capacitação",
+    "value": 2.37
+   }
+  ]
+ }
+}

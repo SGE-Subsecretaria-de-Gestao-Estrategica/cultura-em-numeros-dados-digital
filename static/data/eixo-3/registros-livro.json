@@ -1,0 +1,24 @@
+{
+ "status": "oficial",
+ "nota": "Tabela de bens registrados por livro do Eixo 3 (Iphan, Bem Brasileiro).",
+ "props": {
+  "data": [
+   {
+    "label": "Formas de Expressão",
+    "value": 25
+   },
+   {
+    "label": "Saberes",
+    "value": 21
+   },
+   {
+    "label": "Celebrações",
+    "value": 17
+   },
+   {
+    "label": "Lugares",
+    "value": 5
+   }
+  ]
+ }
+}

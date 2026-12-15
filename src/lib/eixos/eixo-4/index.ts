@@ -1,5 +1,6 @@
 import { milhoes, pctPontos } from '../../format.ts';
 import type { EixoConfig } from '../types.ts';
+import { capaEixo4 } from './capa.ts';
 import { glossarioEixo4 } from './glossario.ts';
 
 const FONTE_ESCOLAR = 'Fonte: Censo Escolar/Inep (2025).';
@@ -30,9 +31,10 @@ export const eixo4: EixoConfig = {
 	numero: 4,
 	titulo: 'Formação',
 	pillarId: 4,
+	capa: capaEixo4,
 	abertura: [
 		'A formação em arte e cultura ocorre na educação básica, no ensino superior e em espaços de educação não formal. Também envolve mestres e mestras, agentes, organizações culturais e comunidades que produzem, guardam e transmitem conhecimentos, práticas e memórias.',
-		'Este eixo analisa a presença da arte e da cultura nos percursos formativos, as condições de oferta do ensino de arte e cultura nas escolas e a distribuição territorial dos cursos superiores do campo. Os dados permitem observar como as oportunidades de formação estão distribuídas no território e em que medida se aproximam dos objetivos do Plano Nacional de Cultura para 2026–2036.'
+		'Este eixo analisa a presença da arte e da cultura nos percursos formativos, as condições de oferta do ensino de arte e cultura nas escolas e a distribuição territorial dos cursos superiores do campo. Reúne informações sobre escolas, docentes, infraestrutura, materiais pedagógicos, cursos, vagas, matrículas e concluintes. Os dados permitem observar como as oportunidades de formação estão distribuídas no território e em que medida se aproximam dos objetivos do Plano Nacional de Cultura para 2026–2036.'
 	],
 	achadosSemForma: true,
 	achados: [
@@ -60,7 +62,7 @@ export const eixo4: EixoConfig = {
 		{
 			titulo: 'O ensino superior em Arte e Cultura cresceu, sobretudo a distância',
 			itens: [
-				{ destaque: '**+171,5%**', texto: 'de vagas entre 2015 e 2024.' },
+				{ destaque: 'As vagas cresceram **171,5%**', texto: 'entre 2015 e 2024.' },
 				{ destaque: '**70,6%** das vagas', texto: 'eram a distância em 2024, contra 4% em 2015.' },
 				{ destaque: '**363** cursos', texto: 'de licenciatura em Artes em 2024.' }
 			]
@@ -86,6 +88,88 @@ export const eixo4: EixoConfig = {
 			secoes: [
 				{
 					tipo: 'grafico',
+					id: 'artes-uf',
+					grafico: 'MapaHexagonalClasses',
+					formatoDados: '{ values: { uf, value }[], breaks }, em % das escolas',
+					caberNaTela: true,
+					props: {
+						title: 'A cobertura de Artes passa de 96% em todas as UFs',
+						subtitle: 'Escolas de Ensino Fundamental ou Médio com turmas do componente curricular de Artes, em %, por UF, 2025',
+						source: FONTE_ESCOLAR,
+						classLabels: ['Até 98%', 'De 98% a 99%', 'De 99% a 99,5%', 'Mais de 99,5%'],
+						formatValue: pctPontos(1),
+						valueLabel: 'Escolas com Artes (%)'
+					},
+					passos: [
+						{
+							etapa: 0,
+							texto:
+								'**98,8%** das escolas que ofertam Ensino Fundamental ou Médio registram turmas de Artes. A cobertura passa de 96% em todas as UFs.'
+						},
+						{
+							etapa: 1,
+							destaque: 'Sudeste',
+							texto:
+								'O Piauí lidera, com **99,8%**, e Ceará, Amazonas, Alagoas e Pará chegam a 99,6%. A menor taxa é a do Rio de Janeiro: **96%**.'
+						},
+						{
+							etapa: 1,
+							texto:
+								'Entre as redes, a variação também é pequena: **99,4%** das escolas estaduais, 99,3% das municipais, 97,8% das federais e **96,6%** das privadas. Escolas rurais (99,1%) e urbanas (98,6%) ficam no mesmo patamar, e todas as tipologias de localização diferenciada, como terras indígenas e comunidades quilombolas, passam de 98%. Mas o registro não diz se as aulas dialogam com os saberes, as línguas e as culturas de cada comunidade.'
+						}
+					]
+				},
+				{
+					tipo: 'texto',
+					titulo: 'Como está o ensino de Artes nas escolas indígenas?',
+					paragrafos: [
+						'Das 178.772 escolas de educação básica, 3.712 são indígenas, e a Região Norte reúne 65,2% delas. Amazonas, Roraima, Maranhão, Pará e Acre concentram as maiores quantidades; em Roraima, as escolas indígenas são 48% das escolas estaduais.',
+						'Entre as escolas indígenas de Ensino Fundamental e Médio, 98,1% registram turmas de Artes, ante 98,8% das não indígenas. Em 24 das 26 UFs com escolas indígenas, ao menos 90% delas registram o componente; o Rio Grande do Sul tem o menor índice (79,4%). O Censo Escolar, porém, não informa as linguagens abordadas, o uso de línguas indígenas nem a participação de mestres e lideranças.'
+					],
+					destaque: { valor: '98,1%', legenda: 'das escolas indígenas de Ensino Fundamental e Médio registram turmas de Artes' }
+				},
+				{
+					tipo: 'texto',
+					titulo: 'Espaços, bibliotecas e materiais',
+					paragrafos: [
+						'Ter a disciplina não significa ter onde praticá-la. Só 6% das escolas têm ateliê de artes, e salas de música e estúdios de dança estão em menos de 3%: as atividades dependem de espaços compartilhados, como salas de leitura (31%) e salas multiuso (12%).',
+						'63% das escolas não têm biblioteca, e, entre as que têm, 57% não contam com profissional de biblioteca. 46% das escolas têm materiais artísticos e 26% têm instrumentos musicais.',
+						'Fora do Censo Escolar, a pesquisa Hábitos Culturais (Fundação Itaú/Datafolha) mostra que 41% das pessoas de 16 a 65 anos fizeram cursos ou atividades de formação artística durante o período escolar. A escola pública é o principal local relatado, por 69% delas.'
+					],
+					destaque: { valor: '63%', legenda: 'das escolas não possuem biblioteca' },
+					semForma: true
+				},
+				{
+					tipo: 'grafico',
+					id: 'materiais-diversidade',
+					grafico: 'BarrasRanking',
+					formatoDados: '{ data: { label, value }[] }, em % das escolas',
+					props: {
+						title: 'Menos de 3% das escolas têm materiais sobre culturas indígenas e quilombolas',
+						subtitle: 'Escolas com materiais pedagógicos sobre diversidade cultural e relações étnico-raciais, em %, 2025',
+						source: FONTE_ESCOLAR,
+						formatValue: pctPontos(1),
+						valueLabel: 'Escolas (%)',
+						categoryLabel: 'Material'
+					},
+					passos: [
+						{
+							etapa: 0,
+							destaque: 'Material étnico-racial',
+							texto:
+								'E os materiais que tratam da diversidade cultural são poucos. Os voltados às relações étnico-raciais estão em **23,7%** das escolas.'
+						},
+						{
+							etapa: 1,
+							destaque: 'Material indígena',
+							texto:
+								'Os específicos sobre culturas indígenas (**2,3%**) e quilombolas (**1,1%**) são ainda mais raros: menos de **3%** das escolas têm materiais sobre essas culturas.'
+						}
+					]
+				}
+			],
+			painel: [
+				{
 					id: 'artes-recortes',
 					grafico: 'PontosCobertura',
 					formatoDados: '{ data: { group, label, value }[] }, em % das escolas de Ensino Fundamental ou Médio',
@@ -101,29 +185,9 @@ export const eixo4: EixoConfig = {
 						valueLabel: 'Escolas com Artes (%)',
 						categoryLabel: 'Categoria',
 						groupLabel: 'Recorte'
-					},
-					passos: [
-						{
-							etapa: 0,
-							texto:
-								'**98,8%** das escolas que ofertam Ensino Fundamental ou Médio registram turmas de Artes. A cobertura passa de 96% em todas as UFs, com as maiores taxas no Piauí e no Ceará e a menor no Rio de Janeiro.'
-						},
-						{
-							etapa: 1,
-							destaque: 'Privada',
-							texto:
-								'Entre as redes, a variação é pequena: **99,4%** das escolas estaduais, 99,3% das municipais, 97,8% das federais e **96,6%** das privadas.'
-						},
-						{
-							etapa: 2,
-							destaque: 'Terra indígena',
-							texto:
-								'Nas escolas rurais, o registro chega a 99,1%, e em todas as localizações diferenciadas passa de 98%. Mas o registro não diz se as aulas dialogam com os saberes, as línguas e as culturas de cada comunidade.'
-						}
-					]
+					}
 				},
 				{
-					tipo: 'grafico',
 					id: 'espacos',
 					grafico: 'BarrasRanking',
 					formatoDados: '{ data: { label, value }[] }, em % das escolas',
@@ -134,57 +198,6 @@ export const eixo4: EixoConfig = {
 						formatValue: pctPontos(0),
 						valueLabel: 'Escolas (%)',
 						categoryLabel: 'Espaço'
-					},
-					passos: [
-						{
-							etapa: 0,
-							texto:
-								'Ter a disciplina não significa ter onde praticá-la. A infraestrutura escolar para Artes é feita sobretudo de espaços compartilhados: salas de leitura (**31%**) e salas multiuso (12%).'
-						},
-						{
-							etapa: 1,
-							destaque: 'Ateliê de artes',
-							texto:
-								'Só **6%** das escolas têm ateliê de artes, e salas de música e estúdios de dança estão em menos de **3%**. As atividades dependem da adaptação de espaços que já existem.'
-						}
-					]
-				},
-				{
-					tipo: 'texto',
-					titulo: 'Bibliotecas, materiais e diversidade',
-					paragrafos: [
-						'63% das escolas não têm biblioteca, e, entre as que têm, 57% não contam com profissional de biblioteca. 46% das escolas têm materiais artísticos e 26% têm instrumentos musicais.',
-						'Materiais pedagógicos voltados às relações étnico-raciais estão em 24% das escolas; os específicos sobre culturas indígenas e quilombolas, em menos de 3%.'
-					],
-					destaque: { valor: '63%', legenda: 'das escolas não possuem biblioteca' },
-					semForma: true
-				}
-			],
-			painel: [
-				{
-					id: 'artes-uf',
-					grafico: 'MapaHexagonalClasses',
-					formatoDados: '{ values: { uf, value }[], breaks }, em % das escolas',
-					props: {
-						title: 'A cobertura de Artes passa de 96% em todas as UFs',
-						subtitle: 'Escolas de Ensino Fundamental ou Médio com turmas do componente curricular de Artes, em %, por UF, 2025',
-						source: FONTE_ESCOLAR,
-						classLabels: ['Até 98%', 'De 98% a 99%', 'De 99% a 99,5%', 'Mais de 99,5%'],
-						formatValue: pctPontos(1),
-						valueLabel: 'Escolas com Artes (%)'
-					}
-				},
-				{
-					id: 'materiais-diversidade',
-					grafico: 'BarrasRanking',
-					formatoDados: '{ data: { label, value }[] }, em % das escolas',
-					props: {
-						title: 'Menos de 3% das escolas têm materiais sobre culturas indígenas e quilombolas',
-						subtitle: 'Escolas com materiais pedagógicos sobre diversidade cultural e relações étnico-raciais, em %, 2025',
-						source: FONTE_ESCOLAR,
-						formatValue: pctPontos(0),
-						valueLabel: 'Escolas (%)',
-						categoryLabel: 'Material'
 					}
 				}
 			]
@@ -223,37 +236,51 @@ export const eixo4: EixoConfig = {
 						{
 							etapa: 1,
 							texto:
-								'Uma resolução do Conselho Nacional de Educação de agosto de 2026 determina que Artes Visuais, Dança, Música e Teatro passem a ser ministrados, progressivamente, por profissionais com licenciatura específica.'
+								'A Resolução CNE/CEB nº 5, de agosto de 2026, determina que Artes Visuais, Dança, Música e Teatro passem a ser ministrados, progressivamente, por profissionais com licenciatura específica, com ao menos dois componentes do campo da Arte em cada ano do Ensino Fundamental e do Ensino Médio.'
 						}
 					]
 				},
 				{
+					tipo: 'texto',
+					titulo: 'Qual é o perfil dos docentes que ensinam Artes?',
+					paragrafos: [
+						'O perfil acompanha o do professorado da educação básica, com mais mulheres: 87% dos docentes que lecionam Artes são mulheres, ante 75% no conjunto dos docentes. Há também mais pessoas pretas ou pardas que no quadro geral, mas cerca de um quarto dos registros não declara cor ou raça.',
+						'A formação continuada em diversidade cultural ainda alcança poucos: em 2025, só 1,5% dos docentes da educação básica tinham formação continuada em educação afro-brasileira, e 0,4% em educação indígena.'
+					],
+					destaque: { valor: '87%', legenda: 'dos docentes que lecionam Artes são mulheres, ante 75% no conjunto dos docentes' },
+					semForma: true
+				},
+				{
 					tipo: 'grafico',
-					id: 'docentes-raca',
-					grafico: 'BolhasComparadas',
-					formatoDados: '{ data: { scope, category, share }[] }, share entre 0 e 1: grupo = docentes de Artes, referência = todos os docentes',
+					id: 'licenciaturas-uf',
+					grafico: 'MapaHexagonalClasses',
+					formatoDados: '{ values: { uf, value }[], breaks }: cursos de licenciatura em Artes por UF',
+					caberNaTela: true,
 					props: {
-						title: 'Mais pessoas negras entre os professores de Artes',
-						subtitle: 'Docentes do Ensino Fundamental e Médio por cor ou raça, em %, 2023',
-						source: 'Fonte: Censo Escolar/Inep (2023).',
-						scopeLabels: { grupo: 'Docentes de Artes', referencia: 'Todos os docentes' },
-						categoryLabel: 'Cor ou raça'
+						title: 'As licenciaturas em Artes se concentram no Sul e no Sudeste',
+						subtitle: 'Cursos de licenciatura em Artes (artes visuais, dança, música e teatro), por UF, 2024',
+						source: `${FONTE_SUPERIOR} (2024).`,
+						classLabels: ['Até 5', 'De 6 a 10', 'De 11 a 20', 'Mais de 20'],
+						formatValue: inteiro,
+						valueLabel: 'Licenciaturas'
 					},
 					passos: [
 						{
 							etapa: 0,
 							texto:
-								'Entre os docentes de Artes, **38%** se declaram pretos ou pardos e 34% brancos. São também majoritariamente mulheres: **87%**, contra 75% no conjunto dos docentes.'
+								'Formar professores de Artes depende das licenciaturas. Em 2024, eram **363** cursos de licenciatura em artes visuais, dança, música e teatro, que formaram cerca de **7 mil** pessoas.'
 						},
 						{
 							etapa: 1,
+							destaque: 'Sudeste',
 							texto:
-								'No conjunto dos docentes, predominam os brancos (**41%**). O recorte pede cautela: cerca de um quarto dos registros não declara cor ou raça.'
+								'A oferta se concentra em poucos estados: São Paulo tem **77** cursos, seguido do Rio Grande do Sul (36), do Paraná (31) e de Minas Gerais (29). Sul e Sudeste reúnem **62%** das licenciaturas.'
 						},
 						{
-							etapa: 2,
+							etapa: 1,
+							destaque: 'Norte',
 							texto:
-								'A formação continuada em diversidade cultural alcança poucos: **1,5%** dos docentes da educação básica têm formação em educação afro-brasileira, e **0,4%** em educação indígena.'
+								'Em nove UFs, há no máximo cinco licenciaturas, e em parte delas só um ou dois dos quatro componentes são oferecidos. Artes Visuais concentra a maior oferta, seguida de Música; Dança tem a menor. Formar professores de Arte exige ampliar a oferta e assegurar as quatro linguagens nos territórios.'
 						}
 					]
 				}
@@ -270,6 +297,18 @@ export const eixo4: EixoConfig = {
 						classLabels: ['Até 15%', 'De 15% a 25%', 'De 25% a 30%', 'Mais de 30%'],
 						formatValue: pctPontos(0),
 						valueLabel: 'Docentes em Artes (%)'
+					}
+				},
+				{
+					id: 'docentes-raca',
+					grafico: 'BolhasComparadas',
+					formatoDados: '{ data: { scope, category, share }[] }, share entre 0 e 1: grupo = docentes de Artes, referência = todos os docentes',
+					props: {
+						title: 'Mais pessoas negras entre os professores de Artes',
+						subtitle: 'Docentes do Ensino Fundamental e Médio por cor ou raça, em %, 2023',
+						source: 'Fonte: Censo Escolar/Inep (2023).',
+						scopeLabels: { grupo: 'Docentes de Artes', referencia: 'Todos os docentes' },
+						categoryLabel: 'Cor ou raça'
 					}
 				}
 			]
@@ -311,31 +350,7 @@ export const eixo4: EixoConfig = {
 						{
 							etapa: 3,
 							texto:
-								'Mas o resto do ensino superior cresceu junto: a área manteve-se em torno de **4,4%** das vagas de graduação. O crescimento veio da educação a distância.'
-						}
-					]
-				},
-				{
-					tipo: 'grafico',
-					id: 'ead',
-					grafico: 'BolhasComparadas',
-					formatoDados: '{ data: { scope, category, share }[] }, share entre 0 e 1: grupo = 2024, referência = 2015',
-					props: {
-						title: 'Sete em cada dez vagas já são a distância',
-						subtitle: 'Vagas de graduação em Arte e Cultura por modalidade, em %, 2015 e 2024',
-						source: FONTE_SUPERIOR,
-						scopeLabels: { grupo: '2024', referencia: '2015' },
-						categoryLabel: 'Modalidade'
-					},
-					passos: [
-						{
-							etapa: 1,
-							texto: 'Em 2015, a oferta estava concentrada na modalidade presencial: só **4%** das vagas eram a distância.'
-						},
-						{
-							etapa: 2,
-							texto:
-								'Em 2024, eram **71%**. A EaD chegou a quase todas as UFs (o Amapá é a exceção, só com cursos presenciais), mas depende de internet, equipamentos e acompanhamento que nem todos têm.'
+								'Mas o resto do ensino superior cresceu junto: a área manteve-se em torno de **4,4%** das vagas de graduação. O crescimento veio da educação a distância: em 2024, **71%** das vagas da área eram EaD, contra 4% em 2015.'
 						}
 					]
 				},
@@ -363,6 +378,11 @@ export const eixo4: EixoConfig = {
 							etapa: 1,
 							texto:
 								'Na Região Norte, o tempo mediano até o curso mais próximo é de **2h54min**; no Amazonas, **8h27min**. No Sudeste, é de **43 minutos**, quatro vezes menos.'
+						},
+						{
+							etapa: 1,
+							texto:
+								'A educação a distância ampliou o alcance potencial da graduação: em 2024, ela já compunha a oferta em quase todas as UFs, e só o Amapá tinha apenas cursos presenciais. Mas ela não substitui internet, equipamentos, acompanhamento pedagógico e infraestrutura, e não eliminou as diferenças territoriais de acesso.'
 						}
 					]
 				}
@@ -394,6 +414,18 @@ export const eixo4: EixoConfig = {
 						categoryLabel: 'Área',
 						barHeight: 20
 					}
+				},
+				{
+					id: 'ead',
+					grafico: 'BolhasComparadas',
+					formatoDados: '{ data: { scope, category, share }[] }, share entre 0 e 1: grupo = 2024, referência = 2015',
+					props: {
+						title: 'Sete em cada dez vagas já são a distância',
+						subtitle: 'Vagas de graduação em Arte e Cultura por modalidade, em %, 2015 e 2024',
+						source: FONTE_SUPERIOR,
+						scopeLabels: { grupo: '2024', referencia: '2015' },
+						categoryLabel: 'Modalidade'
+					}
 				}
 			]
 		},
@@ -401,7 +433,7 @@ export const eixo4: EixoConfig = {
 			numero: 4,
 			pergunta: 'Quem conclui os cursos superiores de Arte e Cultura?',
 			resumo:
-				'Em Arte e Cultura, a relação entre concluintes e ingressantes supera a do conjunto da educação superior. Os concluintes se concentram no Sudeste e são mais brancos que a média.',
+				'Em Arte e Cultura, a relação entre concluintes e ingressantes supera a do conjunto da educação superior, nas cinco regiões. Os concluintes se concentram no Sudeste.',
 			secoes: [
 				{
 					tipo: 'grafico',
@@ -429,42 +461,12 @@ export const eixo4: EixoConfig = {
 						},
 						{
 							texto:
-								'Desde 2017, a área fica acima da média. Em 2024, o contraste é maior no Sudeste (**33**, contra 27 nos cursos em geral) e no Nordeste; no Norte, as duas relações empatam em 25.'
+								'Desde 2017, a área fica acima da média. Em 2024, a diferença foi de **4** concluintes a cada 100 ingressantes.'
 						}
 					]
 				},
 				{
 					tipo: 'grafico',
-					id: 'concluintes-raca',
-					grafico: 'BolhasComparadas',
-					formatoDados: '{ data: { scope, category, share }[] }, share entre 0 e 1: grupo = Arte e Cultura, referência = todos os cursos',
-					props: {
-						title: 'Quem conclui Arte e Cultura é mais branco que a média',
-						subtitle: 'Concluintes de cursos superiores por cor ou raça, em %, 2024',
-						source: FONTE_SUPERIOR,
-						scopeLabels: { grupo: 'Arte e Cultura', referencia: 'Todos os cursos' },
-						categoryLabel: 'Cor ou raça'
-					},
-					passos: [
-						{
-							etapa: 0,
-							texto:
-								'Entre os concluintes de Arte e Cultura, **52%** se declaram brancos e 25% pardos. **53%** estão no Sudeste, e São Paulo sozinho forma 3 em cada 10.'
-						},
-						{
-							etapa: 1,
-							texto: 'No conjunto dos cursos, os brancos são 46% e os pardos, **30%**.'
-						},
-						{
-							etapa: 2,
-							texto:
-								'Nas instituições públicas, porém, as ações afirmativas pesam: **57%** dos concluintes de Arte e Cultura ingressaram por cotas, sobretudo de escola pública e de cor ou raça.'
-						}
-					]
-				}
-			],
-			painel: [
-				{
 					id: 'concluintes-regiao',
 					grafico: 'LinhasAntesDepois',
 					formatoDados: '{ data: { label, before, after }[] }: concluintes a cada 100 ingressantes; before = todos os cursos, after = Arte e Cultura',
@@ -479,22 +481,66 @@ export const eixo4: EixoConfig = {
 						formatValue: inteiro,
 						formatChange: (v: number) => `${v >= 0 ? '+' : '−'}${inteiro(Math.abs(v))}`,
 						formatTick: inteiro
+					},
+					passos: [
+						{
+							etapa: 0,
+							texto:
+								'Nos cursos em geral, a relação fica entre **25** e **28** concluintes a cada 100 ingressantes em todas as regiões.'
+						},
+						{
+							etapa: 1,
+							destaque: 'Sudeste',
+							texto:
+								'Em Arte e Cultura, ela é maior nas cinco regiões. O contraste é maior no Sudeste (**33**, contra 27) e no Nordeste (**32**, contra 28).'
+						},
+						{
+							etapa: 2,
+							destaque: 'Norte',
+							texto:
+								'No Norte, as duas relações praticamente empatam, em **25**. E quem conclui está concentrado: **53%** dos concluintes de Arte e Cultura estão no Sudeste, e São Paulo sozinho forma 3 em cada 10; com Rio de Janeiro, Minas Gerais e Paraná, reúne quase três quintos dos concluintes do país.'
+						}
+					]
+				},
+				{
+					tipo: 'texto',
+					titulo: 'Quem conclui os cursos de Arte e Cultura?',
+					paragrafos: [
+						'Os concluintes de Arte e Cultura são, na maioria, mulheres (61,5%) e jovens: os de até 29 anos são a maior parcela, como no conjunto da educação superior. A área tem mais pessoas brancas e menos pretas e pardas entre os concluintes que o total dos cursos.',
+						'Nas instituições públicas, 57% dos concluintes de Arte e Cultura ingressaram por cotas, sobretudo pelos critérios de escola pública e de cor ou raça.'
+					],
+					destaque: { valor: '57%', legenda: 'dos concluintes de Arte e Cultura em instituições públicas ingressaram por cotas' },
+					semForma: true
+				}
+			],
+			painel: [
+				{
+					id: 'concluintes-raca',
+					grafico: 'BolhasComparadas',
+					formatoDados: '{ data: { scope, category, share }[] }, share entre 0 e 1: grupo = Arte e Cultura, referência = todos os cursos',
+					props: {
+						title: 'Quem conclui Arte e Cultura é mais branco que a média',
+						subtitle: 'Concluintes de cursos superiores por cor ou raça, em %, 2024',
+						source: FONTE_SUPERIOR,
+						scopeLabels: { grupo: 'Arte e Cultura', referencia: 'Todos os cursos' },
+						categoryLabel: 'Cor ou raça'
 					}
 				}
 			]
 		}
 	],
 	destaque: {
-		grafico: 'vagas',
-		texto:
-			'As vagas de graduação em Arte e Cultura cresceram **171,5%** entre 2015 e 2024, sobretudo a distância, mas seguem em torno de **4,4%** do total de vagas.'
+		grafico: 'docentes-formacao-uf',
+		texto: 'O ensino de Artes na educação básica conta com poucos professores especializados na área.',
+		titulo: 'Em 2023, apenas 8,2% dos docentes que lecionavam Artes tinham formação específica na área',
+		subtitulo: 'Porcentagem de docentes que lecionam Artes no Ensino Fundamental e Médio com formação específica, 2023'
 	},
 	fechamento: {
 		titulo: 'Agenda para o Plano Nacional de Cultura',
 		paragrafos: [
 			'Os dados deste eixo mostram que a presença de Artes já é amplamente registrada na educação básica e que a oferta de formação superior cresceu nos últimos anos. Mas presença não significa condições adequadas de oferta, e as oportunidades seguem distribuídas de forma desigual entre territórios, modalidades, instituições e grupos sociais.',
 			'Escolas indígenas e quilombolas registram o componente de Artes, mas os dados não permitem saber em que medida conteúdos, materiais e práticas incorporam línguas, conhecimentos e expressões culturais próprias. O desafio até 2036 não é apenas ampliar escolas, cursos ou vagas: é assegurar uma formação em arte e cultura regular, qualificada, territorialmente equilibrada, diversa e acessível.',
-			'Para acompanhar esses avanços, é preciso medir a carga horária e a continuidade das aulas de Artes, a permanência e a conclusão dos estudantes, a passagem da formação para o trabalho no campo cultural e a participação de mestres, mestras e espaços culturais em processos educativos.'
+			'É necessário avançar em indicadores que qualifiquem a formação de professores, o ensino e a aprendizagem: a carga horária e a continuidade das aulas de Artes, a permanência e a conclusão dos estudantes, a passagem da formação para o trabalho no campo cultural e a participação de mestres, mestras e espaços culturais em processos educativos.'
 		]
 	},
 	glossario: glossarioEixo4,

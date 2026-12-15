@@ -144,8 +144,12 @@
 	// --- Gráfico -----------------------------------------------------------
 
 	/** No celular, uma série longa ainda soma as colunas, como na narrativa. */
+	let colunasMatriz = $derived(((propsBase as { columns?: unknown[] }).columns ?? []).length);
 	let agrupado = $derived(
-		tabela.filtraGrafico && !desktop.current && !!secao.agruparNoCelular && linhas.length > 12
+		tabela.filtraGrafico &&
+			!desktop.current &&
+			!!secao.agruparNoCelular &&
+			(linhas.length > 12 || colunasMatriz > 12)
 	);
 
 	let propsGrafico = $derived.by(() => {
@@ -287,7 +291,7 @@
 			{#if agrupado}
 				<figcaption class="nota">
 					Nesta tela, o gráfico soma os anos de {secao.agruparNoCelular} em {secao.agruparNoCelular}; a tabela
-					mostra cada ano. Escolha um período mais curto para ver ano a ano.
+					mostra cada ano.{#if tabela.tempo} Escolha um período mais curto para ver ano a ano.{/if}
 				</figcaption>
 			{/if}
 			{#if !tabela.filtraGrafico && filtrado}

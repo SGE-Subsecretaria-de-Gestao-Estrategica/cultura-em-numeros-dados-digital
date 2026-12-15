@@ -1,0 +1,28 @@
+{
+ "status": "oficial",
+ "nota": "Gráfico 3.29 do Eixo 3 (Ibram, Cadastro de Pontos de Memória).",
+ "props": {
+  "data": [
+   {
+    "label": "Sudeste",
+    "value": 209
+   },
+   {
+    "label": "Nordeste",
+    "value": 176
+   },
+   {
+    "label": "Sul",
+    "value": 54
+   },
+   {
+    "label": "Norte",
+    "value": 51
+   },
+   {
+    "label": "Centro-Oeste",
+    "value": 35
+   }
+  ]
+ }
+}

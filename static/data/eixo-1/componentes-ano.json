@@ -1,0 +1,12 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 1 (Componentes do SNC criados por ano, 2015 a 2025, p. 46; Plataforma do SNC).",
+ "props": {
+  "years": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+  "panels": [
+   { "label": "Conselhos de Cultura", "note": "1.514 criados", "values": [109, 57, 114, 77, 68, 112, 130, 204, 345, 198, 100] },
+   { "label": "Planos de Cultura", "note": "996 criados", "values": [35, 81, 32, 41, 42, 61, 35, 70, 188, 306, 105] },
+   { "label": "Fundos de Cultura", "note": "1.521 criados", "values": [105, 66, 109, 58, 49, 135, 118, 195, 366, 214, 106] }
+  ]
+ }
+}

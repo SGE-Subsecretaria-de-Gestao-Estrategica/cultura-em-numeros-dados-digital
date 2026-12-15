@@ -1,0 +1,121 @@
+{
+ "status": "oficial",
+ "nota": "Gráfico 3.9 do Eixo 3 (Iphan, INRC). Oito projetos sem informação de localização ficam de fora.",
+ "props": {
+  "values": [
+   {
+    "uf": "MG",
+    "value": 21
+   },
+   {
+    "uf": "PE",
+    "value": 21
+   },
+   {
+    "uf": "PA",
+    "value": 20
+   },
+   {
+    "uf": "RJ",
+    "value": 16
+   },
+   {
+    "uf": "BA",
+    "value": 15
+   },
+   {
+    "uf": "MA",
+    "value": 10
+   },
+   {
+    "uf": "RN",
+    "value": 9
+   },
+   {
+    "uf": "GO",
+    "value": 9
+   },
+   {
+    "uf": "RS",
+    "value": 9
+   },
+   {
+    "uf": "ES",
+    "value": 9
+   },
+   {
+    "uf": "SC",
+    "value": 8
+   },
+   {
+    "uf": "SP",
+    "value": 8
+   },
+   {
+    "uf": "DF",
+    "value": 7
+   },
+   {
+    "uf": "TO",
+    "value": 7
+   },
+   {
+    "uf": "SE",
+    "value": 7
+   },
+   {
+    "uf": "MS",
+    "value": 6
+   },
+   {
+    "uf": "AC",
+    "value": 6
+   },
+   {
+    "uf": "PI",
+    "value": 6
+   },
+   {
+    "uf": "AL",
+    "value": 5
+   },
+   {
+    "uf": "AM",
+    "value": 5
+   },
+   {
+    "uf": "MT",
+    "value": 4
+   },
+   {
+    "uf": "CE",
+    "value": 4
+   },
+   {
+    "uf": "AP",
+    "value": 4
+   },
+   {
+    "uf": "PB",
+    "value": 3
+   },
+   {
+    "uf": "PR",
+    "value": 2
+   },
+   {
+    "uf": "RR",
+    "value": 1
+   },
+   {
+    "uf": "RO",
+    "value": 0
+   }
+  ],
+  "breaks": [
+   3,
+   6,
+   10
+  ]
+ }
+}

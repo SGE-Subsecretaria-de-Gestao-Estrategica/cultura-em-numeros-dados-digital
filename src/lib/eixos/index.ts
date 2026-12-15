@@ -17,9 +17,9 @@ export const NOMES_EIXOS = [
 	'Gestão e Participação Social',
 	'Fomento à Cultura',
 	'Patrimônio e Memória',
-	'Formação e Capacitação',
-	'Infraestrutura e Espaços Culturais',
-	'Economia Criativa e Proteção Social',
+	'Formação',
+	'Infraestrutura, Equipamentos e Espaços Culturais',
+	'Economia Criativa, Economia Solidária, Trabalho, Emprego, Renda e Proteção Social',
 	'Cultura, Bem Viver e Ação Climática',
 	'Cultura Digital e Direitos Digitais'
 ];
@@ -55,9 +55,17 @@ export function graficosDoPainel(eixo: EixoConfig): { capitulo: Capitulo; grafic
 
 /** O gráfico de destaque do eixo, que aparece na página inicial. */
 export function graficoDestaque(eixo: EixoConfig): SecaoGrafico {
-	const secao = graficosDoEixo(eixo).find((s) => s.id === eixo.destaque.grafico);
-	if (!secao) throw new Error(`Eixo ${eixo.numero}: o gráfico de destaque "${eixo.destaque.grafico}" não existe.`);
-	return secao;
+	const { grafico, titulo, subtitulo } = eixo.destaque;
+	const narrativa = graficosDoEixo(eixo).find((s) => s.id === grafico);
+	const painel = eixo.capitulos.flatMap((c) => c.painel ?? []).find((g) => g.id === grafico);
+	// Um gráfico só do painel não tem passos: na página inicial ele já aparece completo.
+	const secao: SecaoGrafico | undefined = narrativa ?? (painel && { ...painel, tipo: 'grafico', passos: [] });
+	if (!secao) throw new Error(`Eixo ${eixo.numero}: o gráfico de destaque "${grafico}" não existe.`);
+	if (!titulo && !subtitulo) return secao;
+	return {
+		...secao,
+		props: { ...secao.props, ...(titulo && { title: titulo }), ...(subtitulo && { subtitle: subtitulo }) }
+	};
 }
 
 /**
