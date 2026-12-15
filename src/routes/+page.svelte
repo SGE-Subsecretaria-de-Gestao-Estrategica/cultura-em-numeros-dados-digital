@@ -384,8 +384,8 @@
 		display: inline-block;
 		padding: 0.7rem 1.25rem;
 		border-radius: 999px;
-		background: var(--eixo-numero);
-		color: var(--ink);
+		background: var(--eixo-primary);
+		color: var(--eixo-ink);
 		font-weight: 700;
 		text-decoration: none;
 	}
@@ -434,13 +434,13 @@
 		font-size: 1.05rem;
 	}
 
-	/* O card no amarelo do SNIIC, com a tinta escura. */
+	/* O card no azul do SNIIC, com a tinta clara, como a capa. */
 	.sniic {
 		align-self: start;
 		padding: 1.75rem;
 		border-radius: 8px;
-		background: var(--eixo-numero);
-		color: var(--ink);
+		background: var(--eixo-primary);
+		color: var(--eixo-ink);
 	}
 
 	.sniic p {
