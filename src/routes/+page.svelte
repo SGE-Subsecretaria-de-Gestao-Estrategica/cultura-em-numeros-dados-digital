@@ -434,11 +434,13 @@
 		font-size: 1.05rem;
 	}
 
+	/* O card no azul do SNIIC, com a tinta clara, como a capa. */
 	.sniic {
 		align-self: start;
 		padding: 1.75rem;
-		border-left: 6px solid var(--eixo-secondary);
-		background: var(--paper-muted);
+		border-radius: 8px;
+		background: var(--eixo-primary);
+		color: var(--eixo-ink);
 	}
 
 	.sniic p {
@@ -448,7 +450,7 @@
 
 	.sniic a {
 		font-weight: 700;
-		color: var(--eixo-secondary);
+		color: inherit;
 		overflow-wrap: anywhere;
 	}
 
