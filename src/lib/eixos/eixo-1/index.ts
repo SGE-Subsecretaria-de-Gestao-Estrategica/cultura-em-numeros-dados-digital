@@ -573,6 +573,7 @@ export const eixo1: EixoConfig = {
 		]
 	},
 	glossario: glossarioEixo1,
+	pdf: 'https://drive.google.com/file/d/1GceRtl51R7R6DEIKB0YFU6XiDv4TeSKp/view',
 	fontes:
 		'SIOP, SALIC e Ancine; MSC/SICONFI (Tesouro Nacional) e BB Ágil; Plataforma do SNC (MinC); MUNIC (IBGE); Relatórios das Conferências de Cultura; Registros do PNCC (MinC).'
 };

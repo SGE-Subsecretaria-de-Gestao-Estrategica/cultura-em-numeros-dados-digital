@@ -175,6 +175,8 @@ export type EixoConfig = {
 	/** Os termos, siglas e fontes que aparecem no eixo, explicados. */
 	glossario: TermoGlossario[];
 	fontes: string;
+	/** A publicação impressa do eixo, em PDF (link do Google Drive). */
+	pdf?: string;
 };
 
 /** Eixos ainda sem narrativa: só aparecem no índice. */
@@ -182,6 +184,8 @@ export type EixoResumo = {
 	numero: number;
 	titulo: string;
 	disponivel: boolean;
+	/** A publicação impressa do eixo, em PDF, quando já existe. */
+	pdf?: string;
 };
 
 /** O JSON de dados de um gráfico. */

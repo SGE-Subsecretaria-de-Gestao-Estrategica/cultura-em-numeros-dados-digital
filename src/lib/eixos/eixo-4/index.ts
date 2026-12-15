@@ -544,6 +544,7 @@ export const eixo4: EixoConfig = {
 		]
 	},
 	glossario: glossarioEixo4,
+	pdf: 'https://drive.google.com/file/d/1uKCURMuBHtGdQ1sa1xq83bFqLWaaTg5B/view',
 	fontes:
 		'Censo Escolar e Censo da Educação Superior (Inep); REGIC (IBGE); Pesquisa Hábitos Culturais, 6ª edição (Fundação Itaú/Datafolha).'
 };

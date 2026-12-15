@@ -30,7 +30,7 @@ export const NOMES_EIXOS = [
 export const LISTA_EIXOS: EixoResumo[] = NOMES_EIXOS.map((nome, i) => {
 	const numero = i + 1;
 	const eixo = EIXOS[numero];
-	return { numero, titulo: eixo?.titulo ?? nome, disponivel: eixo !== undefined };
+	return { numero, titulo: eixo?.titulo ?? nome, disponivel: eixo !== undefined, pdf: eixo?.pdf };
 });
 
 export function obterEixo(numero: number): EixoConfig | undefined {

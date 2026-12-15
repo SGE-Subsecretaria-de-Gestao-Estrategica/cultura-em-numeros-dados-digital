@@ -525,6 +525,7 @@ export const eixo6: EixoConfig = {
 		]
 	},
 	glossario: glossarioEixo6,
+	pdf: 'https://drive.google.com/file/d/17Ywrq4QvgPumdQSKDIA1Maf3jCtp1uht/view',
 	fontes:
 		'RAIS e Caged (MTE); PNAD Contínua, SIIC, REGIC e CEMPRE (IBGE); Firjan (2025); Observatório Itaú Cultural (2023); Athias e Hallak Neto (2026).'
 };

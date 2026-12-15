@@ -896,6 +896,7 @@ export const eixo3: EixoConfig = {
 		]
 	},
 	glossario: glossarioEixo3,
+	pdf: 'https://drive.google.com/file/d/1laXVc3DDtbnHFW8YfSA61j7hHGw4TzGU/view',
 	fontes:
 		'Rede de Mestres e Cadastro Nacional de Pontos e Pontões de Cultura (MinC/SCDC); INRC, Bem Brasileiro, processos de tombamento e INDL (Iphan); Cadastro Nacional de Museus e Cadastro de Pontos de Memória (Ibram); Censo Demográfico 2022 (IBGE); Fundação Cultural Palmares; Incra.'
 };
