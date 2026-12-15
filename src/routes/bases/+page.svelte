@@ -7,6 +7,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import ArteCapa from '#lib/components/ArteCapa.svelte';
 	import NavEixo from '#lib/components/NavEixo.svelte';
 	import {
 		BASES,
@@ -79,21 +80,32 @@
 	/>
 </svelte:head>
 
-<div class="pagina" class:com-eixo={!!eixoAtual} style={estiloSniic()}>
-	<!-- A barra nas cores do eixo escolhido, como nos destaques e no painel; sem
-		 narrativa (e sem paleta), nas do SNIIC. -->
-	<div class="nav" style={configEixo ? estiloDoEixo(configEixo.pillarId) : undefined}>
-		<NavEixo eixo={eixoAtual} vista="bases" eixosComBases={EIXOS} />
-	</div>
+<!-- Nas cores do eixo escolhido, como nos destaques e no painel; sem eixo, ou
+	 num eixo sem narrativa (e sem paleta), nas do SNIIC. -->
+<div class="pagina" class:com-eixo={!!eixoAtual} style={configEixo ? estiloDoEixo(configEixo.pillarId) : estiloSniic()}>
+	<NavEixo eixo={eixoAtual} vista="bases" eixosComBases={EIXOS} />
 
-	<header class="cabecalho">
+	<header
+		class="cabecalho"
+		class:com-arte={!!configEixo?.capa}
+		style:--proporcao-arte={configEixo?.capa ? configEixo.capa.largura / configEixo.capa.altura : undefined}
+	>
 		<div class="conteudo">
-			<p class="sobretitulo">Cultura em Números 2026</p>
-			<h1>De onde vêm os dados</h1>
-			<p class="intro">
-				As {BASES.length} bases de dados usadas nos eixos da publicação: quem as produz, o que foi extraído de cada
-				uma, onde aparecem e se já estão no DataCultura, a infraestrutura de dados do Ministério da Cultura.
-			</p>
+			<!-- A arte da capa do eixo, como no cabeçalho do painel de dados. -->
+			{#if configEixo?.capa}
+				<div class="cabecalho-arte">
+					<ArteCapa arte={configEixo.capa} numero={configEixo.numero} />
+				</div>
+			{/if}
+			<div class="cabecalho-texto">
+				<p class="sobretitulo">{#if eixo}Eixo {eixo} · Bases de dados{:else}Cultura em Números 2026{/if}</p>
+				<h1>De onde vêm os dados</h1>
+				<p class="intro">
+					{#if eixo}As {BASES.filter((b) => b.eixo === eixo).length} bases de dados usadas no Eixo {eixo}{:else}As
+						{BASES.length} bases de dados usadas nos eixos da publicação{/if}: quem as produz, o que foi extraído de
+					cada uma, onde aparecem e se já estão no DataCultura, a infraestrutura de dados do Ministério da Cultura.
+				</p>
+			</div>
 		</div>
 	</header>
 
@@ -238,12 +250,6 @@
 		padding: 0 var(--gutter);
 	}
 
-	/* Só leva as cores do eixo para a barra: sem caixa própria, a barra segue
-	   fixa em relação à página. */
-	.nav {
-		display: contents;
-	}
-
 	/* No celular e no tablet, com um eixo escolhido, a barra ganha a segunda
 	   linha, com a troca entre destaques, painel e bases (ver NavEixo). */
 	@media (max-width: 899.98px) {
@@ -256,6 +262,74 @@
 		padding: 3rem 0 2.5rem;
 		background: var(--eixo-primary);
 		color: var(--eixo-ink);
+	}
+
+	/* Com a arte, como no cabeçalho do painel de dados: no celular, encosta na
+	   borda esquerda e é cortada logo abaixo do número, antes do texto; no
+	   desktop, as flores e o número à esquerda, o texto à direita. */
+	.cabecalho.com-arte {
+		padding-top: 0;
+		overflow: hidden;
+	}
+
+	.cabecalho-arte {
+		margin: 0 0 1.5rem calc(-1 * var(--gutter));
+		width: min(100% + var(--gutter), 14rem);
+		max-height: 14rem;
+		overflow: hidden;
+	}
+
+	.cabecalho-arte :global(.arte) {
+		width: 100%;
+		height: auto;
+	}
+
+	@media (min-width: 900px) {
+		.cabecalho.com-arte {
+			padding: 0;
+		}
+
+		.com-arte .conteudo {
+			--altura-arte: clamp(18rem, 24vw, 22rem);
+			display: grid;
+			grid-template-columns: calc(var(--altura-arte) * var(--proporcao-arte)) minmax(0, 1fr);
+			column-gap: clamp(1rem, 4vw, 4rem);
+			min-height: var(--altura-arte);
+		}
+
+		.com-arte .cabecalho-texto {
+			align-self: center;
+			padding-block: 2.5rem;
+		}
+
+		/* Um terço da sobra acima da arte e dois terços abaixo, onde as flores
+		   seguem até a borda; elas não passam do espaço entre as colunas. */
+		.cabecalho-arte {
+			align-self: stretch;
+			display: flex;
+			flex-direction: column;
+			width: auto;
+			max-height: none;
+			margin: 0;
+			overflow: visible;
+			clip-path: inset(-100vh calc(-1 * clamp(1rem, 4vw, 4rem)) -100vh -100vw);
+		}
+
+		.cabecalho-arte::before {
+			content: '';
+			flex: 1;
+		}
+
+		.cabecalho-arte::after {
+			content: '';
+			flex: 2;
+		}
+
+		.cabecalho-arte :global(.arte) {
+			flex: none;
+			width: auto;
+			height: var(--altura-arte);
+		}
 	}
 
 	.sobretitulo {
@@ -452,7 +526,8 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		color: var(--eixo-primary);
+		/* A secundária, legível sobre o fundo claro mesmo no amarelo do Eixo 6. */
+		color: var(--eixo-secondary);
 		font: inherit;
 		text-decoration: underline;
 		cursor: pointer;
