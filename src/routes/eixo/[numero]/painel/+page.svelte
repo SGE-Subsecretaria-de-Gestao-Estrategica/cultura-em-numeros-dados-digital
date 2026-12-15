@@ -55,6 +55,9 @@
 			<p class="intro">
 				Os dados por trás de cada gráfico dos destaques, para filtrar, ordenar e baixar.
 				<a href={resolve(`eixo/${eixo.numero}`)}>Ler os destaques do eixo</a>
+				{#if eixo.pdf}
+					<a href={eixo.pdf} target="_blank" rel="noopener">Baixar o eixo em PDF</a>
+				{/if}
 			</p>
 		</div>
 	</header>
@@ -122,6 +125,9 @@
 
 	<footer class="rodape">
 		<p><strong>Fontes:</strong> {eixo.fontes}</p>
+		{#if eixo.pdf}
+			<p><a href={eixo.pdf} target="_blank" rel="noopener">Baixe o Eixo {eixo.numero} em PDF</a>, como na publicação impressa.</p>
+		{/if}
 		<p>Cultura em Números 2026 · SNIIC</p>
 	</footer>
 </div>
@@ -343,6 +349,11 @@
 			background: var(--paper-muted);
 			font-weight: 700;
 		}
+	}
+
+	.rodape a {
+		color: inherit;
+		font-weight: 700;
 	}
 
 	.rodape {

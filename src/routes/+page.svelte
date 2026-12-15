@@ -69,7 +69,7 @@
 			texto:
 				'Analisa quem acessa, produz e consome cultura no ambiente digital, quais conteúdos brasileiros e expressões da diversidade ganham espaço nas plataformas e que alternativas públicas garantem sua circulação e preservação. Também investiga a proteção dos direitos e a remuneração de autores e artistas em ambiente digital.'
 		}
-	].map((eixo, i) => ({ ...eixo, numero: i + 1, titulo: NOMES_EIXOS[i], disponivel: LISTA_EIXOS[i].disponivel }));
+	].map((eixo, i) => ({ ...eixo, numero: i + 1, titulo: NOMES_EIXOS[i], disponivel: LISTA_EIXOS[i].disponivel, pdf: LISTA_EIXOS[i].pdf }));
 </script>
 
 <svelte:head>
@@ -162,6 +162,9 @@
 						<span class="ir" aria-hidden="true">
 							{eixo.disponivel ? `Ler o Eixo ${eixo.numero}` : 'Em preparação'}
 						</span>
+						{#if eixo.pdf}
+							<a class="pdf" href={eixo.pdf} target="_blank" rel="noopener">Baixar em PDF</a>
+						{/if}
 					</div>
 				</li>
 			{/each}
@@ -697,6 +700,21 @@
 
 	.eixos li:hover .thumb {
 		filter: brightness(0.97);
+	}
+
+	/* Por cima do link do título, que cobre o card inteiro. */
+	.pdf {
+		position: relative;
+		z-index: 2;
+		display: inline-block;
+		margin: 0.75rem 0 0 1.25rem;
+		font-weight: 700;
+		color: var(--ink-muted);
+	}
+
+	.pdf:hover,
+	.pdf:focus-visible {
+		color: var(--eixo-secondary);
 	}
 
 	.numero {

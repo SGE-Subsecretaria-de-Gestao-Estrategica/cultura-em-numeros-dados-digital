@@ -66,6 +66,9 @@
 	<p class="atalho-painel">
 		Prefere ir direto aos números?
 		<a href={resolve(`eixo/${eixo.numero}/painel`)}>Abra o painel de dados</a>, com filtros, ordenação e download.
+		{#if eixo.pdf}
+			Ou <a href={eixo.pdf} target="_blank" rel="noopener">leia o eixo na publicação em PDF</a>.
+		{/if}
 	</p>
 
 	{#each eixo.capitulos as capitulo (capitulo.numero)}
@@ -127,6 +130,9 @@
 
 	<footer class="rodape">
 		<p><strong>Fontes:</strong> {eixo.fontes} <a href={resolve(`/bases?eixo=${eixo.numero}`)}>Ver as bases de dados do eixo</a></p>
+		{#if eixo.pdf}
+			<p><a href={eixo.pdf} target="_blank" rel="noopener">Baixe o Eixo {eixo.numero} em PDF</a>, como na publicação impressa.</p>
+		{/if}
 		<p>Cultura em Números 2026 · SNIIC</p>
 	</footer>
 </div>
