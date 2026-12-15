@@ -120,10 +120,12 @@
 
 		<aside class="sniic">
 			<p>
-				Explore a estrutura completa do novo Plano Nacional de Cultura em:
-				<a href="https://bit.ly/pnc-2026-2036" target="_blank" rel="noopener noreferrer"
-					>bit.ly/pnc-2026-2036</a
-				>
+				Explore a estrutura completa do novo Plano Nacional de Cultura
+				<a
+					href="https://www.gov.br/cultura/pt-br/centrais-de-conteudo/publicacoes/plano-nacional-de-cultura-2025-2035/PNC_digital.pdf"
+					target="_blank"
+					rel="noopener noreferrer">no PDF do Plano, no site do Ministério da Cultura</a
+				>.
 			</p>
 		</aside>
 	</section>
