@@ -1,6 +1,7 @@
 <!--
 	A barra fixa do topo das páginas de um eixo: a marca, o eixo atual, a
-	troca entre a narrativa e o painel de dados, e os oito eixos.
+	troca entre a narrativa e o painel de dados, o link para as bases de dados
+	do eixo e os oito eixos.
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
@@ -28,7 +29,8 @@
 	</div>
 	<div class="vistas">
 		<a href={resolve(`eixo/${eixo.numero}`)} aria-current={vista === 'narrativa' ? 'page' : undefined}>Destaques</a>
-		<a href={resolve(`eixo/${eixo.numero}/painel`)} aria-current={vista === 'painel' ? 'page' : undefined}>Painel de dados</a>
+		<a href={resolve(`eixo/${eixo.numero}/painel`)} aria-current={vista === 'painel' ? 'page' : undefined}>Painel <span class="longo">de dados</span></a>
+		<a href={resolve(`/bases?eixo=${eixo.numero}`)}>Bases <span class="longo">de dados</span></a>
 	</div>
 	<ol>
 		{#each LISTA_EIXOS as e (e.numero)}
@@ -157,7 +159,7 @@
 	}
 
 
-	/* Narrativa e painel: no celular e no tablet não cabem ao lado dos
+	/* Narrativa, painel e bases: no celular e no tablet não cabem ao lado dos
 	   números, e descem para uma segunda linha da barra, de largura inteira. */
 	.vistas {
 		display: flex;
@@ -204,6 +206,19 @@
 
 		.vistas a {
 			flex: 1;
+		}
+	}
+
+	/* Nos celulares, "Painel" e "Bases" sem "de dados", para as três vistas
+	   caberem numa linha; o leitor de tela segue lendo o nome inteiro. */
+	@media (max-width: 420px) {
+		.longo {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 	}
 
