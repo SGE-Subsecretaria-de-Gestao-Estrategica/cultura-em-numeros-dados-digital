@@ -4,6 +4,9 @@ Publicação digital do **Cultura em Números** com data storytelling, construí
 SvelteKit + TypeScript + Vite sobre o
 [`sniic-design-system`](https://www.npmjs.com/package/sniic-design-system).
 
+**No ar:** <https://sge-subsecretaria-de-gestao-estrategica.github.io/cultura-em-numeros-dados-digital/>
+(ver [Publicação](#publicação)).
+
 ## Do que se trata
 
 O **Cultura em Números 2026** é a publicação do SNIIC (Sistema Nacional de
@@ -17,8 +20,12 @@ ao lado revela as suas etapas.
   Cultura, como ler cada eixo, um gráfico de destaque de cada eixo pronto e o
   índice dos 8 eixos (os que ainda não têm narrativa aparecem como "Em
   preparação").
-- **Página do eixo (`/eixo/<n>`):** abertura, principais achados, capítulos com
-  texto e gráficos, e fechamento.
+- **Página do eixo (`/eixo/<n>`):** capa, principais achados, capítulos com
+  texto e gráficos, glossário e fechamento.
+- **Painel de dados (`/eixo/<n>/painel`):** todos os gráficos do eixo, com
+  filtros, tabela e download (veja [Painel de dados](#painel-de-dados)).
+- **Bases de dados (`/bases`):** as bases usadas em cada eixo (veja
+  [Bases de dados](#bases-de-dados)).
 
 Quatro eixos estão prontos (veja [Dados](#dados)):
 
@@ -88,26 +95,40 @@ src/
       tabelas.ts            cada forma de dados como tabela, para o painel
       agrupar.ts            soma de colunas no celular
       index.ts              lista dos 8 eixos e carregamento dos dados
-      eixo-1/index.ts       narrativa do Eixo 1
-      eixo-3/index.ts       narrativa do Eixo 3
-      eixo-4/index.ts       narrativa do Eixo 4
-      eixo-6/index.ts       narrativa do Eixo 6
+      eixo-<n>/index.ts     narrativa do eixo (Eixos 1, 3, 4 e 6)
+      eixo-<n>/capa.ts      arte da capa, com as formas exportadas do impresso
+      eixo-<n>/glossario.ts termos do glossário do eixo
     components/
       Scrolly.svelte        gráfico fixo + passos de texto
-      Explorar.svelte       controles do passo final de exploração livre
-      NavEixo.svelte        barra do topo: eixo, narrativa/painel e os oito eixos
-      PainelGrafico.svelte  filtros, gráfico e tabela de um conjunto no painel
       SecaoGrafico.svelte   liga configuração, dados e etapas; mostra "dados pendentes"
+      Explorar.svelte       controles do passo final de exploração livre
+      GraficoDestaque.svelte gráfico completo fora do scroll (destaque na página inicial)
+      LegendaMapaHexagonal.svelte legenda do mapa hexagonal, à parte do gráfico
+      PainelGrafico.svelte  filtros, gráfico e tabela de um conjunto no painel
+      NavEixo.svelte        barra do topo: eixo, narrativa/painel e os oito eixos
+      Achados.svelte        principais achados, no idioma do impresso
+      Glossario.svelte      glossário com busca
+      ArteCapa.svelte       capa do eixo com a arte de capa.ts
+      Flor, FormaDecorativa, IconeSniic, PadraoPontos   elementos gráficos do impresso
+    attachments/            comportamentos de elementos ({@attach}): revelar ao
+                            entrar na tela, caber na altura do Scrolly, totais visíveis
+    tema.ts                 cores e tema de gráfico de cada eixo
+    destaques.ts            valores em **negrito** dos textos saem grandes, na cor do eixo
     format.ts               formatadores pt-BR
+    styles/global.css       tokens de cor e de fonte
   lib/bases/
     bases.json              cópia da planilha de bases de dados por eixo
     index.ts                tipos e ligação de cada base aos gráficos do site
   routes/
-    +page.svelte            índice dos eixos
+    +page.svelte            página inicial e índice dos eixos
     bases/                  bases de dados de cada eixo (/bases?eixo=<n>)
-    eixo/[numero]/          página de cada eixo (narrativa)
+    eixo/[numero]/          página de cada eixo (narrativa); +error.svelte é o "Em preparação"
     eixo/[numero]/painel/   painel de dados do eixo
-static/data/eixo-<n>/*.json dados de cada gráfico
+static/
+  data/eixo-<n>/*.json      dados de cada gráfico
+  img/eixos/eixo-<n>.webp   imagem de cada eixo no índice da página inicial
+scripts/dados-eixo-<n>.js   geram os JSON a partir dos repositórios de cada eixo
+.github/workflows/deploy.yml  publicação no GitHub Pages
 ```
 
 ## Como funciona uma narrativa
@@ -279,12 +300,17 @@ mesmo eixo.
 ## Novo eixo
 
 1. Crie `src/lib/eixos/eixo-<n>/index.ts` exportando um `EixoConfig`, com o
-   gráfico de `destaque` para a página inicial.
+   gráfico de `destaque` para a página inicial e o `glossario`
+   (em `eixo-<n>/glossario.ts`). Se o impresso tem arte de capa, exporte as
+   formas em `eixo-<n>/capa.ts` e ligue-as em `capa`; sem ela, a capa mostra
+   só o número.
 2. Registre-o em `EIXOS`, em `src/lib/eixos/index.ts`.
 3. Coloque os JSON em `static/data/eixo-<n>/`.
+4. Troque `static/img/eixos/eixo-<n>.webp` pelo gráfico de destaque do eixo,
+   sem textos (800 × 500).
 
-O painel de dados (`/eixo/<n>/painel`) e a exploração livre no fim de cada
-gráfico vêm junto, sem configuração.
+O painel de dados (`/eixo/<n>/painel`), a exploração livre no fim de cada
+gráfico e as páginas do eixo no build do Pages vêm junto, sem configuração.
 
 Desde a 4.2.0, o design system tem paletas para os oito eixos (`pillarId`).
 
@@ -306,7 +332,6 @@ Desde a 4.2.0, o design system tem paletas para os oito eixos (`pillarId`).
 - [ ] **Ordem das fitas.** O `FitasRanqueadasChart` sempre ranqueia as fitas
   (a maior em cima); o gráfico do PDF mantém uma ordem fixa. O layout do core
   já aceita `ranked: false`: falta expor a prop no componente do design system.
-
 - [ ] **Fontes servidas por terceiros.** A Rawline vem da CDN do gov.br e a
   Luckiest Guy do Google Fonts, em `src/routes/+layout.svelte`; se algum sair do
   ar, o texto cai na fonte reserva.
