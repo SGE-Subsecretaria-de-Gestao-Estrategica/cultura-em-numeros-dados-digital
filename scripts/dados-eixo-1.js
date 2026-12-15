@@ -14,7 +14,6 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { eixo1Cores } from 'sniic-design-system';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repositorio = resolve(process.argv[2] ?? resolve(raiz, '../cultura-em-numeros-eixo-1'));
@@ -76,22 +75,20 @@ function gravar(id, nota, props) {
 	const indireto = 'Fomento indireto · teto captado';
 	const direto = 'Fomento direto · valores empenhados';
 	const FONTES = [
-		{ label: 'Lei Rouanet', group: indireto, color: eixo1Cores.sniic.azul, colunas: ['Lei Rouanet'] },
-		{ label: 'Lei do Audiovisual', group: indireto, color: eixo1Cores.sniic.azul, colunas: ['Incentivo (ANCINE)'] },
-		{ label: 'Fundo Setorial do Audiovisual', group: direto, color: eixo1Cores.sniic.rosa, colunas: ['FSA (UO 74912)'] },
-		{ label: 'Lei Paulo Gustavo (LPG)', group: direto, color: eixo1Cores.sniic.rosa, colunas: ['Lei Paulo Gustavo'] },
+		{ label: 'Lei Rouanet', group: indireto, colunas: ['Lei Rouanet'] },
+		{ label: 'Lei do Audiovisual', group: indireto, colunas: ['Incentivo (ANCINE)'] },
+		{ label: 'Fundo Setorial do Audiovisual', group: direto, colunas: ['FSA (UO 74912)'] },
+		{ label: 'Lei Paulo Gustavo (LPG)', group: direto, colunas: ['Lei Paulo Gustavo'] },
 		{
 			label: 'Política Nacional Aldir Blanc (PNAB)',
 			group: direto,
-			color: eixo1Cores.sniic.rosa,
 			colunas: ['PNAB (UO 73120)']
 		},
-		{ label: 'Lei Aldir Blanc (LAB)', group: direto, color: eixo1Cores.sniic.rosa, colunas: ['Lei Aldir Blanc 1'] },
+		{ label: 'Lei Aldir Blanc (LAB)', group: direto, colunas: ['Lei Aldir Blanc 1'] },
 		{
 			label: 'Execução direta da União',
 			note: 'MinC e, em 2019–2022, Cidadania/Turismo',
 			group: direto,
-			color: eixo1Cores.sniic.vermelho,
 			colunas: ['Ministério da Cultura (Órgão 42000)', 'Outros Órgãos (Cidadania/Turismo)']
 		}
 	];

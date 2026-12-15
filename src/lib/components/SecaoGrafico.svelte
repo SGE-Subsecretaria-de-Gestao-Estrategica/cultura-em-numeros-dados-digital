@@ -9,7 +9,7 @@
 	import { caberNaAltura } from '#lib/attachments/caberNaAltura.ts';
 	import { totaisVisiveis } from '#lib/attachments/totaisVisiveis.ts';
 	import { agruparProps } from '#lib/eixos/agrupar.ts';
-	import { GRAFICOS, type Definicao } from '#lib/eixos/graficos.ts';
+	import { GRAFICOS, prepararProps, type Definicao } from '#lib/eixos/graficos.ts';
 	import type { ArquivoDados, SecaoGrafico } from '#lib/eixos/types.ts';
 	import Explorar from './Explorar.svelte';
 	import PadraoPontos from './PadraoPontos.svelte';
@@ -30,12 +30,12 @@
 	// No celular, uma série longa pode ter as colunas somadas em grupos.
 	let agrupado = $derived(
 		agruparProps(
-			{
+			prepararProps(definicao, {
 				pillarId,
 				...secao.props,
 				...(desktop.current ? secao.propsDesktop : secao.propsCelular),
 				...dados?.props
-			},
+			}),
 			desktop.current ? null : secao.agruparNoCelular
 		)
 	);

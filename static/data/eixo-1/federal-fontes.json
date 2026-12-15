@@ -28,7 +28,6 @@
    {
     "label": "Lei Rouanet",
     "group": "Fomento indireto · teto captado",
-    "color": "#4F68DA",
     "values": [
      0.363,
      0.661,
@@ -77,7 +76,6 @@
    {
     "label": "Lei do Audiovisual",
     "group": "Fomento indireto · teto captado",
-    "color": "#4F68DA",
     "values": [
      0.17,
      0.158,
@@ -126,7 +124,6 @@
    {
     "label": "Fundo Setorial do Audiovisual",
     "group": "Fomento direto · valores empenhados",
-    "color": "#EC6596",
     "values": [
      0,
      0.01,
@@ -175,7 +172,6 @@
    {
     "label": "Lei Paulo Gustavo (LPG)",
     "group": "Fomento direto · valores empenhados",
-    "color": "#EC6596",
     "values": [
      0,
      0,
@@ -224,7 +220,6 @@
    {
     "label": "Política Nacional Aldir Blanc (PNAB)",
     "group": "Fomento direto · valores empenhados",
-    "color": "#EC6596",
     "values": [
      0,
      0,
@@ -273,7 +268,6 @@
    {
     "label": "Lei Aldir Blanc (LAB)",
     "group": "Fomento direto · valores empenhados",
-    "color": "#EC6596",
     "values": [
      0,
      0,
@@ -323,7 +317,6 @@
     "label": "Execução direta da União",
     "note": "MinC e, em 2019–2022, Cidadania/Turismo",
     "group": "Fomento direto · valores empenhados",
-    "color": "#D5362A",
     "values": [
      0.661,
      0.824,

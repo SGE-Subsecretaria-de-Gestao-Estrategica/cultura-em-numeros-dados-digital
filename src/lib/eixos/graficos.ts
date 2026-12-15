@@ -86,7 +86,17 @@ export type Definicao = {
 	 * do grupo: os chips do painel usam a mesma cor.
 	 */
 	cores?: (props: Record<string, unknown>) => Record<string, string>;
+	/**
+	 * Junta às props de dados o que é apresentação e fica na configuração,
+	 * como a cor de cada linha: o JSON traz só os dados. Roda logo depois da
+	 * mescla da configuração com o JSON.
+	 */
+	preparar?: (props: Record<string, unknown>) => Record<string, unknown>;
 };
+
+/** As props do gráfico já preparadas, ou as mesmas quando ele não prepara nada. */
+export const prepararProps = (definicao: Definicao, props: Record<string, unknown>) =>
+	definicao.preparar?.(props) ?? props;
 
 /** Uma série, categoria ou linha que a exploração livre deixa realçar. */
 export type Opcao = { id: string; label: string };
@@ -134,6 +144,17 @@ const coresPorCategoria = (props: Record<string, unknown>) =>
 	Object.fromEntries(
 		((props.categories as MapaHexagonalCategoria[] | undefined) ?? []).flatMap((c) => (c.color ? [[c.label, c.color]] : []))
 	);
+
+/**
+ * Pinta cada linha com a cor que a configuração dá ao seu `label` em
+ * `coresDasLinhas`: as cores ficam na configuração, e não no JSON de dados.
+ */
+const coresDasLinhas = (props: Record<string, unknown>) => {
+	const cores = props.coresDasLinhas as Record<string, string> | undefined;
+	if (!cores) return props;
+	const rows = (props.rows as { label: string; color?: string }[] | undefined) ?? [];
+	return { ...props, rows: rows.map((r) => (cores[r.label] ? { ...r, color: cores[r.label] } : r)) };
+};
 
 /** A cor de cada linha que traz a sua, como as fontes da matriz de bolhas. */
 const coresPorLinha = (props: Record<string, unknown>) =>
@@ -190,7 +211,8 @@ export const GRAFICOS = {
 		etapas: fixas(BOLHAS_MATRIZ_STEPS),
 		destaques: porCampo('rows', 'label'),
 		tabela: matrizDeBolhas,
-		cores: coresPorLinha
+		cores: coresPorLinha,
+		preparar: coresDasLinhas
 	},
 	FaixasParticipacao: {
 		componente: as(FaixasParticipacaoChart),

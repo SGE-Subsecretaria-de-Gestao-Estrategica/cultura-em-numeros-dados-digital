@@ -122,7 +122,7 @@ export const eixo1: EixoConfig = {
 							'Investimento federal em cultura por fonte de recurso, em reais correntes, somado a cada cinco anos, e participação (%) de cada fonte no total, 2006–2025'
 					},
 					formatoDados:
-						'{ columns: anos[], rows: { label, note?, group, color, values[], shares[] }[] }: values em bilhões de reais correntes, shares em % do total do ano',
+						'{ columns: anos[], rows: { label, note?, group, values[], shares[] }[] }: values em bilhões de reais correntes, shares em % do total do ano',
 					props: {
 						title: 'Com a LPG e a PNAB, 2023 teve o maior investimento federal da série',
 						subtitle:
@@ -133,7 +133,18 @@ export const eixo1: EixoConfig = {
 						formatValue: bilhoes(1),
 						formatShare: pctPontos(0),
 						labelPosition: 'below',
-						omitZero: true
+						omitZero: true,
+						// Como no impresso: incentivos fiscais em azul, repasses e fundos
+						// em rosa, execução direta em vermelho.
+						coresDasLinhas: {
+							'Lei Rouanet': eixo1Cores.sniic.azul,
+							'Lei do Audiovisual': eixo1Cores.sniic.azul,
+							'Fundo Setorial do Audiovisual': eixo1Cores.sniic.rosa,
+							'Lei Paulo Gustavo (LPG)': eixo1Cores.sniic.rosa,
+							'Política Nacional Aldir Blanc (PNAB)': eixo1Cores.sniic.rosa,
+							'Lei Aldir Blanc (LAB)': eixo1Cores.sniic.rosa,
+							'Execução direta da União': eixo1Cores.sniic.vermelho
+						}
 					},
 					passos: [
 						{

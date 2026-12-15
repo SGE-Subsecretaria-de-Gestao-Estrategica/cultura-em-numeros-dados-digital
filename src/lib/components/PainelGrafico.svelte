@@ -7,7 +7,7 @@
 <script lang="ts">
 	import { MediaQuery } from 'svelte/reactivity';
 	import { agruparProps } from '#lib/eixos/agrupar.ts';
-	import { GRAFICOS, type Definicao } from '#lib/eixos/graficos.ts';
+	import { GRAFICOS, prepararProps, type Definicao } from '#lib/eixos/graficos.ts';
 	import type { LinhaTabela } from '#lib/eixos/tabelas.ts';
 	import { estiloChip } from '#lib/tema.ts';
 	import type { ArquivoDados, GraficoPainel } from '#lib/eixos/types.ts';
@@ -23,12 +23,14 @@
 	const desktop = new MediaQuery('min-width: 900px');
 	let definicao: Definicao = $derived(GRAFICOS[secao.grafico]);
 
-	let propsBase = $derived({
-		pillarId,
-		...secao.props,
-		...(desktop.current ? secao.propsDesktop : undefined),
-		...dados.props
-	});
+	let propsBase = $derived(
+		prepararProps(definicao, {
+			pillarId,
+			...secao.props,
+			...(desktop.current ? secao.propsDesktop : undefined),
+			...dados.props
+		})
+	);
 	let tabela = $derived(definicao.tabela.tabela(propsBase));
 
 	/** A cor de cada série ou grupo no gráfico, para os chips; dos dados completos, para não mudar ao filtrar. */
