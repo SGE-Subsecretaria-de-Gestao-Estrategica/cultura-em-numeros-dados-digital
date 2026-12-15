@@ -6,9 +6,9 @@
 -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import Flor from '#lib/components/Flor.svelte';
+	import ArteCapa from '#lib/components/ArteCapa.svelte';
+	import NavEixo from '#lib/components/NavEixo.svelte';
 	import {
 		BASES,
 		BASES_COPIADAS_EM,
@@ -19,12 +19,16 @@
 		nomeDoEixo,
 		type Base
 	} from '#lib/bases/index.ts';
-	import { estiloSniic } from '#lib/tema.ts';
+	import { LISTA_EIXOS, obterEixo } from '#lib/eixos/index.ts';
+	import { CORES_SNIIC, estiloDoEixo, estiloSniic, paletaDoEixo, tintaSobreCor } from '#lib/tema.ts';
 
 	const EIXOS = [...new Set(BASES.map((b) => b.eixo))].sort((a, b) => a - b);
 	const TIPOS = [...new Set(BASES.map((b) => b.tipo))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
 	let eixo = $derived(Number(page.url.searchParams.get('eixo')) || null);
+	/** O eixo escolhido, para a barra do topo: com ele, a troca entre destaques, painel e bases. */
+	let eixoAtual = $derived(LISTA_EIXOS.find((e) => e.numero === eixo) ?? null);
+	let configEixo = $derived(eixo ? obterEixo(eixo) : undefined);
 	let status = $state('');
 	let tipo = $state('');
 	let busca = $state('');
@@ -65,6 +69,27 @@
 	};
 
 	const classeStatus = (s: string) => `status-${normalizar(s).replace(/\s+/g, '-')}`;
+
+	/**
+	 * As cores dos status, na ordem de STATUS, tiradas da paleta do eixo: a
+	 * secundária e a variante dela para o que já está no DataCultura, a
+	 * principal para o que não está, o destaque para o bloqueado e a variante
+	 * da principal para o que falta confirmar. Sem eixo, as cores do SNIIC.
+	 */
+	let coresStatus = $derived.by(() => {
+		if (!configEixo) {
+			return [CORES_SNIIC.azul, CORES_SNIIC.verde, CORES_SNIIC.laranja, CORES_SNIIC.vermelho, CORES_SNIIC.amarelo];
+		}
+		const p = paletaDoEixo(configEixo.pillarId);
+		return [p.secondary, p.secondaryVariant, p.primary, p.accent, p.primaryVariant];
+	});
+	/** --status-<status> e --status-<status>-tinta, a tinta legível sobre ela. */
+	let estiloStatus = $derived(
+		STATUS.map((st, i) => {
+			const nome = classeStatus(st);
+			return `--${nome}: ${coresStatus[i]}; --${nome}-tinta: ${tintaSobreCor(coresStatus[i])}`;
+		}).join('; ')
+	);
 	const dataCopia = new Date(`${BASES_COPIADAS_EM}T12:00:00`).toLocaleDateString('pt-BR');
 </script>
 
@@ -76,20 +101,32 @@
 	/>
 </svelte:head>
 
-<div class="pagina" style={estiloSniic()}>
-	<nav class="topo" aria-label="Navegação">
-		<a href={resolve('/')} class="marca">Cultura em Números</a>
-		<span class="atual"><span class="flor"><Flor tamanho={18} /></span>Bases de dados</span>
-	</nav>
+<!-- Nas cores do eixo escolhido, como nos destaques e no painel; sem eixo, ou
+	 num eixo sem narrativa (e sem paleta), nas do SNIIC. -->
+<div class="pagina" class:com-eixo={!!eixoAtual} style="{configEixo ? estiloDoEixo(configEixo.pillarId) : estiloSniic()}; {estiloStatus}">
+	<NavEixo eixo={eixoAtual} vista="bases" eixosComBases={EIXOS} />
 
-	<header class="cabecalho">
+	<header
+		class="cabecalho"
+		class:com-arte={!!configEixo?.capa}
+		style:--proporcao-arte={configEixo?.capa ? configEixo.capa.largura / configEixo.capa.altura : undefined}
+	>
 		<div class="conteudo">
-			<p class="sobretitulo">Cultura em Números 2026</p>
-			<h1>De onde vêm os dados</h1>
-			<p class="intro">
-				As {BASES.length} bases de dados usadas nos eixos da publicação: quem as produz, o que foi extraído de cada
-				uma, onde aparecem e se já estão no DataCultura, a infraestrutura de dados do Ministério da Cultura.
-			</p>
+			<!-- A arte da capa do eixo, como no cabeçalho do painel de dados. -->
+			{#if configEixo?.capa}
+				<div class="cabecalho-arte">
+					<ArteCapa arte={configEixo.capa} numero={configEixo.numero} />
+				</div>
+			{/if}
+			<div class="cabecalho-texto">
+				<p class="sobretitulo">{#if eixo}Eixo {eixo} · Bases de dados{:else}Cultura em Números 2026{/if}</p>
+				<h1>De onde vêm os dados</h1>
+				<p class="intro">
+					{#if eixo}As {BASES.filter((b) => b.eixo === eixo).length} bases de dados usadas no Eixo {eixo}{:else}As
+						{BASES.length} bases de dados usadas nos eixos da publicação{/if}: quem as produz, o que foi extraído de
+					cada uma, onde aparecem e se já estão no DataCultura, a infraestrutura de dados do Ministério da Cultura.
+				</p>
+			</div>
 		</div>
 	</header>
 
@@ -219,11 +256,8 @@
 	.pagina {
 		overflow-x: clip;
 		--gutter: 16px;
-		--ingerida: #2e7d4f;
-		--parcial: #d99a1e;
-		--nao-ingerida: var(--neutral-100);
-		--bloqueada: #c13f2b;
-		--confirmar: var(--base-300);
+		/* Altura da navegação fixa (NavEixo). */
+		--sticky-top: 3.25rem;
 	}
 
 	.conteudo {
@@ -232,44 +266,86 @@
 		padding: 0 var(--gutter);
 	}
 
-	.topo {
-		position: sticky;
-		top: 0;
-		z-index: 10;
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		height: 3.25rem;
-		padding: 0 var(--gutter);
-		background: var(--paper);
-		border-bottom: 1px solid var(--rule);
-	}
-
-	.marca {
-		font-weight: 700;
-		color: var(--ink);
-		text-decoration: none;
-		white-space: nowrap;
-	}
-
-	.atual {
-		padding-left: 0.75rem;
-		border-left: 1px solid var(--rule-strong);
-		font-size: 0.9rem;
-		color: var(--ink-muted);
-		white-space: nowrap;
-	}
-
-	.flor {
-		display: inline-flex;
-		margin-right: 0.4rem;
-		vertical-align: -0.2em;
+	/* No celular e no tablet, com um eixo escolhido, a barra ganha a segunda
+	   linha, com a troca entre destaques, painel e bases (ver NavEixo). */
+	@media (max-width: 899.98px) {
+		.com-eixo {
+			--sticky-top: 5.5rem;
+		}
 	}
 
 	.cabecalho {
 		padding: 3rem 0 2.5rem;
 		background: var(--eixo-primary);
 		color: var(--eixo-ink);
+	}
+
+	/* Com a arte, como no cabeçalho do painel de dados: no celular, encosta na
+	   borda esquerda e é cortada logo abaixo do número, antes do texto; no
+	   desktop, as flores e o número à esquerda, o texto à direita. */
+	.cabecalho.com-arte {
+		padding-top: 0;
+		overflow: hidden;
+	}
+
+	.cabecalho-arte {
+		margin: 0 0 1.5rem calc(-1 * var(--gutter));
+		width: min(100% + var(--gutter), 14rem);
+		max-height: 14rem;
+		overflow: hidden;
+	}
+
+	.cabecalho-arte :global(.arte) {
+		width: 100%;
+		height: auto;
+	}
+
+	@media (min-width: 900px) {
+		.cabecalho.com-arte {
+			padding: 0;
+		}
+
+		.com-arte .conteudo {
+			--altura-arte: clamp(18rem, 24vw, 22rem);
+			display: grid;
+			grid-template-columns: calc(var(--altura-arte) * var(--proporcao-arte)) minmax(0, 1fr);
+			column-gap: clamp(1rem, 4vw, 4rem);
+			min-height: var(--altura-arte);
+		}
+
+		.com-arte .cabecalho-texto {
+			align-self: center;
+			padding-block: 2.5rem;
+		}
+
+		/* Um terço da sobra acima da arte e dois terços abaixo, onde as flores
+		   seguem até a borda; elas não passam do espaço entre as colunas. */
+		.cabecalho-arte {
+			align-self: stretch;
+			display: flex;
+			flex-direction: column;
+			width: auto;
+			max-height: none;
+			margin: 0;
+			overflow: visible;
+			clip-path: inset(-100vh calc(-1 * clamp(1rem, 4vw, 4rem)) -100vh -100vw);
+		}
+
+		.cabecalho-arte::before {
+			content: '';
+			flex: 1;
+		}
+
+		.cabecalho-arte::after {
+			content: '';
+			flex: 2;
+		}
+
+		.cabecalho-arte :global(.arte) {
+			flex: none;
+			width: auto;
+			height: var(--altura-arte);
+		}
 	}
 
 	.sobretitulo {
@@ -357,29 +433,30 @@
 		line-height: 1.4;
 	}
 
+	/* As cores vêm de `estiloStatus`, na paleta do eixo. */
 	.status-ingerida {
-		background: var(--ingerida);
-		color: var(--paper);
+		background: var(--status-ingerida);
+		color: var(--status-ingerida-tinta);
 	}
 
 	.status-ingerida-parcialmente {
-		background: var(--parcial);
-		color: var(--ink-strong);
+		background: var(--status-ingerida-parcialmente);
+		color: var(--status-ingerida-parcialmente-tinta);
 	}
 
 	.status-nao-ingerida {
-		background: var(--nao-ingerida);
-		color: var(--paper);
+		background: var(--status-nao-ingerida);
+		color: var(--status-nao-ingerida-tinta);
 	}
 
 	.status-bloqueada {
-		background: var(--bloqueada);
-		color: var(--paper);
+		background: var(--status-bloqueada);
+		color: var(--status-bloqueada-tinta);
 	}
 
 	.status-a-confirmar {
-		background: var(--confirmar);
-		color: var(--ink-strong);
+		background: var(--status-a-confirmar);
+		color: var(--status-a-confirmar-tinta);
 	}
 
 	/* Catálogo */
@@ -398,7 +475,7 @@
 	@media (min-width: 900px) {
 		.filtros {
 			position: sticky;
-			top: 3.25rem;
+			top: var(--sticky-top);
 			z-index: 5;
 		}
 	}
@@ -466,7 +543,8 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		color: var(--eixo-primary);
+		/* A secundária, legível sobre o fundo claro mesmo no amarelo do Eixo 6. */
+		color: var(--eixo-secondary);
 		font: inherit;
 		text-decoration: underline;
 		cursor: pointer;

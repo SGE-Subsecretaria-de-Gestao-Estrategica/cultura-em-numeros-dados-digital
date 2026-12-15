@@ -1,46 +1,76 @@
 <!--
 	A barra fixa do topo das páginas de um eixo: a marca, o eixo atual, a
-	troca entre a narrativa e o painel de dados, o link para as bases de dados
-	do eixo e os oito eixos.
+	troca entre a narrativa, o painel de dados e as bases de dados do eixo, e
+	os oito eixos. Na página de bases sem eixo escolhido, a barra mostra só a
+	marca, "Bases de dados" e os eixos, que levam às bases de cada um.
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { LISTA_EIXOS } from '#lib/eixos/index.ts';
-	import type { EixoConfig } from '#lib/eixos/types.ts';
+	import type { EixoResumo } from '#lib/eixos/types.ts';
 	import Flor from './Flor.svelte';
 
 	type Props = {
-		eixo: EixoConfig;
+		/**
+		 * O eixo atual; nas bases, `null` quando nenhum eixo foi escolhido.
+		 * `disponivel: false` é um eixo sem narrativa, sem destaques nem painel.
+		 */
+		eixo: { numero: number; titulo: string; disponivel?: boolean } | null;
 		/** A página atual; os números dos eixos levam à mesma vista de cada um. */
-		vista: 'narrativa' | 'painel';
+		vista: 'narrativa' | 'painel' | 'bases';
+		/** Nas bases, os eixos que têm bases: só eles viram links. */
+		eixosComBases?: number[];
 	};
 
-	let { eixo, vista }: Props = $props();
+	let { eixo, vista, eixosComBases = [] }: Props = $props();
+
+	/** Para onde o número de um eixo leva, ou `null` quando não há página. */
+	function destino(e: EixoResumo) {
+		if (vista === 'bases') return eixosComBases.includes(e.numero) ? resolve(`/bases?eixo=${e.numero}`) : null;
+		if (!e.disponivel) return null;
+		return resolve(vista === 'painel' ? `eixo/${e.numero}/painel` : `eixo/${e.numero}`);
+	}
 </script>
 
 <nav class="topo" aria-label="Eixos">
 	<div class="identidade">
 		<a href={resolve('/')} class="marca">Cultura em Números</a>
-		<span class="eixo-atual" title="Eixo {eixo.numero}: {eixo.titulo}">
-			<span class="flor"><Flor tamanho={18} /></span>
-			<strong>Eixo {eixo.numero}</strong>
-			{eixo.titulo}
-		</span>
+		{#if eixo}
+			<span class="eixo-atual" title="Eixo {eixo.numero}: {eixo.titulo}">
+				<span class="flor"><Flor tamanho={18} /></span>
+				<strong>Eixo {eixo.numero}</strong>
+				{eixo.titulo}
+			</span>
+		{:else}
+			<span class="eixo-atual"><span class="flor"><Flor tamanho={18} /></span>Bases de dados</span>
+		{/if}
 	</div>
-	<div class="vistas">
-		<a href={resolve(`eixo/${eixo.numero}`)} aria-current={vista === 'narrativa' ? 'page' : undefined}>Destaques</a>
-		<a href={resolve(`eixo/${eixo.numero}/painel`)} aria-current={vista === 'painel' ? 'page' : undefined}>Painel <span class="longo">de dados</span></a>
-		<a href={resolve(`/bases?eixo=${eixo.numero}`)}>Bases <span class="longo">de dados</span></a>
-	</div>
+	{#if eixo}
+		<!-- Sem narrativa (eixos em preparação), destaques e painel ficam
+			 desativados; as bases do eixo existem mesmo assim. -->
+		<div class="vistas">
+			{#if eixo.disponivel !== false}
+				<a href={resolve(`eixo/${eixo.numero}`)} aria-current={vista === 'narrativa' ? 'page' : undefined}>Destaques</a>
+				<a href={resolve(`eixo/${eixo.numero}/painel`)} aria-current={vista === 'painel' ? 'page' : undefined}
+					>Painel <span class="longo">de dados</span></a
+				>
+			{:else}
+				<span class="desativada" title="Em preparação">Destaques</span>
+				<span class="desativada" title="Em preparação">Painel <span class="longo">de dados</span></span>
+			{/if}
+			<a href={resolve(`/bases?eixo=${eixo.numero}`)} aria-current={vista === 'bases' ? 'page' : undefined}
+				>Bases <span class="longo">de dados</span></a
+			>
+		</div>
+	{/if}
 	<ol>
 		{#each LISTA_EIXOS as e (e.numero)}
+			{@const href = destino(e)}
 			<li>
-				{#if e.disponivel}
-					<a href={resolve(vista === 'painel' ? `eixo/${e.numero}/painel` : `eixo/${e.numero}`)} aria-current={e.numero === eixo.numero ? 'page' : undefined}
-						>{e.numero}</a
-					>
+				{#if href}
+					<a {href} aria-current={e.numero === eixo?.numero ? 'page' : undefined}>{e.numero}</a>
 				{:else}
-					<span title="Em preparação">{e.numero}</span>
+					<span title={vista === 'bases' ? 'Sem bases listadas' : 'Em preparação'}>{e.numero}</span>
 				{/if}
 			</li>
 		{/each}
@@ -170,7 +200,8 @@
 		background: var(--paper-muted);
 	}
 
-	.vistas a {
+	.vistas a,
+	.vistas .desativada {
 		padding: 0.2rem 0.75rem;
 		border-radius: 999px;
 		font-size: 0.85rem;
@@ -179,6 +210,11 @@
 		text-align: center;
 		text-decoration: none;
 		white-space: nowrap;
+	}
+
+	.vistas .desativada {
+		color: var(--ink-faint);
+		cursor: default;
 	}
 
 	.vistas a[aria-current='page'] {
@@ -204,7 +240,8 @@
 			width: 100%;
 		}
 
-		.vistas a {
+		.vistas a,
+		.vistas .desativada {
 			flex: 1;
 		}
 	}
