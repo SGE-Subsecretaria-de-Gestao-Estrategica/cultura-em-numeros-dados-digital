@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import { LISTA_EIXOS } from '#lib/eixos/index.ts';
 	import { estiloSniic } from '#lib/tema.ts';
 
@@ -20,7 +21,7 @@
 
 <main class="preparacao" style={estiloSniic()}>
 	<div class="conteudo">
-		<a class="voltar" href="/">← Cultura em Números</a>
+		<a class="voltar" href={resolve('/')}>← Cultura em Números</a>
 		{#if resumo}
 			<p class="rotulo">Eixo {resumo.numero}</p>
 			<h1>{resumo.titulo}</h1>
@@ -31,7 +32,7 @@
 			</p>
 			<ul>
 				{#each prontos as e (e.numero)}
-					<li><a href="/eixo/{e.numero}">Eixo {e.numero}: {e.titulo}</a></li>
+					<li><a href={resolve(`eixo/${e.numero}`)}>Eixo {e.numero}: {e.titulo}</a></li>
 				{/each}
 			</ul>
 		{:else}

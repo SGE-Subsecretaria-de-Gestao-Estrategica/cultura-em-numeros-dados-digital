@@ -61,6 +61,22 @@ npm run preview    # serve o build localmente para conferir
 Depois do `npm run dev`, abra <http://localhost:5173> e entre no Eixo 6
 (<http://localhost:5173/eixo/6>).
 
+## Publicação
+
+O site é publicado no GitHub Pages, em
+<https://sge-subsecretaria-de-gestao-estrategica.github.io/cultura-em-numeros-dados-digital/>,
+pelo workflow `.github/workflows/deploy.yml` a cada push na `main`. O build usa
+o `adapter-static`: cada rota vira uma página HTML, e o `404.html` atende os
+caminhos não gerados.
+
+Como o site fica num subcaminho, links internos passam por `resolve()` e
+arquivos de `static/` por `asset()`, ambos de `$app/paths`; um `href="/..."`
+literal quebra no Pages. Para conferir localmente com o subcaminho:
+
+```sh
+BASE_PATH=/cultura-em-numeros-dados-digital npm run build && BASE_PATH=/cultura-em-numeros-dados-digital npm run preview
+```
+
 ## Estrutura
 
 ```
@@ -282,8 +298,6 @@ Desde a 4.2.0, o design system tem paletas para os oito eixos (`pillarId`).
   em destaque e gráficos; vem no `sniic-design-system`) e, só no número da capa
   de cada eixo, Luckiest Guy (Google Fonts). As duas externas são carregadas em
   `src/routes/+layout.svelte`.
-- **Adapter.** Ainda é o `adapter-auto`; troque pelo adapter do ambiente de
-  publicação (ex.: `@sveltejs/adapter-static` com `fallback: 'index.html'`).
 
 ## Pendências
 

@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Flor from '#lib/components/Flor.svelte';
 	import {
@@ -77,7 +78,7 @@
 
 <div class="pagina" style={estiloSniic()}>
 	<nav class="topo" aria-label="Navegação">
-		<a href="/" class="marca">Cultura em Números</a>
+		<a href={resolve('/')} class="marca">Cultura em Números</a>
 		<span class="atual"><span class="flor"><Flor tamanho={18} /></span>Bases de dados</span>
 	</nav>
 

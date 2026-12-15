@@ -1,3 +1,5 @@
+import { asset } from '$app/paths';
+import type { AssetPath } from '$app/types';
 import { eixo1 } from './eixo-1/index.ts';
 import { eixo3 } from './eixo-3/index.ts';
 import { eixo4 } from './eixo-4/index.ts';
@@ -77,7 +79,7 @@ export async function carregarGrafico(
 	id: string,
 	fetch: typeof globalThis.fetch
 ): Promise<ArquivoDados | null> {
-	const res = await fetch(`/data/eixo-${numero}/${id}.json`);
+	const res = await fetch(asset(`data/eixo-${numero}/${id}.json` as AssetPath));
 	if (res.status === 404) return null;
 	if (!res.ok) throw new Error(`Falha ao carregar ${id}.json (${res.status})`);
 	return (await res.json()) as ArquivoDados;
