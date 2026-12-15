@@ -1,0 +1,40 @@
+{
+ "status": "oficial",
+ "nota": "Gráfico 3.23 do Eixo 3 (Iphan, INDL). Três instituições sem tipo informado ficam de fora.",
+ "props": {
+  "data": [
+   {
+    "label": "Associações representativas",
+    "value": 24
+   },
+   {
+    "label": "Organizações governamentais",
+    "value": 22
+   },
+   {
+    "label": "ONGs nacionais",
+    "value": 17
+   },
+   {
+    "label": "Organizações religiosas e missionárias",
+    "value": 12
+   },
+   {
+    "label": "Grupos e coletivos de cultura",
+    "value": 4
+   },
+   {
+    "label": "Organismos internacionais",
+    "value": 2
+   },
+   {
+    "label": "ONGs internacionais",
+    "value": 1
+   },
+   {
+    "label": "Outros",
+    "value": 3
+   }
+  ]
+ }
+}

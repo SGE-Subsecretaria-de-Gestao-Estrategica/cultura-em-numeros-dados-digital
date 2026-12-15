@@ -45,7 +45,7 @@
 		},
 		{
 			texto:
-				'Percorre os instrumentos de reconhecimento e proteção: prêmios a mestres e mestras, inventários, registros, tombamentos, línguas, legislação e Pontos de Memória. Revela que 94% dos 826 mestres e mestras premiados pelo Ministério receberam o prêmio uma única vez e que 9 das 22 línguas avaliadas estão desaparecendo ou severamente ameaçadas.'
+				'Percorre os instrumentos de reconhecimento e proteção: prêmios a mestres e mestras, inventários, registros, tombamentos, línguas, museus, Pontos e Pontões de Cultura e Pontos de Memória. Revela que 94% dos 826 mestres e mestras premiados pelo Ministério receberam o prêmio uma única vez e que 79,8% dos Pontos e Pontões de Cultura que informaram suas ações estruturantes atuam com patrimônio, memória ou povos e comunidades tradicionais.'
 		},
 		{
 			texto:
@@ -53,7 +53,7 @@
 		},
 		{
 			texto:
-				'Mostra onde estão os equipamentos culturais, quem os frequenta e se são acessíveis. Cerca de 1.332 municípios não têm nenhum equipamento cultural público mapeado. A participação em atividades presenciais cresceu entre 2023 e 2026, mas nenhuma das atividades investigadas alcança mais da metade da população.'
+				'Mostra onde estão os equipamentos culturais, quem os frequenta e se são acessíveis. Cerca de 1.644 municípios não têm nenhum equipamento cultural público mapeado. A participação em atividades presenciais cresceu entre 2023 e 2026, mas nenhuma das atividades investigadas alcança mais da metade da população.'
 		},
 		{
 			texto:
@@ -65,7 +65,7 @@
 		},
 		{
 			texto:
-				'Analisa como os brasileiros consomem cultura no ambiente digital, quem enfrenta barreiras e quais infraestruturas públicas sustentam esse acesso. Em 2026, 65% das pessoas de 16 a 65 anos acessavam a Netflix; a Tela Brasil, plataforma pública de audiovisual, foi citada por 2,5%.'
+				'Analisa quem acessa, produz e consome cultura no ambiente digital, quais conteúdos brasileiros e expressões da diversidade ganham espaço nas plataformas e que alternativas públicas garantem sua circulação e preservação. Também investiga a proteção dos direitos e a remuneração de autores e artistas em ambiente digital.'
 		}
 	].map((eixo, i) => ({ ...eixo, numero: i + 1, titulo: NOMES_EIXOS[i], disponivel: LISTA_EIXOS[i].disponivel }));
 </script>
@@ -74,7 +74,7 @@
 	<title>Cultura em Números: dados digitais</title>
 	<meta
 		name="description"
-		content="A publicação do SNIIC que acompanha, em dados, os oito eixos do Plano Nacional de Cultura."
+		content="Anuário estatístico do SNIIC que acompanha, em dados, os oito eixos do Plano Nacional de Cultura."
 	/>
 </svelte:head>
 
@@ -88,9 +88,9 @@
 				<span class="subtitulo">Como ler o Cultura em Números</span>
 			</h1>
 			<p class="lede">
-				Esta publicação acompanha a cultura brasileira a partir dos oito eixos do novo Plano Nacional de
-				Cultura. Em cada um, você encontra os desafios apontados pela sociedade, os objetivos definidos
-				para os próximos dez anos e os dados disponíveis para saber onde estamos.
+				O Cultura em Números é o anuário estatístico do Sistema Nacional de Informações e Indicadores
+				Culturais (SNIIC). Ele reúne, organiza e interpreta os dados sobre a cultura brasileira para
+				responder a uma pergunta simples e decisiva: como estamos?
 			</p>
 			<a class="chamada" href="#eixos-titulo">Conhecer os oito eixos</a>
 		</div>
@@ -148,7 +148,8 @@
 				<!-- O card inteiro leva ao eixo: o link do título se estende sobre ele. Os
 					 eixos sem narrativa levam à página "Em preparação" (+error.svelte). -->
 				<li style={corSniic(i)}>
-					<!-- Decorativa: um gráfico do anuário, recortado do banner (static/img/eixos). -->
+					<!-- Decorativa: o gráfico de destaque do eixo, sem textos (static/img/eixos); nos
+						 eixos sem narrativa, um gráfico do anuário recortado do banner. -->
 					<img class="thumb" src="/img/eixos/eixo-{eixo.numero}.webp" alt="" width="800" height="500" loading="lazy" />
 					<span class="numero" aria-hidden="true">{eixo.numero}</span>
 					<div>
@@ -168,7 +169,7 @@
 	<section id="destaques" class="destaques" aria-labelledby="destaques-titulo">
 		<div class="destaques-cabecalho">
 			<h2 id="destaques-titulo">Destaques dos eixos</h2>
-			<p>Um gráfico de cada eixo para começar. A narrativa completa conta o resto da história.</p>
+			<p>Um gráfico de cada eixo para começar. Os destaques completos contam o resto da história.</p>
 		</div>
 
 		{#each data.destaques as { eixo, secao, dados } (eixo.numero)}

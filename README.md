@@ -174,7 +174,7 @@ etapa de cada passo, para revisar a narrativa antes dos números chegarem.
 
 ### Eixo 1: de onde vêm os dados
 
-Os dois gráficos de orçamento são gerados do repositório
+Os gráficos de orçamento são gerados do repositório
 `cultura-em-numeros-eixo-1`. Com os dois repositórios lado a lado:
 
 ```bash
@@ -185,16 +185,20 @@ npm run dados:eixo-1 -- /caminho/para/o/repositorio   # ou outro lugar
 | Gráfico | Arquivo | Origem | Status |
 |---|---|---|---|
 | Investimento federal por fonte (`FitasRanqueadas`) | `federal-fontes.json` | `data-vis/src/data/federal-por-fonte.json` (nominal) | oficial |
+| Participação da cultura na RCL dos estados (`BolhasMatriz`) | `estados-rcl.json` | `eixo1/orcamento/data/processed/estadual/estadual_final.csv` e `data/raw/estadual/RCL_<ano>_Estados.csv` | oficial |
 | Municípios por faixa de RCL (`FaixasParticipacao`, horizontal) | `municipios-rcl.json` | `eixo1/orcamento/data/processed/municipal/Indicador_3_…csv` | oficial |
 | Adesões municipais ao SNC (`LinhasComparadas`) | `adesoes-municipios.json` | PDF | transcrito |
 | Adesão por porte (`BarrasRanking`) | `adesao-porte.json` | PDF | transcrito |
-| Adesão dos estados (`MapaHexagonalCategorico`) | `adesao-uf.json` | PDF | transcrito |
+| Adesão dos estados (`MapaHexagonalCategorico`, painel) | `adesao-uf.json` | PDF | transcrito |
+| Componentes do SNC por região (`TabelaBarras`) | `componentes-regiao.json` | PDF | transcrito |
+| Componentes do SNC criados por ano (`LinhasPaineis`) | `componentes-ano.json` | PDF | transcrito |
 | Paridade dos conselhos (`FaixasParticipacao`, horizontal) | `conselhos-paridade.json` | PDF | transcrito |
 
-Os gráficos usam só formas que o PDF diagramado usa; as tabelas do PDF
-(componentes por região, perfil dos conselhos) entram como texto. Os quatro
-gráficos do SNC e dos conselhos não têm tabela no repositório de dados e foram
-transcritos do PDF; aparecem com o aviso de dados provisórios. Na tabela de
+Os gráficos da narrativa seguem a seleção dos redatores de cada eixo
+(documento "Seleção de gráficos para painel Cultura em Números"); os que
+saíram da narrativa continuam no painel de dados. Os gráficos do SNC e dos
+conselhos não têm tabela no repositório de dados e foram transcritos do PDF;
+aparecem com o aviso de dados provisórios. Na tabela de
 componentes por região do PDF, as colunas de % de Plano e de Fundo estão
 trocadas em relação às contagens: o texto usa os percentuais das contagens.
 
@@ -211,11 +215,13 @@ npm run dados:eixo-6 -- /caminho/para/tables  # ou outra pasta
 
 | Gráfico | Arquivo | Tabelas |
 |---|---|---|
-| Trabalhadores e participação (`LinhaParticipacao`) | `trabalhadores.json` | 6.5 e 6.6 |
+| Trabalhadores e participação (`LinhaParticipacao`, painel) | `trabalhadores.json` | 6.5 e 6.6 |
+| Trabalhadores formais por setor (`LinhasComparadas`) | `trabalhadores-setores.json` | 6.7 |
 | Informalidade EC × Brasil (`LinhasDiferenca`) | `informalidade.json` | 6.8 |
 | Informalidade por UF e capital (`MapaHexagonal`) | `informalidade-uf.json` | 6.9.1, 6.9.2 e 6.8 (média) |
 | Salário por setor (`LinhasComparadas`) | `salario-setores.json` | 6.17 |
-| Salário de mulheres e homens por domínio (`LinhasAntesDepois`) | `salario-sexo-dominio.json` | 6.20 |
+| Remuneração por domínio (`BarrasRanking`) | `remuneracao-dominio.json` | 6.25_6.26 |
+| Salário de mulheres e homens por domínio (`LinhasAntesDepois`, painel) | `salario-sexo-dominio.json` | 6.20 |
 | Porte das empresas (`TabelaBarras`) | `porte-empresas.json` | 6.27 e 6.28_6.29 |
 
 Ao atualizar os dados, confira os números citados nos textos de
@@ -232,7 +238,7 @@ npm run dados:eixo-4   # lê ../cultura-em-numeros-eixo-4/analytics/outputs/csv
 ```
 
 Os scripts só reescrevem os dados: as classes dos mapas (`breaks`) ficam como
-estão no JSON. No Eixo 3, os cinco gráficos de museus (`museus-*`) ainda não
+estão no JSON. No Eixo 3, os gráficos de museus (`museus-*`) ainda não
 têm tabela no repositório e seguem transcritos do arquivo diagramado
 (`transcrito-pdf`).
 

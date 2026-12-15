@@ -200,3 +200,47 @@ gravar(
 	'Cadastro Nacional de Pontos e Pontões de Cultura (MinC/SCDC), entre os 8.025 com perfil atual; um ponto pode atuar em mais de um território.',
 	{ data: barras(ler('grafico_cadastro_cultura_viva_territorios.csv'), (r) => r.territorio, (r) => r.organizacoes) }
 );
+
+// 3.9 — projetos do INRC por UF.
+gravar('inrc-uf', 'Gráfico 3.9 do Eixo 3 (Iphan, INRC). Oito projetos sem informação de localização ficam de fora.', {
+	values: ler('grafico_3_9.csv').map((r) => ({ uf: r.uf, value: num(r.projetos, `3.9 ${r.uf}`) }))
+});
+
+// Bens imateriais registrados por livro de registro.
+gravar('registros-livro', 'Tabela de bens registrados por livro do Eixo 3 (Iphan, Bem Brasileiro).', {
+	data: barras(ler('grafico_bens_registrados_livro.csv'), (r) => r.livro, (r) => r.bens_registrados)
+});
+
+// 3.21 — línguas por grau de vitalidade, do mais forte ao extinto (a ordem da
+// escala, e não a do tamanho).
+gravar('linguas-vitalidade', 'Gráfico 3.21 do Eixo 3 (Iphan, INDL): 22 línguas avaliadas.', {
+	data: barras(
+		[...ler('grafico_3_21.csv')].sort((a, b) => parseInt(b.grau) - parseInt(a.grau)),
+		(r) => r.grau.replace(/^\d+\.\s*/, ''),
+		(r) => r.linguas
+	)
+});
+
+// 3.23 — instituições que promovem as línguas inventariadas, por tipo.
+gravar('linguas-instituicoes', 'Gráfico 3.23 do Eixo 3 (Iphan, INDL). Três instituições sem tipo informado ficam de fora.', {
+	data: barras(ler('grafico_3_23.csv'), (r) => r.tipo, (r) => r.instituicoes)
+});
+
+// 3.29 — Pontos de Memória por macrorregião.
+gravar('pontos-memoria-regiao', 'Gráfico 3.29 do Eixo 3 (Ibram, Cadastro de Pontos de Memória).', {
+	data: barras(ler('grafico_3_29.csv'), (r) => r.regiao, (r) => r.pontos_de_memoria)
+});
+
+// Cultura Viva — povos e comunidades tradicionais entre o público dos Pontos,
+// em % dos 915 que informaram.
+gravar(
+	'pontos-publico-pct',
+	'Cadastro Nacional de Pontos e Pontões de Cultura (MinC/SCDC): % dos 915 que declaram povos ou comunidades tradicionais entre os participantes; um ponto pode declarar mais de um.',
+	{
+		data: barras(
+			ler('grafico_cadastro_cultura_viva_participacao_pct.csv'),
+			(r) => (r.segmento.startsWith('Comunidades de terreiro') ? 'Terreiros e povos de matriz africana' : r.segmento),
+			(r) => arred(num(r.percentual, `participação ${r.segmento}`) * 100, 1)
+		)
+	}
+);

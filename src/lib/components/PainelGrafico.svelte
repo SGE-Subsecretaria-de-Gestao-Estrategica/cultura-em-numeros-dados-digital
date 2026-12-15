@@ -7,7 +7,7 @@
 <script lang="ts">
 	import { MediaQuery } from 'svelte/reactivity';
 	import { agruparProps } from '#lib/eixos/agrupar.ts';
-	import { GRAFICOS, type Definicao } from '#lib/eixos/graficos.ts';
+	import { GRAFICOS, prepararProps, type Definicao } from '#lib/eixos/graficos.ts';
 	import type { LinhaTabela } from '#lib/eixos/tabelas.ts';
 	import { estiloChip } from '#lib/tema.ts';
 	import type { ArquivoDados, GraficoPainel } from '#lib/eixos/types.ts';
@@ -23,12 +23,14 @@
 	const desktop = new MediaQuery('min-width: 900px');
 	let definicao: Definicao = $derived(GRAFICOS[secao.grafico]);
 
-	let propsBase = $derived({
-		pillarId,
-		...secao.props,
-		...(desktop.current ? secao.propsDesktop : undefined),
-		...dados.props
-	});
+	let propsBase = $derived(
+		prepararProps(definicao, {
+			pillarId,
+			...secao.props,
+			...(desktop.current ? secao.propsDesktop : undefined),
+			...dados.props
+		})
+	);
 	let tabela = $derived(definicao.tabela.tabela(propsBase));
 
 	/** A cor de cada série ou grupo no gráfico, para os chips; dos dados completos, para não mudar ao filtrar. */
@@ -144,8 +146,12 @@
 	// --- Gráfico -----------------------------------------------------------
 
 	/** No celular, uma série longa ainda soma as colunas, como na narrativa. */
+	let colunasMatriz = $derived(((propsBase as { columns?: unknown[] }).columns ?? []).length);
 	let agrupado = $derived(
-		tabela.filtraGrafico && !desktop.current && !!secao.agruparNoCelular && linhas.length > 12
+		tabela.filtraGrafico &&
+			!desktop.current &&
+			!!secao.agruparNoCelular &&
+			(linhas.length > 12 || colunasMatriz > 12)
 	);
 
 	let propsGrafico = $derived.by(() => {
@@ -287,7 +293,7 @@
 			{#if agrupado}
 				<figcaption class="nota">
 					Nesta tela, o gráfico soma os anos de {secao.agruparNoCelular} em {secao.agruparNoCelular}; a tabela
-					mostra cada ano. Escolha um período mais curto para ver ano a ano.
+					mostra cada ano.{#if tabela.tempo} Escolha um período mais curto para ver ano a ano.{/if}
 				</figcaption>
 			{/if}
 			{#if !tabela.filtraGrafico && filtrado}

@@ -1,0 +1,32 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Museus no Cadastro Nacional de Museus, por faixa de tamanho do acervo, 2026, p. 64; Ibram). 1.806 museus informaram o tamanho do acervo.",
+ "props": {
+  "data": [
+   {
+    "label": "Até 100 bens",
+    "value": 389
+   },
+   {
+    "label": "101 a 500",
+    "value": 484
+   },
+   {
+    "label": "501 a 1 mil",
+    "value": 209
+   },
+   {
+    "label": "1.001 a 10 mil",
+    "value": 493
+   },
+   {
+    "label": "10.001 a 100 mil",
+    "value": 183
+   },
+   {
+    "label": "Mais de 100 mil",
+    "value": 48
+   }
+  ]
+ }
+}

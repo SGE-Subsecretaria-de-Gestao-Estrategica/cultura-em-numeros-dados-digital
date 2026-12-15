@@ -1,0 +1,340 @@
+{
+ "status": "oficial",
+ "nota": "estadual_final.csv (recurso próprio, valores nominais) e RCL_<ano>_Estados.csv (SICONFI) do repositório do Eixo 1: gasto próprio em cultura como % da RCL do estado.",
+ "props": {
+  "columns": [
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024"
+  ],
+  "rows": [
+   {
+    "label": "AC",
+    "note": "Norte",
+    "values": [
+     0.34,
+     0.42,
+     0.3,
+     0.37,
+     0.36,
+     0.34
+    ]
+   },
+   {
+    "label": "AM",
+    "note": "Norte",
+    "values": [
+     1.1,
+     1.12,
+     0.89,
+     1.52,
+     1.83,
+     2.05
+    ]
+   },
+   {
+    "label": "AP",
+    "note": "Norte",
+    "values": [
+     0.17,
+     0.33,
+     0.2,
+     0.48,
+     0.55,
+     0.78
+    ]
+   },
+   {
+    "label": "PA",
+    "note": "Norte",
+    "values": [
+     0.68,
+     0.83,
+     1.11,
+     1.05,
+     1.23,
+     0.79
+    ]
+   },
+   {
+    "label": "RO",
+    "note": "Norte",
+    "values": [
+     0.09,
+     0.26,
+     0.12,
+     0.1,
+     0.22,
+     0.3
+    ]
+   },
+   {
+    "label": "RR",
+    "note": "Norte",
+    "values": [
+     0.11,
+     0.51,
+     0.22,
+     0,
+     0.53,
+     0.68
+    ]
+   },
+   {
+    "label": "TO",
+    "note": "Norte",
+    "values": [
+     0.27,
+     0.28,
+     0.06,
+     0.32,
+     0.19,
+     0.04
+    ]
+   },
+   {
+    "label": "AL",
+    "note": "Nordeste",
+    "values": [
+     0.24,
+     0.5,
+     0.16,
+     0.96,
+     0.3,
+     0.22
+    ]
+   },
+   {
+    "label": "BA",
+    "note": "Nordeste",
+    "values": [
+     0.5,
+     0.68,
+     0.38,
+     0.37,
+     0.39,
+     0.46
+    ]
+   },
+   {
+    "label": "CE",
+    "note": "Nordeste",
+    "values": [
+     0,
+     0,
+     0,
+     1.06,
+     0.64,
+     0.74
+    ]
+   },
+   {
+    "label": "MA",
+    "note": "Nordeste",
+    "values": [
+     0.09,
+     0.81,
+     0.59,
+     0.56,
+     0.62,
+     0.97
+    ]
+   },
+   {
+    "label": "PB",
+    "note": "Nordeste",
+    "values": [
+     0.15,
+     0.35,
+     0.55,
+     0.14,
+     0.21,
+     0.25
+    ]
+   },
+   {
+    "label": "PE",
+    "note": "Nordeste",
+    "values": [
+     0.64,
+     0.78,
+     0.69,
+     0.88,
+     0.67,
+     0.87
+    ]
+   },
+   {
+    "label": "PI",
+    "note": "Nordeste",
+    "values": [
+     0.3,
+     0.38,
+     0.15,
+     0.35,
+     0.36,
+     0.38
+    ]
+   },
+   {
+    "label": "RN",
+    "note": "Nordeste",
+    "values": [
+     0.25,
+     0.5,
+     0.21,
+     0.26,
+     0.23,
+     0.25
+    ]
+   },
+   {
+    "label": "SE",
+    "note": "Nordeste",
+    "values": [
+     0.25,
+     0.98,
+     0.51,
+     0.62,
+     0.84,
+     1.47
+    ]
+   },
+   {
+    "label": "DF",
+    "note": "Centro-Oeste",
+    "values": [
+     1.48,
+     0.73,
+     1.62,
+     1.07,
+     1.2,
+     1.46
+    ]
+   },
+   {
+    "label": "GO",
+    "note": "Centro-Oeste",
+    "values": [
+     0.02,
+     0.36,
+     0.28,
+     0.12,
+     0.2,
+     0.18
+    ]
+   },
+   {
+    "label": "MS",
+    "note": "Centro-Oeste",
+    "values": [
+     0.34,
+     0.41,
+     0.43,
+     0.91,
+     0.48,
+     0.52
+    ]
+   },
+   {
+    "label": "MT",
+    "note": "Centro-Oeste",
+    "values": [
+     0.26,
+     0.35,
+     0.38,
+     0.55,
+     0.53,
+     0.54
+    ]
+   },
+   {
+    "label": "ES",
+    "note": "Sudeste",
+    "values": [
+     0.23,
+     0.4,
+     0.23,
+     0.27,
+     0.33,
+     0.4
+    ]
+   },
+   {
+    "label": "MG",
+    "note": "Sudeste",
+    "values": [
+     0.2,
+     0.34,
+     0.21,
+     0.14,
+     0.15,
+     0.15
+    ]
+   },
+   {
+    "label": "RJ",
+    "note": "Sudeste",
+    "values": [
+     0.2,
+     0.34,
+     0.24,
+     0.21,
+     0.42,
+     0.28
+    ]
+   },
+   {
+    "label": "SP",
+    "note": "Sudeste",
+    "values": [
+     0.5,
+     0.61,
+     0.59,
+     0.51,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "label": "PR",
+    "note": "Sul",
+    "values": [
+     0.2,
+     0.32,
+     0.34,
+     0.21,
+     0.19,
+     0.19
+    ]
+   },
+   {
+    "label": "RS",
+    "note": "Sul",
+    "values": [
+     0.15,
+     0.31,
+     0.11,
+     0.23,
+     0.21,
+     0.24
+    ]
+   },
+   {
+    "label": "SC",
+    "note": "Sul",
+    "values": [
+     0.15,
+     0.22,
+     0.22,
+     0.2,
+     0.16,
+     0.16
+    ]
+   }
+  ]
+ }
+}

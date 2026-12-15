@@ -26,7 +26,7 @@
 			<h1>{resumo.titulo}</h1>
 			<p class="aviso">Em preparação</p>
 			<p>
-				A narrativa digital deste eixo ainda está sendo produzida. Enquanto isso, você pode ler os eixos
+				Os destaques deste eixo ainda estão sendo produzidos. Enquanto isso, você pode ler os eixos
 				que já estão prontos:
 			</p>
 			<ul>

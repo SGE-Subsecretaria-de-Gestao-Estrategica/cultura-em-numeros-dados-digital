@@ -1,0 +1,68 @@
+{
+ "status": "transcrito-pdf",
+ "nota": "Transcrito do arquivo diagramado do Eixo 3 (Representação de museus no Cadastro Nacional de Museus por esfera administrativa, 2026, p. 56; Ibram). Percentuais dos 4.158 museus cadastrados.",
+ "props": {
+  "data": [
+   {
+    "label": "Municipal",
+    "value": 39,
+    "group": "Museus públicos"
+   },
+   {
+    "label": "Estadual/Distrital",
+    "value": 15,
+    "group": "Museus públicos"
+   },
+   {
+    "label": "Federal",
+    "value": 11,
+    "group": "Museus públicos"
+   },
+   {
+    "label": "Associação",
+    "value": 8.6,
+    "group": "Museus privados"
+   },
+   {
+    "label": "Particular",
+    "value": 3.6,
+    "group": "Museus privados"
+   },
+   {
+    "label": "Fundação",
+    "value": 3,
+    "group": "Museus privados"
+   },
+   {
+    "label": "Organização religiosa",
+    "value": 2.5,
+    "group": "Museus privados"
+   },
+   {
+    "label": "Empresa",
+    "value": 2.3,
+    "group": "Museus privados"
+   },
+   {
+    "label": "Entidade sindical",
+    "value": 0.1,
+    "group": "Museus privados"
+   },
+   {
+    "label": "Natureza não informada",
+    "value": 13,
+    "group": "Museus privados"
+   },
+   {
+    "label": "Mista",
+    "value": 0.7,
+    "group": "Outros"
+   },
+   {
+    "label": "Não informada",
+    "value": 1.3,
+    "group": "Outros"
+   }
+  ]
+ }
+}

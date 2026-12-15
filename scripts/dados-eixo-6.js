@@ -233,3 +233,17 @@ const grupo = (g) => {
 		{ rows }
 	);
 }
+
+// 6.26 — renda média por domínio cultural, em R$ mil, do maior ao menor.
+gravar(
+	'remuneracao-dominio',
+	'Tabela 6.25_6.26 do Eixo 6 (RAIS 2025): renda média dos vínculos formais por domínio cultural. Deflacionada a preços de 2024.',
+	{
+		data: ler('6.25_6.26.csv')
+			.map((r) => ({
+				label: r.dominio_cultural,
+				value: arred(num(r.media_salarial_deflacionada_2024, `6.26 ${r.dominio_cultural}`) / 1000, 3)
+			}))
+			.sort((a, b) => b.value - a.value)
+	}
+);

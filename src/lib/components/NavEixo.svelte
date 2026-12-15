@@ -26,7 +26,7 @@
 		</span>
 	</div>
 	<div class="vistas">
-		<a href="/eixo/{eixo.numero}" aria-current={vista === 'narrativa' ? 'page' : undefined}>Narrativa</a>
+		<a href="/eixo/{eixo.numero}" aria-current={vista === 'narrativa' ? 'page' : undefined}>Destaques</a>
 		<a href="/eixo/{eixo.numero}/painel" aria-current={vista === 'painel' ? 'page' : undefined}>Painel de dados</a>
 	</div>
 	<ol>

@@ -130,12 +130,36 @@ export type TermoGlossario = {
 	definicao: string;
 };
 
+/** Uma forma da arte da capa: um caminho SVG, preenchido ou só contornado. */
+export type FormaCapa = { d: string; fill?: string; stroke?: string; strokeWidth?: number };
+
+/**
+ * A arte da capa de um eixo, como na abertura do impresso: formas atrás do
+ * número, "Eixo" no canto, na tinta do eixo, e o número grande em branco sobre a cor do
+ * eixo. Coordenadas da página diagramada; `largura` e `altura` são a área
+ * mostrada, e as formas podem sair dela pelas bordas.
+ */
+export type ArteCapa = {
+	largura: number;
+	altura: number;
+	/** "Eixo", em General Sans Bold: início da linha de base e tamanho. */
+	rotulo: { x: number; y: number; tamanho: number };
+	/** O número, em Helvetica: início da linha de base e tamanho. */
+	numero: { x: number; y: number; tamanho: number };
+	formas: FormaCapa[];
+};
+
 export type EixoConfig = {
 	numero: number;
 	titulo: string;
 	/** Paleta do design system. Hoje só existem as dos eixos 1 e 6. */
 	pillarId: number;
 	abertura: string[];
+	/**
+	 * A arte da capa, quando o impresso tem uma própria (Eixos 1, 3, 4 e 6). Sem ela, a
+	 * capa mostra o número na Luckiest Guy.
+	 */
+	capa?: ArteCapa;
 	achados: GrupoAchados[];
 	/** Sem as formas decorativas (o sol do SNIIC) atrás dos principais achados. */
 	achadosSemForma?: boolean;
@@ -143,8 +167,10 @@ export type EixoConfig = {
 	/**
 	 * O gráfico que representa o eixo na página inicial, completo, com um
 	 * parágrafo que resume o que ele mostra (os trechos entre `**` em destaque).
+	 * Pode ser um gráfico da narrativa ou do painel; `titulo` e `subtitulo`
+	 * trocam os dele só na página inicial.
 	 */
-	destaque: { grafico: string; texto: string };
+	destaque: { grafico: string; texto: string; titulo?: string; subtitulo?: string };
 	fechamento: { titulo: string; paragrafos: string[] };
 	/** Os termos, siglas e fontes que aparecem no eixo, explicados. */
 	glossario: TermoGlossario[];

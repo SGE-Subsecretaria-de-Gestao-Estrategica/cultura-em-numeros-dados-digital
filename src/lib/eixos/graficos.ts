@@ -2,12 +2,14 @@ import type { Component } from 'svelte';
 import {
 	BarrasRankingChart,
 	BolhasComparadasChart,
+	BolhasMatrizChart,
 	FaixasParticipacaoChart,
 	FitasRanqueadasChart,
 	LinhaParticipacaoChart,
 	LinhasAntesDepoisChart,
 	LinhasComparadasChart,
 	LinhasDiferencaChart,
+	LinhasPaineisChart,
 	MapaHexagonalCategoricoChart,
 	MapaHexagonalChart,
 	MapaHexagonalClassesChart,
@@ -17,12 +19,14 @@ import {
 	getCategoricalColor,
 	BARRAS_RANKING_STEPS,
 	BOLHAS_COMPARADAS_STEPS,
+	BOLHAS_MATRIZ_STEPS,
 	FAIXAS_PARTICIPACAO_STEPS,
 	FITAS_RANQUEADAS_STEPS,
 	LINHA_PARTICIPACAO_STEPS,
 	LINHAS_ANTES_DEPOIS_STEPS,
 	LINHAS_COMPARADAS_STEPS,
 	LINHAS_DIFERENCA_STEPS,
+	LINHAS_PAINEIS_STEPS,
 	MAPA_CLASSES_STEPS,
 	MAPA_HEXAGONAL_STEPS,
 	PONTOS_COBERTURA_STEPS,
@@ -39,6 +43,8 @@ import {
 	barrasPorCategoria,
 	colunasPorSerie,
 	linhasPorGrupo,
+	matrizDeBolhas,
+	paineisDeLinhas,
 	participacoesComparadas,
 	pontosPorRecorte,
 	tabelaDeBarras,
@@ -80,7 +86,17 @@ export type Definicao = {
 	 * do grupo: os chips do painel usam a mesma cor.
 	 */
 	cores?: (props: Record<string, unknown>) => Record<string, string>;
+	/**
+	 * Junta às props de dados o que é apresentação e fica na configuração,
+	 * como a cor de cada linha: o JSON traz só os dados. Roda logo depois da
+	 * mescla da configuração com o JSON.
+	 */
+	preparar?: (props: Record<string, unknown>) => Record<string, unknown>;
 };
+
+/** As props do gráfico já preparadas, ou as mesmas quando ele não prepara nada. */
+export const prepararProps = (definicao: Definicao, props: Record<string, unknown>) =>
+	definicao.preparar?.(props) ?? props;
 
 /** Uma série, categoria ou linha que a exploração livre deixa realçar. */
 export type Opcao = { id: string; label: string };
@@ -129,6 +145,25 @@ const coresPorCategoria = (props: Record<string, unknown>) =>
 		((props.categories as MapaHexagonalCategoria[] | undefined) ?? []).flatMap((c) => (c.color ? [[c.label, c.color]] : []))
 	);
 
+/**
+ * Pinta cada linha com a cor que a configuração dá ao seu `label` em
+ * `coresDasLinhas`: as cores ficam na configuração, e não no JSON de dados.
+ */
+const coresDasLinhas = (props: Record<string, unknown>) => {
+	const cores = props.coresDasLinhas as Record<string, string> | undefined;
+	if (!cores) return props;
+	const rows = (props.rows as { label: string; color?: string }[] | undefined) ?? [];
+	return { ...props, rows: rows.map((r) => (cores[r.label] ? { ...r, color: cores[r.label] } : r)) };
+};
+
+/** A cor de cada linha que traz a sua, como as fontes da matriz de bolhas. */
+const coresPorLinha = (props: Record<string, unknown>) =>
+	Object.fromEntries(
+		((props.rows as { label: string; color?: string }[] | undefined) ?? []).flatMap((r) =>
+			r.color ? [[r.label, r.color]] : []
+		)
+	);
+
 export const GRAFICOS = {
 	LinhaParticipacao: {
 		componente: as(LinhaParticipacaoChart),
@@ -154,6 +189,12 @@ export const GRAFICOS = {
 		destaques: porCampo('data', 'label'),
 		tabela: antesDepois
 	},
+	LinhasPaineis: {
+		componente: as(LinhasPaineisChart),
+		etapas: fixas(LINHAS_PAINEIS_STEPS),
+		destaques: porCampo('panels', 'label'),
+		tabela: paineisDeLinhas
+	},
 	BarrasRanking: {
 		componente: as(BarrasRankingChart),
 		etapas: fixas(BARRAS_RANKING_STEPS),
@@ -164,6 +205,14 @@ export const GRAFICOS = {
 		componente: as(BolhasComparadasChart),
 		etapas: fixas(BOLHAS_COMPARADAS_STEPS),
 		tabela: participacoesComparadas
+	},
+	BolhasMatriz: {
+		componente: as(BolhasMatrizChart),
+		etapas: fixas(BOLHAS_MATRIZ_STEPS),
+		destaques: porCampo('rows', 'label'),
+		tabela: matrizDeBolhas,
+		cores: coresPorLinha,
+		preparar: coresDasLinhas
 	},
 	FaixasParticipacao: {
 		componente: as(FaixasParticipacaoChart),

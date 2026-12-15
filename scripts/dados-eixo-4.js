@@ -162,6 +162,22 @@ gravar('docentes-uf', 'Tabela 4.15 do Eixo 4 (Censo Escolar/Inep 2025).', {
 	gravar('docentes-raca', 'Tabela 4.13 do Eixo 4 (Censo Escolar/Inep 2023, via Sedap+).', { data });
 }
 
+// 4.16 — cursos de licenciatura em Artes (artes visuais, dança, música e
+// teatro) por UF, no último ano da tabela.
+{
+	const linhas = ler('censo_superior/4.16.csv');
+	const ultimo = String(Math.max(...linhas.map((r) => num(r.ano, '4.16 ano'))));
+	const porUf = new Map();
+	for (const r of linhas.filter((r) => r.ano === ultimo))
+		porUf.set(r.uf, (porUf.get(r.uf) ?? 0) + num(r.qt_curso, `4.16 ${r.uf} ${r.categoria}`));
+	if (porUf.size !== 27) throw new Error(`4.16: esperava 27 UFs em ${ultimo}, achei ${porUf.size}`);
+	gravar(
+		'licenciaturas-uf',
+		`Tabela 4.16 do Eixo 4 (Censo da Educação Superior/Inep ${ultimo}): licenciaturas em artes visuais, dança, música e teatro.`,
+		{ values: [...porUf].map(([uf, value]) => ({ uf, value })) }
+	);
+}
+
 // 4.18 — vagas em Arte e Cultura e participação no total de vagas.
 gravar('vagas', 'Tabela 4.18 do Eixo 4 (Censo da Educação Superior/Inep).', {
 	data: ler('censo_superior/4.18.csv').map((r) => ({

@@ -64,36 +64,53 @@ function gravar(id, nota, props) {
 	console.log(`✓ ${id}.json`);
 }
 
-// Investimento federal por fonte, em valores nominais, com as fontes do
-// gráfico do PDF: a execução direta da União junta o MinC e, em 2019–2022,
-// Cidadania/Turismo; Lei do Audiovisual é o incentivo da Ancine.
+// Investimento federal por fonte, em valores nominais, como a matriz de
+// bolhas do impresso: uma linha por fonte, uma coluna por ano de 2006 a 2025,
+// com a participação de cada fonte no total do ano. A execução direta da
+// União junta o MinC e, em 2019–2022, Cidadania/Turismo; Lei do Audiovisual é
+// o incentivo da Ancine.
 {
 	const federal = JSON.parse(lerTexto(resolve(repositorio, 'data-vis/src/data/federal-por-fonte.json')));
-	const FONTES = {
-		execucao: ['Ministério da Cultura (Órgão 42000)', 'Outros Órgãos (Cidadania/Turismo)'],
-		rouanet: ['Lei Rouanet'],
-		audiovisual: ['Incentivo (ANCINE)'],
-		fsa: ['FSA (UO 74912)'],
-		lab: ['Lei Aldir Blanc 1'],
-		lpg: ['Lei Paulo Gustavo'],
-		pnab: ['PNAB (UO 73120)']
-	};
-	const conhecidas = Object.values(FONTES).flat();
+	const INICIO = 2006;
+	const indireto = 'Fomento indireto · teto captado';
+	const direto = 'Fomento direto · valores empenhados';
+	const FONTES = [
+		{ label: 'Lei Rouanet', group: indireto, colunas: ['Lei Rouanet'] },
+		{ label: 'Lei do Audiovisual', group: indireto, colunas: ['Incentivo (ANCINE)'] },
+		{ label: 'Fundo Setorial do Audiovisual', group: direto, colunas: ['FSA (UO 74912)'] },
+		{ label: 'Lei Paulo Gustavo (LPG)', group: direto, colunas: ['Lei Paulo Gustavo'] },
+		{
+			label: 'Política Nacional Aldir Blanc (PNAB)',
+			group: direto,
+			colunas: ['PNAB (UO 73120)']
+		},
+		{ label: 'Lei Aldir Blanc (LAB)', group: direto, colunas: ['Lei Aldir Blanc 1'] },
+		{
+			label: 'Execução direta da União',
+			note: 'MinC e, em 2019–2022, Cidadania/Turismo',
+			group: direto,
+			colunas: ['Ministério da Cultura (Órgão 42000)', 'Outros Órgãos (Cidadania/Turismo)']
+		}
+	];
+	const conhecidas = FONTES.flatMap((f) => f.colunas);
 	for (const chave of federal.keys)
 		if (!conhecidas.includes(chave)) throw new Error(`federal-por-fonte: fonte sem destino "${chave}"`);
-	const data = federal.nominal.map((linha) => ({
-		label: linha.label,
-		values: Object.fromEntries(
-			Object.entries(FONTES).map(([chave, colunas]) => [
-				chave,
-				arred(colunas.reduce((s, c) => s + num(linha[c], `${c} ${linha.label}`), 0) / 1e9, 3)
-			])
-		)
-	}));
+	const anos = federal.nominal.filter((linha) => Number(linha.label) >= INICIO);
+	const valor = (fonte, linha) =>
+		fonte.colunas.reduce((s, c) => s + num(linha[c], `${c} ${linha.label}`), 0) / 1e9;
+	const totais = anos.map((linha) => FONTES.reduce((s, f) => s + valor(f, linha), 0));
+	const rows = FONTES.map(({ colunas, ...fonte }) => {
+		const values = anos.map((linha) => valor({ colunas }, linha));
+		return {
+			...fonte,
+			values: values.map((v) => arred(v, 3)),
+			shares: values.map((v, i) => (v > 0 ? arred((v / totais[i]) * 100, 1) : null))
+		};
+	});
 	gravar(
 		'federal-fontes',
-		'federal-por-fonte.json (nominal) do repositório do Eixo 1: SIOP, SALIC e Ancine. Em bilhões de reais correntes.',
-		{ data }
+		'federal-por-fonte.json (nominal) do repositório do Eixo 1: SIOP, SALIC e Ancine. Em bilhões de reais correntes; shares em % do total do ano.',
+		{ columns: anos.map((linha) => linha.label), rows }
 	);
 }
 
@@ -138,5 +155,62 @@ function gravar(id, nota, props) {
 		'agentes-territoriais',
 		'agentes-territoriais.json do repositório do Eixo 1 (registros do PNCC/MinC, até julho de 2026).',
 		{ data }
+	);
+}
+
+// Gasto próprio de cada estado em cultura como % da sua Receita Corrente
+// Líquida, 2019–2024, com a regra de `prepara-dados-eixo1.py`: numerador em
+// valores nominais (a RCL também é nominal), e um estado sem linha de recurso
+// próprio no ano gastou zero, não "não se sabe".
+{
+	const ANOS = [2019, 2020, 2021, 2022, 2023, 2024];
+	const ORDEM_REGIOES = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul'];
+	const REGIAO = {
+		AC: 'Norte', AM: 'Norte', AP: 'Norte', PA: 'Norte', RO: 'Norte', RR: 'Norte', TO: 'Norte',
+		AL: 'Nordeste', BA: 'Nordeste', CE: 'Nordeste', MA: 'Nordeste', PB: 'Nordeste', PE: 'Nordeste',
+		PI: 'Nordeste', RN: 'Nordeste', SE: 'Nordeste',
+		DF: 'Centro-Oeste', GO: 'Centro-Oeste', MS: 'Centro-Oeste', MT: 'Centro-Oeste',
+		ES: 'Sudeste', MG: 'Sudeste', RJ: 'Sudeste', SP: 'Sudeste',
+		PR: 'Sul', RS: 'Sul', SC: 'Sul'
+	};
+	const bruto = resolve(repositorio, 'eixo1/orcamento/data/raw/estadual');
+
+	// A RCL dos últimos 12 meses. O SICONFI mistura notações no mesmo arquivo,
+	// inclusive a científica com vírgula decimal (`2,29658E+11`).
+	const rcl = new Map();
+	for (const ano of ANOS) {
+		const porUf = new Map();
+		const texto = readFileSync(resolve(bruto, `RCL_${ano}_Estados.csv`), 'latin1');
+		for (const linha of texto.split(/\r?\n/)) {
+			const c = linha.split(';');
+			if (c.length < 8 || !c[4].toUpperCase().includes('TOTAL')) continue;
+			if (!c[5].toUpperCase().startsWith('RECEITA CORRENTE LÍQUIDA (III)')) continue;
+			const valor = Number(c[7].replace(',', '.'));
+			if (Number.isFinite(valor) && valor > 0) porUf.set(c[2], Math.max(porUf.get(c[2]) ?? 0, valor));
+		}
+		rcl.set(ano, porUf);
+	}
+
+	const proprio = new Map();
+	for (const l of lerCsv(resolve(repositorio, 'eixo1/orcamento/data/processed/estadual/estadual_final.csv'))) {
+		if (!l.origem.startsWith('Recurso Próprio')) continue;
+		proprio.set(`${l.exercicio} ${l.uf}`, num(l.valor_nominal_final.replace(',', '.'), `estadual ${l.exercicio} ${l.uf}`));
+	}
+
+	const rows = Object.keys(REGIAO)
+		.sort((a, b) => ORDEM_REGIOES.indexOf(REGIAO[a]) - ORDEM_REGIOES.indexOf(REGIAO[b]) || a.localeCompare(b))
+		.map((uf) => ({
+			label: uf,
+			note: REGIAO[uf],
+			values: ANOS.map((ano) => {
+				const base = rcl.get(ano).get(uf);
+				if (!base) throw new Error(`RCL estadual: falta ${uf} em ${ano}`);
+				return arred((100 * (proprio.get(`${ano} ${uf}`) ?? 0)) / base, 2);
+			})
+		}));
+	gravar(
+		'estados-rcl',
+		'estadual_final.csv (recurso próprio, valores nominais) e RCL_<ano>_Estados.csv (SICONFI) do repositório do Eixo 1: gasto próprio em cultura como % da RCL do estado.',
+		{ columns: ANOS.map(String), rows }
 	);
 }

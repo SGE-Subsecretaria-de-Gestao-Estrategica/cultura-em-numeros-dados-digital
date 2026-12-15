@@ -1,7 +1,6 @@
 <!--
-	O painel de dados de um eixo: os indicadores gerais (os principais achados)
-	e, um de cada vez, os dados de cada gráfico da narrativa, com filtros,
-	ordenação e download. O conjunto escolhido fica na URL (`?dados=<id>`),
+	O painel de dados de um eixo: um de cada vez, os dados de cada gráfico da
+	narrativa, com filtros, ordenação e download. O conjunto escolhido fica na URL (`?dados=<id>`),
 	para o link levar direto a ele.
 -->
 <script lang="ts">
@@ -9,7 +8,6 @@
 	import { page } from '$app/state';
 	import NavEixo from '#lib/components/NavEixo.svelte';
 	import PainelGrafico from '#lib/components/PainelGrafico.svelte';
-	import { trechos } from '#lib/destaques.ts';
 	import { estiloDoEixo } from '#lib/tema.ts';
 	import { graficosDoPainel } from '#lib/eixos/index.ts';
 	import type { PageProps } from './$types';
@@ -54,33 +52,11 @@
 			</div>
 			<h1>{eixo.titulo}</h1>
 			<p class="intro">
-				Os dados por trás de cada gráfico da narrativa, para filtrar, ordenar e baixar.
-				<a href="/eixo/{eixo.numero}">Ler a narrativa do eixo</a>
+				Os dados por trás de cada gráfico dos destaques, para filtrar, ordenar e baixar.
+				<a href="/eixo/{eixo.numero}">Ler os destaques do eixo</a>
 			</p>
 		</div>
 	</header>
-
-	<section class="indicadores" aria-labelledby="indicadores-titulo">
-		<div class="conteudo">
-			<h2 id="indicadores-titulo">Indicadores gerais</h2>
-			{#each eixo.achados as grupo (grupo.titulo)}
-				<div class="grupo">
-					<h3>{grupo.titulo}</h3>
-					<ul>
-						{#each grupo.itens as item, i (i)}
-							<li>
-								<p class="valor">
-									{#each trechos(item.destaque) as t, j (j)}{#if t.valor}<strong>{t.texto}</strong>{:else}{t.texto}{/if}{/each}
-								</p>
-								{#if item.complemento}<p class="complemento">{item.complemento}</p>{/if}
-								{#if item.texto}<p class="texto">{item.texto}</p>{/if}
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{/each}
-		</div>
-	</section>
 
 	<section class="dados" aria-labelledby="dados-titulo">
 		<div class="conteudo">
@@ -260,63 +236,9 @@
 		font-size: 1.75rem;
 	}
 
-	/* Indicadores gerais: os achados, em cartões compactos. */
-	.indicadores {
-		padding: 3rem 0;
-	}
-
-	.grupo + .grupo {
-		margin-top: 2rem;
-	}
-
-	.grupo h3 {
-		margin: 0 0 0.75rem;
-		font-size: 1.05rem;
-	}
-
-	.grupo ul {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-		gap: 0.75rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.grupo li {
-		padding: 1rem 1.25rem;
-		border-radius: 8px;
-		background: var(--paper-muted);
-	}
-
-	.valor {
-		margin: 0 0 0.35rem;
-		font-weight: 700;
-		line-height: 1.3;
-	}
-
-	.valor strong {
-		font-family: var(--font-display);
-		font-size: 1.75em;
-		line-height: 1;
-		color: var(--eixo-accent);
-	}
-
-	.complemento {
-		margin: 0 0 0.25rem;
-		font-weight: 700;
-	}
-
-	.texto {
-		margin: 0;
-		font-size: 0.9rem;
-		line-height: 1.45;
-	}
-
 	/* Dados */
 	.dados {
 		padding: 3rem 0 4rem;
-		border-top: 1px solid var(--rule);
 	}
 
 	.layout {
