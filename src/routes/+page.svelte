@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { asset, resolve } from '$app/paths';
 	import type { AssetPath } from '$app/types';
+	import ArteCapa from '#lib/components/ArteCapa.svelte';
 	import Flor from '#lib/components/Flor.svelte';
 	import GraficoDestaque from '#lib/components/GraficoDestaque.svelte';
 	import { revelar } from '#lib/attachments/revelar.ts';
@@ -196,10 +197,18 @@
 
 		{#each data.destaques as { eixo, secao, dados } (eixo.numero)}
 			<article class="destaque" style={estiloDoEixo(eixo.pillarId)} aria-labelledby="destaque-{eixo.numero}">
-				<header class="faixa">
-					<span class="faixa-numero" aria-hidden="true">{eixo.numero}</span>
-					<div>
-						<p class="faixa-rotulo">Eixo {eixo.numero}</p>
+				<header class="faixa" class:com-arte={!!eixo.capa}>
+					<!-- A arte da capa do eixo, pequena, como no painel de dados: as
+						 flores atrás do número, cortadas pelas bordas da faixa. -->
+					{#if eixo.capa}
+						<div class="faixa-arte">
+							<ArteCapa arte={eixo.capa} numero={eixo.numero} />
+						</div>
+					{:else}
+						<span class="faixa-numero" aria-hidden="true">{eixo.numero}</span>
+					{/if}
+					<div class="faixa-texto">
+						<p class="faixa-rotulo">Eixo {eixo.numero} · Destaques</p>
 						<h3 id="destaque-{eixo.numero}">
 							<span class="leitor-de-tela">Eixo {eixo.numero}: </span>{eixo.titulo}
 						</h3>
@@ -570,10 +579,41 @@
 	}
 
 	.faixa-rotulo {
-		margin: 0;
-		font-family: var(--font-display);
+		margin: 0 0 0.35rem;
+		font-size: 0.8rem;
 		font-weight: 700;
-		opacity: 0.85;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	/* Com a arte, a faixa vira uma capa pequena: as flores e o número à
+	   esquerda, da altura da faixa e cortados por ela; o título à direita. */
+	.faixa.com-arte {
+		--altura-arte: clamp(8rem, 16vw, 12rem);
+		gap: clamp(1rem, 3vw, 2.5rem);
+		min-height: var(--altura-arte);
+		padding-block: 0;
+		padding-left: 0;
+		overflow: hidden;
+	}
+
+	/* Num título longo, a faixa fica mais alta que a arte: ela desce até o pé,
+	   de onde as flores saem, como nas capas. */
+	.faixa-arte {
+		flex: none;
+		align-self: stretch;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+	}
+
+	.faixa-arte :global(.arte) {
+		width: auto;
+		height: var(--altura-arte);
+	}
+
+	.com-arte .faixa-texto {
+		padding-block: 1.25rem;
 	}
 
 	.faixa h3 {
