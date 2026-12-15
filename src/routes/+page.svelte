@@ -438,6 +438,7 @@
 	.sniic {
 		align-self: start;
 		padding: 1.75rem;
+		border-radius: 8px;
 		background: var(--eixo-numero);
 		color: var(--ink);
 	}
