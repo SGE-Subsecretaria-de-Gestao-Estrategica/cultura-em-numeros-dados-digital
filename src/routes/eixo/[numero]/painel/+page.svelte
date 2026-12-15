@@ -7,6 +7,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import ArteCapa from '#lib/components/ArteCapa.svelte';
 	import NavEixo from '#lib/components/NavEixo.svelte';
 	import PainelGrafico from '#lib/components/PainelGrafico.svelte';
 	import { estiloDoEixo } from '#lib/tema.ts';
@@ -42,23 +43,35 @@
 <div class="painel" style={estiloEixo}>
 	<NavEixo {eixo} vista="painel" />
 
-	<header class="cabecalho">
+	<header
+		class="cabecalho"
+		class:com-arte={!!eixo.capa}
+		style:--proporcao-arte={eixo.capa ? eixo.capa.largura / eixo.capa.altura : undefined}
+	>
 		<div class="conteudo">
-			<p class="sobretitulo">Eixo {eixo.numero} · Painel de dados</p>
-			<!-- Só no desktop, à direita do título: o número do eixo como na capa da
-				 narrativa, com "Eixo" na frente dele. -->
-			<div class="marca-eixo" aria-hidden="true">
-				<span class="marca-numero">{eixo.numero}</span>
-				<span class="marca-rotulo">Eixo</span>
+			<!-- A arte da capa da narrativa, menor: as flores do eixo atrás do
+				 número. Sem arte, só no desktop, o número como na capa sem arte. -->
+			{#if eixo.capa}
+				<div class="cabecalho-arte">
+					<ArteCapa arte={eixo.capa} numero={eixo.numero} />
+				</div>
+			{:else}
+				<div class="marca-eixo" aria-hidden="true">
+					<span class="marca-numero">{eixo.numero}</span>
+					<span class="marca-rotulo">Eixo</span>
+				</div>
+			{/if}
+			<div class="cabecalho-texto">
+				<p class="sobretitulo">Eixo {eixo.numero} · Painel de dados</p>
+				<h1>{eixo.titulo}</h1>
+				<p class="intro">
+					Os dados por trás de cada gráfico dos destaques, para filtrar, ordenar e baixar.
+					<a href={resolve(`eixo/${eixo.numero}`)}>Ler os destaques do eixo</a>
+					{#if eixo.pdf}
+						<a href={eixo.pdf} target="_blank" rel="noopener">Baixar o eixo em PDF</a>
+					{/if}
+				</p>
 			</div>
-			<h1>{eixo.titulo}</h1>
-			<p class="intro">
-				Os dados por trás de cada gráfico dos destaques, para filtrar, ordenar e baixar.
-				<a href={resolve(`eixo/${eixo.numero}`)}>Ler os destaques do eixo</a>
-				{#if eixo.pdf}
-					<a href={eixo.pdf} target="_blank" rel="noopener">Baixar o eixo em PDF</a>
-				{/if}
-			</p>
 		</div>
 	</header>
 
@@ -158,15 +171,32 @@
 		padding: 3rem 0 2.5rem;
 		background: var(--eixo-primary);
 		color: var(--eixo-ink);
+		overflow: hidden;
 	}
 
 	.marca-eixo {
 		display: none;
 	}
 
-	/* No desktop, o título à esquerda e o número do eixo à direita, com as
-	   proporções da capa da narrativa (eixo/[numero]/+page.svelte): o número
-	   em Luckiest Guy e "Eixo" na frente dele, em frações do tamanho do número. */
+	/* A arte da capa, como em eixo/[numero]/+page.svelte, mas menor. No
+	   celular, encosta na borda esquerda e é cortada logo abaixo do número,
+	   antes do texto. */
+	.cabecalho.com-arte {
+		padding-top: 0;
+	}
+
+	.cabecalho-arte {
+		margin: 0 0 1.5rem calc(-1 * var(--gutter));
+		width: min(100% + var(--gutter), 14rem);
+		max-height: 14rem;
+		overflow: hidden;
+	}
+
+	.cabecalho-arte :global(.arte) {
+		width: 100%;
+		height: auto;
+	}
+
 	@media (min-width: 900px) {
 		.cabecalho .conteudo {
 			display: grid;
@@ -174,14 +204,18 @@
 			column-gap: 2rem;
 		}
 
-		.cabecalho .conteudo > :global(*) {
+		/* O título à esquerda e o número do eixo à direita, com as proporções
+		   da capa sem arte: o número em Luckiest Guy e "Eixo" na frente dele,
+		   em frações do tamanho do número. */
+		.cabecalho-texto {
+			grid-row: 1;
 			grid-column: 1;
 		}
 
 		.cabecalho .marca-eixo {
 			--numero: clamp(11rem, 18vw, 16rem);
 			grid-column: 2;
-			grid-row: 1 / span 3;
+			grid-row: 1;
 			/* No centro da coluna, nas duas direções. */
 			align-self: center;
 			justify-self: center;
@@ -213,6 +247,57 @@
 			font-size: calc(var(--numero) * 0.1167);
 			line-height: 1;
 			color: var(--eixo-secondary);
+		}
+
+		/* Com a arte, como na capa: as flores e o número à esquerda, o texto à
+		   direita. Numa capa mais alta que a arte, um terço da sobra fica acima
+		   dela e dois terços abaixo, onde as flores seguem até a borda. */
+		.cabecalho.com-arte {
+			padding: 0;
+		}
+
+		.com-arte .conteudo {
+			--altura-arte: clamp(18rem, 24vw, 22rem);
+			grid-template-columns: calc(var(--altura-arte) * var(--proporcao-arte)) minmax(0, 1fr);
+			column-gap: clamp(1rem, 4vw, 4rem);
+			min-height: var(--altura-arte);
+		}
+
+		.com-arte .cabecalho-texto {
+			grid-column: 2;
+			align-self: center;
+			padding-block: 2.5rem;
+		}
+
+		.cabecalho-arte {
+			grid-column: 1;
+			grid-row: 1;
+			align-self: stretch;
+			display: flex;
+			flex-direction: column;
+			width: auto;
+			max-height: none;
+			margin: 0;
+			overflow: visible;
+			/* As flores saem pela esquerda, por cima e por baixo, mas não passam
+			   do espaço entre as colunas: nunca correm por trás do texto. */
+			clip-path: inset(-100vh calc(-1 * clamp(1rem, 4vw, 4rem)) -100vh -100vw);
+		}
+
+		.cabecalho-arte::before {
+			content: '';
+			flex: 1;
+		}
+
+		.cabecalho-arte::after {
+			content: '';
+			flex: 2;
+		}
+
+		.cabecalho-arte :global(.arte) {
+			flex: none;
+			width: auto;
+			height: var(--altura-arte);
 		}
 	}
 
