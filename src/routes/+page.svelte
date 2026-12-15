@@ -384,8 +384,8 @@
 		display: inline-block;
 		padding: 0.7rem 1.25rem;
 		border-radius: 999px;
-		background: var(--eixo-primary);
-		color: var(--eixo-ink);
+		background: var(--eixo-numero);
+		color: var(--ink);
 		font-weight: 700;
 		text-decoration: none;
 	}
