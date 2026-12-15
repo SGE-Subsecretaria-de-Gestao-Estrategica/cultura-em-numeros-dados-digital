@@ -1,6 +1,5 @@
 <script lang="ts">
 	import '#lib/styles/global.css';
-	import favicon from '#lib/assets/favicon.svg';
 	import { VARIAVEIS_BASE } from '#lib/tema.ts';
 	import type { LayoutProps } from './$types';
 
@@ -14,7 +13,6 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
 	<!-- A Rawline, do texto corrido, e a Luckiest Guy, do número da capa de cada
 	     eixo (a General Sans vem do design system): ver os tokens --font-* em
 	     global.css. PENDENTE: deixar de depender destas CDNs (ver "Pendências" no README). -->
