@@ -52,7 +52,7 @@
 		z-index: 10;
 		display: flex;
 		align-items: center;
-			gap: 1rem;
+		gap: 1rem;
 		height: var(--sticky-top);
 		padding: 0 var(--gutter);
 		background: var(--paper);
@@ -157,10 +157,10 @@
 	}
 
 
-	/* Narrativa e painel: no celular não cabem na barra, e cada página leva à
-	   outra por um link no próprio conteúdo. */
+	/* Narrativa e painel: no celular e no tablet não cabem ao lado dos
+	   números, e descem para uma segunda linha da barra, de largura inteira. */
 	.vistas {
-		display: none;
+		display: flex;
 		flex-shrink: 0;
 		gap: 0.25rem;
 		padding: 0.2rem;
@@ -174,6 +174,7 @@
 		font-size: 0.85rem;
 		font-weight: 700;
 		color: var(--ink);
+		text-align: center;
 		text-decoration: none;
 		white-space: nowrap;
 	}
@@ -183,9 +184,46 @@
 		color: var(--paper);
 	}
 
-	@media (min-width: 900px) {
+	@media (max-width: 899.98px) {
+		.topo {
+			flex-wrap: wrap;
+			align-content: center;
+			row-gap: 0.5rem;
+		}
+
+		/* Base zero: a marca e o eixo atual dividem a primeira linha com os
+		   números, em vez de quebrarem para uma linha só deles. */
+		.identidade {
+			flex: 1 1 0;
+		}
+
 		.vistas {
-			display: flex;
+			order: 1;
+			width: 100%;
+		}
+
+		.vistas a {
+			flex: 1;
+		}
+	}
+
+	/* Celulares estreitos: a marca quebra em duas linhas para caber ao lado
+	   dos números. */
+	@media (max-width: 360px) {
+		.topo {
+			column-gap: 0.5rem;
+		}
+
+		.marca {
+			flex-shrink: 1;
+			white-space: normal;
+			line-height: 1.1;
+		}
+
+		.topo li a,
+		.topo li span {
+			width: 1.4rem;
+			height: 1.4rem;
 		}
 	}
 </style>

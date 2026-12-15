@@ -146,6 +146,14 @@
 		--sticky-top: 3.25rem;
 	}
 
+	/* No celular e no tablet a navegação ganha uma segunda linha, com a troca
+	   entre destaques e painel (ver NavEixo). */
+	@media (max-width: 899.98px) {
+		.eixo {
+			--sticky-top: 5.5rem;
+		}
+	}
+
 	/* Capa: o número do eixo enorme à esquerda, levemente inclinado, com
 	   "Eixo" por cima; o título e a apresentação à direita. */
 	.capa {
