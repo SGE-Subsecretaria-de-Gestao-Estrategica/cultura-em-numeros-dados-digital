@@ -434,11 +434,13 @@
 		font-size: 1.05rem;
 	}
 
+	/* O card no laranja do SNIIC, com a tinta escura: o branco não tem
+	   contraste suficiente sobre ele. */
 	.sniic {
 		align-self: start;
 		padding: 1.75rem;
-		border-left: 6px solid var(--eixo-secondary);
-		background: var(--paper-muted);
+		background: var(--eixo-accent);
+		color: var(--ink);
 	}
 
 	.sniic p {
@@ -448,7 +450,7 @@
 
 	.sniic a {
 		font-weight: 700;
-		color: var(--eixo-secondary);
+		color: inherit;
 		overflow-wrap: anywhere;
 	}
 
