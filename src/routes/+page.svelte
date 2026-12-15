@@ -26,7 +26,7 @@
 		{
 			titulo: 'Seções em forma de pergunta',
 			texto:
-				'As seções seguintes têm títulos em forma de pergunta e investigam a realidade cultural com dados disponíveis.'
+				'As seções têm títulos em forma de pergunta e investigam a realidade cultural com dados disponíveis.'
 		},
 		{
 			titulo: 'Boxes ao longo do texto',
@@ -113,7 +113,7 @@
 			</p>
 			<p>
 				Toda essa mobilização organizou as prioridades do país em oito eixos estratégicos. Eles são a
-				espinha dorsal desta publicação: cada capítulo corresponde a um eixo e traduz seus desafios em
+				espinha dorsal dessa publicação: cada capítulo corresponde a um eixo e traduz seus desafios em
 				perguntas que os dados ajudam a responder.
 			</p>
 		</div>

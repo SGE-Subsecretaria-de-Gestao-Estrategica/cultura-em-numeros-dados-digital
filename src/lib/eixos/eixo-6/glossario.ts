@@ -157,7 +157,7 @@ export const glossarioEixo6: TermoGlossario[] = [
 		termo: 'Sistema de Informações e Indicadores Culturais',
 		sigla: 'SIIC/IBGE',
 		definicao:
-			'Publicação do IBGE com indicadores sobre o setor cultural. Sua matriz de atividades é a referência desta publicação para delimitar a economia criativa e estimar os trabalhadores formais e informais do setor.'
+			'Publicação do IBGE com indicadores sobre o setor cultural. Sua matriz de atividades é a referência dessa publicação para delimitar a economia criativa e estimar os trabalhadores formais e informais do setor.'
 	},
 	{
 		termo: 'Trabalho intermitente',
