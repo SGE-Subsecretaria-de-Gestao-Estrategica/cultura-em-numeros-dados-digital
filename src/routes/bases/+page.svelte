@@ -6,9 +6,8 @@
 -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import Flor from '#lib/components/Flor.svelte';
+	import NavEixo from '#lib/components/NavEixo.svelte';
 	import {
 		BASES,
 		BASES_COPIADAS_EM,
@@ -19,12 +18,16 @@
 		nomeDoEixo,
 		type Base
 	} from '#lib/bases/index.ts';
-	import { estiloSniic } from '#lib/tema.ts';
+	import { LISTA_EIXOS, obterEixo } from '#lib/eixos/index.ts';
+	import { estiloDoEixo, estiloSniic } from '#lib/tema.ts';
 
 	const EIXOS = [...new Set(BASES.map((b) => b.eixo))].sort((a, b) => a - b);
 	const TIPOS = [...new Set(BASES.map((b) => b.tipo))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
 	let eixo = $derived(Number(page.url.searchParams.get('eixo')) || null);
+	/** O eixo escolhido, para a barra do topo: com ele, a troca entre destaques, painel e bases. */
+	let eixoAtual = $derived(LISTA_EIXOS.find((e) => e.numero === eixo) ?? null);
+	let configEixo = $derived(eixo ? obterEixo(eixo) : undefined);
 	let status = $state('');
 	let tipo = $state('');
 	let busca = $state('');
@@ -76,11 +79,12 @@
 	/>
 </svelte:head>
 
-<div class="pagina" style={estiloSniic()}>
-	<nav class="topo" aria-label="Navegação">
-		<a href={resolve('/')} class="marca">Cultura em Números</a>
-		<span class="atual"><span class="flor"><Flor tamanho={18} /></span>Bases de dados</span>
-	</nav>
+<div class="pagina" class:com-eixo={!!eixoAtual} style={estiloSniic()}>
+	<!-- A barra nas cores do eixo escolhido, como nos destaques e no painel; sem
+		 narrativa (e sem paleta), nas do SNIIC. -->
+	<div class="nav" style={configEixo ? estiloDoEixo(configEixo.pillarId) : undefined}>
+		<NavEixo eixo={eixoAtual} vista="bases" eixosComBases={EIXOS} />
+	</div>
 
 	<header class="cabecalho">
 		<div class="conteudo">
@@ -219,6 +223,8 @@
 	.pagina {
 		overflow-x: clip;
 		--gutter: 16px;
+		/* Altura da navegação fixa (NavEixo). */
+		--sticky-top: 3.25rem;
 		--ingerida: #2e7d4f;
 		--parcial: #d99a1e;
 		--nao-ingerida: var(--neutral-100);
@@ -232,38 +238,18 @@
 		padding: 0 var(--gutter);
 	}
 
-	.topo {
-		position: sticky;
-		top: 0;
-		z-index: 10;
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		height: 3.25rem;
-		padding: 0 var(--gutter);
-		background: var(--paper);
-		border-bottom: 1px solid var(--rule);
+	/* Só leva as cores do eixo para a barra: sem caixa própria, a barra segue
+	   fixa em relação à página. */
+	.nav {
+		display: contents;
 	}
 
-	.marca {
-		font-weight: 700;
-		color: var(--ink);
-		text-decoration: none;
-		white-space: nowrap;
-	}
-
-	.atual {
-		padding-left: 0.75rem;
-		border-left: 1px solid var(--rule-strong);
-		font-size: 0.9rem;
-		color: var(--ink-muted);
-		white-space: nowrap;
-	}
-
-	.flor {
-		display: inline-flex;
-		margin-right: 0.4rem;
-		vertical-align: -0.2em;
+	/* No celular e no tablet, com um eixo escolhido, a barra ganha a segunda
+	   linha, com a troca entre destaques, painel e bases (ver NavEixo). */
+	@media (max-width: 899.98px) {
+		.com-eixo {
+			--sticky-top: 5.5rem;
+		}
 	}
 
 	.cabecalho {
@@ -398,7 +384,7 @@
 	@media (min-width: 900px) {
 		.filtros {
 			position: sticky;
-			top: 3.25rem;
+			top: var(--sticky-top);
 			z-index: 5;
 		}
 	}
